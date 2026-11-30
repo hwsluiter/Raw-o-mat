@@ -82,3 +82,111 @@ export class EncoderDecoder {
     }
   }
 }
+
+// ---------------------------------------------------------------------------
+// Layer A: a button picks a module, the eight encoders then drive its sliders.
+// ---------------------------------------------------------------------------
+
+export const MIDI_ADJUST_EVENT = 'rawomat-adjust';
+export const MIDI_TOGGLE_EVENT = 'rawomat-toggle';
+
+export interface KnobTarget {
+  key: string;
+  step: number;
+  min: number;
+  max: number;
+}
+
+export interface MidiAdjustDetail extends KnobTarget {
+  delta: number;
+}
+
+export type MidiToggle = 'lensCorrection';
+
+const percent = (key: string, min = -100): KnobTarget => ({ key, step: 1, min, max: 100 });
+const stops = (key: string): KnobTarget => ({ key, step: 0.05, min: -5, max: 5 });
+
+export type MidiModule =
+  | 'exposure'
+  | 'shadowsHighlights'
+  | 'whiteBalance'
+  | 'localContrast'
+  | 'toneMapping'
+  | 'velvia'
+  | 'dehaze'
+  | 'sharpen'
+  | 'vignette';
+
+export const MODULE_LABELS: Record<MidiModule, string> = {
+  exposure: 'Belichtung',
+  shadowsHighlights: 'Schatten und Lichter',
+  whiteBalance: 'Weißabgleich',
+  localContrast: 'Lokaler Kontrast',
+  toneMapping: 'Tonwerte',
+  velvia: 'Velvia',
+  dehaze: 'Dunstentfernung',
+  sharpen: 'Schärfen',
+  vignette: 'Vignettierung',
+};
+
+// Encoder 1-8 per module. `null` leaves an encoder without function.
+export const MODULE_KNOBS: Record<MidiModule, Array<KnobTarget | null>> = {
+  exposure: [stops('exposure'), percent('blacks'), stops('brightness')],
+  shadowsHighlights: [percent('shadows'), percent('highlights'), percent('whites'), percent('blacks')],
+  whiteBalance: [percent('temperature'), percent('tint')],
+  localContrast: [percent('clarity'), percent('structure')],
+  toneMapping: [percent('contrast'), stops('brightness'), percent('whites'), percent('blacks')],
+  velvia: [percent('vibrance'), percent('saturation')],
+  dehaze: [percent('dehaze')],
+  sharpen: [percent('sharpness'), { key: 'sharpnessThreshold', step: 1, min: 0, max: 80 }],
+  vignette: [
+    percent('vignetteAmount'),
+    percent('vignetteMidpoint', 0),
+    percent('vignetteRoundness'),
+    percent('vignetteFeather', 0),
+  ],
+};
+
+// Encoders while no module is selected.
+export const DEFAULT_KNOBS: Array<KnobTarget | null> = [
+  stops('exposure'),
+  percent('blacks'),
+  percent('temperature'),
+  percent('shadows'),
+  percent('highlights'),
+  percent('contrast'),
+  percent('vibrance'),
+  percent('sharpness'),
+];
+
+export type LayerAButton =
+  | { kind: 'module'; module: MidiModule }
+  | { kind: 'action'; action: ShortcutAction }
+  | { kind: 'toggle'; toggle: MidiToggle }
+  | { kind: 'modifier'; modifier: 'fast' | 'slow' };
+
+export const LAYER_A_BUTTONS: Record<number, LayerAButton> = {
+  // Upper row
+  8: { kind: 'module', module: 'exposure' },
+  9: { kind: 'module', module: 'shadowsHighlights' },
+  10: { kind: 'module', module: 'whiteBalance' },
+  11: { kind: 'action', action: 'toggle_crop_panel' }, // rotate: crop panel, by mouse for now
+  12: { kind: 'action', action: 'toggle_crop_panel' }, // crop: crop panel, by mouse for now
+  13: { kind: 'module', module: 'localContrast' },
+  14: { kind: 'module', module: 'toneMapping' },
+  // 15 (colour curve) has no counterpart yet
+  // Lower row
+  16: { kind: 'action', action: 'toggle_black_white' },
+  17: { kind: 'module', module: 'velvia' },
+  18: { kind: 'toggle', toggle: 'lensCorrection' },
+  19: { kind: 'module', module: 'dehaze' },
+  20: { kind: 'module', module: 'sharpen' },
+  21: { kind: 'module', module: 'vignette' },
+  22: { kind: 'modifier', modifier: 'fast' },
+  23: { kind: 'modifier', modifier: 'slow' },
+};
+
+export const FIRST_LAYER_A_ENCODER = 1;
+export const LAYER_A_ENCODER_COUNT = 8;
+export const FAST_FACTOR = 10;
+export const SLOW_FACTOR = 0.1;

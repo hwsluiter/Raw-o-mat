@@ -30,7 +30,14 @@ import {
   videoEscape,
   videoShortcutMatcher,
 } from '../store/videoIntegration';
-import { MIDI_ACTION_EVENT } from '../utils/midiMap';
+import {
+  MIDI_ACTION_EVENT,
+  MIDI_ADJUST_EVENT,
+  MIDI_TOGGLE_EVENT,
+  type MidiAdjustDetail,
+  type MidiToggle,
+} from '../utils/midiMap';
+import { isLensCorrectionActive, LENS_CORRECTION_AUTO, LENS_CORRECTION_OFF } from '../utils/adjustments';
 import { deleteActivePenPoint, hasActivePenPoint } from '../components/panel/editor/overlays/ShapeMaskOverlay';
 
 const SPEED_EDIT_IMAGE_DIRECTIONS: Record<string, number> = { KeyQ: -1, KeyE: 1 };
@@ -855,11 +862,45 @@ export const useKeyboardShortcuts = ({
       }
     };
 
+    const midiEditable = () => {
+      const state = getStoreState();
+      return (
+        state.ui.openModals === 0 &&
+        !state.ui.isSettingsOpen &&
+        !!state.editor.selectedImage &&
+        !blocksPhotoAction('toggle_adjustments')
+      );
+    };
+
+    // Raw-o-mat: an encoder nudges one slider value.
+    const handleMidiAdjust = (event: Event) => {
+      const { key, delta, min, max } = (event as CustomEvent<MidiAdjustDetail>).detail;
+      if (!midiEditable()) return;
+      setAdjustments((prev: any) => {
+        // Kelvin white balance has its own model; the relative sliders only apply without it.
+        if ((key === 'temperature' || key === 'tint') && prev.whiteBalance) return prev;
+        const next = Math.min(max, Math.max(min, (Number(prev[key]) || 0) + delta));
+        return { ...prev, [key]: Math.round(next * 100) / 100 };
+      });
+    };
+
+    const handleMidiToggle = (event: Event) => {
+      if ((event as CustomEvent<MidiToggle>).detail !== 'lensCorrection' || !midiEditable()) return;
+      setAdjustments((prev: any) => ({
+        ...prev,
+        ...(isLensCorrectionActive(prev) ? LENS_CORRECTION_OFF : LENS_CORRECTION_AUTO),
+      }));
+    };
+
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener(MIDI_ACTION_EVENT, handleMidiAction);
+    window.addEventListener(MIDI_ADJUST_EVENT, handleMidiAdjust);
+    window.addEventListener(MIDI_TOGGLE_EVENT, handleMidiToggle);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener(MIDI_ACTION_EVENT, handleMidiAction);
+      window.removeEventListener(MIDI_ADJUST_EVENT, handleMidiAdjust);
+      window.removeEventListener(MIDI_TOGGLE_EVENT, handleMidiToggle);
     };
   }, [
     handleBackToLibrary,
