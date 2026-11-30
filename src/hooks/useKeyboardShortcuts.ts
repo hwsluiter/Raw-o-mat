@@ -30,6 +30,7 @@ import {
   videoEscape,
   videoShortcutMatcher,
 } from '../store/videoIntegration';
+import { MIDI_ACTION_EVENT } from '../utils/midiMap';
 import { deleteActivePenPoint, hasActivePenPoint } from '../components/panel/editor/overlays/ShapeMaskOverlay';
 
 const SPEED_EDIT_IMAGE_DIRECTIONS: Record<string, number> = { KeyQ: -1, KeyE: 1 };
@@ -843,9 +844,22 @@ export const useKeyboardShortcuts = ({
       }
     };
 
+    // Raw-o-mat: actions requested by a MIDI controller run through the same handlers.
+    const handleMidiAction = (event: Event) => {
+      const action = (event as CustomEvent<string>).detail;
+      const state = getStoreState();
+      if (state.ui.openModals > 0 || state.ui.isSettingsOpen || blocksPhotoAction(action)) return;
+      const handler = actions[action];
+      if (handler && (!handler.shouldFire || handler.shouldFire(state))) {
+        handler.execute(new KeyboardEvent('keydown'), state);
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener(MIDI_ACTION_EVENT, handleMidiAction);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener(MIDI_ACTION_EVENT, handleMidiAction);
     };
   }, [
     handleBackToLibrary,

@@ -84,6 +84,7 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { useThumbnails } from './hooks/useThumbnails';
 import { ImageDimensions } from './hooks/useImageRenderSize';
+import { useMidiController } from './hooks/useMidiController';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useTauriListeners } from './hooks/useTauriListeners';
 import { transferFiles, useFileOperations } from './hooks/useFileOperations';
@@ -566,6 +567,7 @@ function App() {
   });
 
   useAndroidBackHandler();
+  useMidiController();
 
   useKeyboardShortcuts({
     sortedImageList,
