@@ -136,7 +136,7 @@ export const MODULE_KNOBS: Record<MidiModule, Array<KnobTarget | null>> = {
   whiteBalance: [percent('temperature'), percent('tint')],
   localContrast: [percent('clarity'), percent('structure')],
   toneMapping: [percent('contrast'), stops('brightness'), percent('whites'), percent('blacks')],
-  velvia: [percent('vibrance'), percent('saturation')],
+  velvia: [percent('velviaStrength', 0), percent('velviaBias', 0)],
   dehaze: [percent('dehaze')],
   sharpen: [percent('sharpness'), { key: 'sharpnessThreshold', step: 1, min: 0, max: 80 }],
   vignette: [

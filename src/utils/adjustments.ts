@@ -58,6 +58,8 @@ export enum ColorAdjustment {
   Saturation = 'saturation',
   Temperature = 'temperature',
   Tint = 'tint',
+  VelviaBias = 'velviaBias',
+  VelviaStrength = 'velviaStrength',
   Vibrance = 'vibrance',
   WhiteBalance = 'whiteBalance',
 }
@@ -434,6 +436,8 @@ export interface Adjustments {
   transformScale: number;
   transformXOffset: number;
   transformYOffset: number;
+  velviaBias: number;
+  velviaStrength: number;
   vibrance: number;
   vignetteAmount: number;
   vignetteCenterX: number;
@@ -1145,6 +1149,7 @@ export const SPEED_EDIT_ADJUSTMENTS = [
   { id: ColorAdjustment.Tint, label: 'adjustments.color.tint' },
   { id: ColorAdjustment.Vibrance, label: 'adjustments.color.vibrance' },
   { id: ColorAdjustment.Saturation, label: 'adjustments.color.saturation' },
+  { id: ColorAdjustment.VelviaStrength, label: 'adjustments.color.velviaStrength' },
   { id: DetailsAdjustment.Clarity, label: 'adjustments.details.clarity' },
   { id: DetailsAdjustment.Dehaze, label: 'adjustments.details.dehaze' },
   { id: DetailsAdjustment.Structure, label: 'adjustments.details.structure' },
