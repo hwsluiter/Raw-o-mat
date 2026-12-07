@@ -3776,7 +3776,7 @@
     },
     "dups": {
       "title": "Duplikate",
-      "none": "Keine Duplikate gefunden. Vorher „Bestände initialisieren“ laufen lassen.",
+      "none": "Keine Duplikate gefunden. Falls die Bestände noch nicht initialisiert sind, vorher „Bestände initialisieren“ laufen lassen.",
       "hint": "{{count}} Gruppen. Abgewählte Gruppen bleiben unberührt. Bei jeder Gruppe kannst du die bleibende Kopie ändern.",
       "sure": "Sicher gleich",
       "suspect": "Verdacht",

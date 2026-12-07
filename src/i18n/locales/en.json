@@ -3776,7 +3776,7 @@
     },
     "dups": {
       "title": "Duplicates",
-      "none": "No duplicates found. Run “Initialise inventory” first.",
+      "none": "No duplicates found. If the inventory has not been initialised yet, run “Initialise inventory” first.",
       "hint": "{{count}} groups. Unchecked groups stay untouched. You can change the copy to keep in every group.",
       "sure": "Identical",
       "suspect": "Suspected",
