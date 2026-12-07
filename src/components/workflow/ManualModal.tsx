@@ -20,6 +20,7 @@ const ORDER = [
   'einstellungen',
   'profile',
   'bildstile',
+  'effekte',
   'velvia',
   'xtouch',
   'tasten',
