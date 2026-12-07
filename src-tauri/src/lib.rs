@@ -200,6 +200,10 @@ pub fn run() {
         .on_window_event(|window, event| match event {
             tauri::WindowEvent::Resized(size) => {
                 render::gpu::display::resize_display(window, *size);
+                // Raw-o-mat: the resize above is skipped while the display is busy, which can leave
+                // a stale frame (or whatever lies behind the window) in the viewer. Redraw once the
+                // window has settled.
+                render::gpu::display::request_display_refresh(window.app_handle());
                 if window.label() == platform::viewer_window::VIEWER_LABEL {
                     platform::viewer_window::handle_viewer_resized(window, *size);
                 }
