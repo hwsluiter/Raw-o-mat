@@ -9,7 +9,7 @@ Bei Schwarzweiß-Bildern sind beide Regler ohne Wirkung.
 
 ## Am X-Touch Mini
 
-Die Taste **Velvia** (Layer A, untere Reihe, Taste 2) legt Stärke auf Drehregler 1 und Mittenbetonung auf Drehregler 2.
+Die Taste **Velvia** (Layer A, untere Reihe, Taste 2) legt Stärke auf Drehregler 1 und Mittenbetonung auf Drehregler 2. Ist kein Modul gewählt, liegt die Velvia-Stärke auf Drehregler 7.
 
 ## Unterschied zu darktable
 

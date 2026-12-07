@@ -168,7 +168,7 @@ export const DEFAULT_KNOBS: Array<KnobTarget | null> = [
   percent('shadows'),
   percent('highlights'),
   percent('contrast'),
-  percent('vibrance'),
+  percent('velviaStrength', 0),
   percent('sharpness'),
 ];
 
