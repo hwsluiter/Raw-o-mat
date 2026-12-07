@@ -112,6 +112,8 @@
       "temperature": "Temperature",
       "tint": "Tint",
       "toggleSliders": "Toggle Sliders",
+      "velviaBias": "Velvia mid-tones bias",
+      "velviaStrength": "Velvia strength",
       "vibrance": "Vibrance",
       "wbPickerTooltip": "White Balance Picker",
       "wbPickerWgpuDisabled": "WB Picker: Disable WGPU in Settings.",
