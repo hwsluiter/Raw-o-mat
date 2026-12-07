@@ -112,6 +112,8 @@
       "temperature": "Temperatur",
       "tint": "Tonung",
       "toggleSliders": "Regler umschalten",
+      "velviaBias": "Velvia Mittenbetonung",
+      "velviaStrength": "Velvia Stärke",
       "vibrance": "Dynamik",
       "wbPickerTooltip": "Weißabgleich-Pipette",
       "wbPickerWgpuDisabled": "WA-Pipette: WGPU in den Einstellungen deaktivieren.",

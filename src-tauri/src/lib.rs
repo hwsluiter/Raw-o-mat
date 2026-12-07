@@ -223,6 +223,9 @@ pub fn run() {
         .setup(move |app| {
             platform::monitor::watch_screen_changes(app.handle());
 
+            #[cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))]
+            integrations::midi::start(app.handle());
+
             #[cfg(feature = "tethering")]
             {
                 std::thread::spawn(|| {

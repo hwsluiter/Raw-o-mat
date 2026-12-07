@@ -1010,6 +1010,28 @@ function ColorPanel({
                 value={adjustments.saturation || 0}
                 onDragStateChange={onDragStateChange}
               />
+              <Slider
+                resetKey="velviaStrength"
+                label={t('adjustments.color.velviaStrength')}
+                max={100}
+                min={0}
+                onChange={(e: any) => handleAdjustmentChange(ColorAdjustment.VelviaStrength, e.target.value)}
+                speedEditId={ColorAdjustment.VelviaStrength}
+                step={1}
+                value={adjustments.velviaStrength || 0}
+                onDragStateChange={onDragStateChange}
+              />
+              <Slider
+                resetKey="velviaBias"
+                defaultValue={100}
+                label={t('adjustments.color.velviaBias')}
+                max={100}
+                min={0}
+                onChange={(e: any) => handleAdjustmentChange(ColorAdjustment.VelviaBias, e.target.value)}
+                step={1}
+                value={adjustments.velviaBias ?? 100}
+                onDragStateChange={onDragStateChange}
+              />
             </>
           )}
         </AdjustmentSubSection>

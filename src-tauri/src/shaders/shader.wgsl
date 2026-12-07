@@ -90,7 +90,7 @@ struct GlobalAdjustments {
     lut_is_scene_referred: u32,
     vignette_center_x: f32,
     vignette_center_y: f32,
-    _pad_lut5: f32,
+    velvia_strength: f32,
 
     hdr_headroom: f32,
     output_peak: f32,
@@ -104,7 +104,7 @@ struct GlobalAdjustments {
     source_peak: f32,
     grain_shift_x: f32,
     grain_shift_y: f32,
-    _pad_cg4: f32,
+    velvia_bias: f32,
     color_grading_shadows: ColorGradeSettings,
     color_grading_midtones: ColorGradeSettings,
     color_grading_highlights: ColorGradeSettings,
@@ -937,6 +937,32 @@ fn apply_creative_color(color: vec3<f32>, sat: f32, vib: f32) -> vec3<f32> {
     processed = mix(vec3<f32>(luma), processed, final_mult);
 
     return max(processed, vec3<f32>(0.0));
+}
+
+// Raw-o-mat: saturation boost modelled on darktable's velvia module. It lifts
+// weakly saturated colours most; `bias` (0..1) protects shadows and highlights.
+// Formula taken from darktable, src/iop/velvia.c, Copyright (C) 2010-2025
+// darktable developers, GPL-3.0-or-later (usable in this AGPL-3.0 program via
+// section 13 of both licences). Unlike darktable the result is not clamped to
+// 1.0, because this runs on scene-linear data ahead of the tone mapper.
+fn apply_velvia(color: vec3<f32>, strength: f32, bias: f32) -> vec3<f32> {
+    if (strength <= 0.0) {
+        return color;
+    }
+    let c = max(color, vec3<f32>(0.0));
+    let pmax = max(c.r, max(c.g, c.b));
+    let pmin = min(c.r, min(c.g, c.b));
+    let plum = clamp((pmax + pmin) * 0.5, 0.0, 1.0);
+    var psat = (pmax - pmin) / (1e-5 + pmax + pmin);
+    if (plum > 0.5) {
+        psat = (pmax - pmin) / (1e-5 + max(0.0, 2.0 - pmax - pmin));
+    }
+    psat = clamp(psat, 0.0, 1.0);
+    let b = 1.0 - clamp(bias, 0.0, 1.0);
+    let pweight = clamp(((1.0 - 1.5 * psat) + (1.0 + abs(plum - 0.5) * 2.0) * b) / (1.0 + b), 0.0, 1.0);
+    let saturation = strength * pweight;
+    let others = vec3<f32>(c.g + c.b, c.b + c.r, c.r + c.g);
+    return max(c + saturation * (c - 0.5 * others), vec3<f32>(0.0));
 }
 
 fn hsl_probe(color: vec3<f32>) -> vec4<f32> {
@@ -2278,6 +2304,11 @@ fn main(
         }
         composite_rgb_linear = apply_hue_shift(composite_rgb_linear, t_hue);
         composite_rgb_linear = apply_creative_color(composite_rgb_linear, t_saturation, t_vibrance);
+        composite_rgb_linear = apply_velvia(
+            composite_rgb_linear,
+            adjustments.global.velvia_strength,
+            adjustments.global.velvia_bias
+        );
     }
 
     composite_rgb_linear = apply_color_grading(

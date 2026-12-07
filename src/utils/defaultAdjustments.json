@@ -345,6 +345,8 @@
   "transformScale": 100,
   "transformXOffset": 0,
   "transformYOffset": 0,
+  "velviaBias": 100,
+  "velviaStrength": 0,
   "vibrance": 0,
   "video": null,
   "vignetteAmount": 0,
