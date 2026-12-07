@@ -81,15 +81,15 @@ Geschätzte Umrechnung: Kontrast und Sättigung 6 Punkte je Stufe, Schärfe 8 Pu
 | Vivid (Lebendig) | Farbdynamik Lebendig, Sättigung +1, Kontrast +1 | Kontrast +12, Sättigung +18, Schärfe 20 |
 | Leica Mono | Monochrom, Filter ohne, Kontrast +1, Schärfe +2 | Schwarzweiß, Kontrast +6, Schärfe 36 |
 
-Geschätzte Umrechnung: 6 Punkte je Stufe, Schärfe 20 + 8 je Stufe, Basis Lebendig Kontrast +6 und Sättigung +12. Die Kamerawerte stammen aus deinem Regentage-Setup und dem Rezept „Leica-Mono-nah“. Die Schärfe von Vivid ist dort nicht notiert und mit 0 angenommen.
+Geschätzte Umrechnung: 6 Punkte je Stufe, Schärfe 20 + 8 je Stufe, Basis Lebendig Kontrast +6 und Sättigung +12. Die Kamerawerte stammen aus deinem Regentage-Setup und dem Rezept „Leica-Mono-nah“. Die Schärfe von Vivid steht an der Kamera auf 0 (von dir bestätigt am 07.12.2026).
 
 ## Konica Minolta 7D
 
 | Bildstil | Kamera | Raw-o-mat |
 |---|---|---|
-| Natural+ | Farbmodus Natürl.+, Digitaleffekte alle 0 (angenommen) | Kontrast +8, Schärfe 28 |
+| Natural+ | Farbmodus Natürl.+, Kontrast, Sättigung und Schärfe 0 | Kontrast +8, Schärfe 28 |
 
-Belegt ist nur, dass Natürl.+ laut Handbuch mehr Kontrast und Schärfe hat als Natürlich. Die Werte der Digitaleffekte (Kontrast, Schärfe, Sättigung, Farbton) sind nicht notiert.
+Die Kamerawerte hast du am 07.12.2026 bestätigt. Geschätzt ist der Zuschlag für Natürl.+: Laut Handbuch hat der Modus mehr Kontrast und Schärfe als Natürlich, Zahlen nennt es nicht.
 
 ## Mitgelieferte Bildstile ändern oder löschen
 
