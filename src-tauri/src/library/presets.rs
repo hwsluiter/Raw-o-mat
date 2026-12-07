@@ -664,7 +664,7 @@ mod builtin_preset_tests {
         seeded.retain(|id| id != "raw-o-mat-1100d-velvia-50");
         presets.remove(3);
         assert!(merge_builtin_presets(&mut presets, &mut seeded, builtin()));
-        let PresetItem::Folder(canon) = &presets[3] else {
+        let PresetItem::Folder(canon) = presets.last().unwrap() else {
             panic!("expected folder");
         };
         assert_eq!(canon.children.len(), 1);
