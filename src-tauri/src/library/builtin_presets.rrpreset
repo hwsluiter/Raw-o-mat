@@ -1,0 +1,159 @@
+{
+  "presets": [
+    {
+      "folder": {
+        "id": "raw-o-mat-builtin-s5d",
+        "name": "Lumix S5D",
+        "children": [
+          {
+            "id": "raw-o-mat-s5d-pentax-vivid",
+            "name": "Pentax Vivid",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "contrast": 17,
+              "highlights": 0,
+              "shadows": -8,
+              "saturation": 20,
+              "sharpness": 44,
+              "grainAmount": 0,
+              "grainSize": 25,
+              "grainRoughness": 50,
+              "monochromeEnabled": false,
+              "monochromeFilm": "neutral",
+              "monochromeFilterHue": 0,
+              "monochromeFilterStrength": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-s5d-leica-mono",
+            "name": "Leica Mono",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "contrast": 20,
+              "highlights": 0,
+              "shadows": -12,
+              "saturation": 0,
+              "sharpness": 44,
+              "grainAmount": 0,
+              "grainSize": 25,
+              "grainRoughness": 50,
+              "monochromeEnabled": true,
+              "monochromeFilm": "neutral",
+              "monochromeFilterHue": 55,
+              "monochromeFilterStrength": 60
+            }
+          },
+          {
+            "id": "raw-o-mat-s5d-ilford-hp5",
+            "name": "Ilford HP5",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "contrast": -12,
+              "highlights": 8,
+              "shadows": 20,
+              "saturation": 0,
+              "sharpness": 0,
+              "grainAmount": 30,
+              "grainSize": 30,
+              "grainRoughness": 50,
+              "monochromeEnabled": true,
+              "monochromeFilm": "neutral",
+              "monochromeFilterHue": 55,
+              "monochromeFilterStrength": 60
+            }
+          },
+          {
+            "id": "raw-o-mat-s5d-kodak-gold",
+            "name": "Kodak Gold",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "contrast": 8,
+              "highlights": 0,
+              "shadows": -12,
+              "saturation": 2,
+              "sharpness": 0,
+              "grainAmount": 30,
+              "grainSize": 30,
+              "grainRoughness": 50,
+              "monochromeEnabled": false,
+              "monochromeFilm": "neutral",
+              "monochromeFilterHue": 0,
+              "monochromeFilterStrength": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-s5d-portra-800",
+            "name": "Portra 800",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "contrast": -4,
+              "highlights": 4,
+              "shadows": 12,
+              "saturation": 2,
+              "sharpness": 4,
+              "grainAmount": 30,
+              "grainSize": 30,
+              "grainRoughness": 50,
+              "monochromeEnabled": false,
+              "monochromeFilm": "neutral",
+              "monochromeFilterHue": 0,
+              "monochromeFilterStrength": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-s5d-cinestill-800t",
+            "name": "CineStill 800T",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "contrast": 4,
+              "highlights": -8,
+              "shadows": -4,
+              "saturation": 2,
+              "sharpness": 0,
+              "grainAmount": 30,
+              "grainSize": 30,
+              "grainRoughness": 50,
+              "monochromeEnabled": false,
+              "monochromeFilm": "neutral",
+              "monochromeFilterHue": 0,
+              "monochromeFilterStrength": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-s5d-kodachrome-64",
+            "name": "Kodachrome 64",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "contrast": 21,
+              "highlights": -8,
+              "shadows": -12,
+              "saturation": 23,
+              "sharpness": 36,
+              "grainAmount": 15,
+              "grainSize": 20,
+              "grainRoughness": 50,
+              "monochromeEnabled": false,
+              "monochromeFilm": "neutral",
+              "monochromeFilterHue": 0,
+              "monochromeFilterStrength": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
