@@ -53,6 +53,16 @@ export class EncoderDecoder {
   private mode: EncoderMode | null = null;
   private last = new Map<number, number>();
 
+  /** The host moved the encoder's position itself (LED ring feedback): continue from there. */
+  sync(controller: number, value: number) {
+    this.last.set(controller, value);
+  }
+
+  /** Whether encoders report absolute positions, so the LED ring can show a value. */
+  get absolute(): boolean {
+    return this.mode !== 'twosComplement' && this.mode !== 'offset';
+  }
+
   delta(controller: number, value: number): number {
     const previous = this.last.get(controller);
     this.last.set(controller, value);

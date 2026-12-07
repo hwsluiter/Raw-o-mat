@@ -648,6 +648,7 @@ pub fn run() {
         .manage(video::VideoState::default())
         .manage(crate::video::jobs::JobManager::default())
         .invoke_handler(tauri::generate_handler![
+            integrations::midi::midi_send,
             workflow::config::workflow_get_config,
             workflow::config::workflow_save_config,
             workflow::config::workflow_default_profile,
