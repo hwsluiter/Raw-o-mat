@@ -34,6 +34,7 @@ mod platform;
 mod render;
 mod retouch;
 mod video;
+mod workflow;
 
 use std::collections::HashMap;
 #[cfg(target_os = "macos")]
@@ -640,6 +641,21 @@ pub fn run() {
         .manage(video::VideoState::default())
         .manage(crate::video::jobs::JobManager::default())
         .invoke_handler(tauri::generate_handler![
+            workflow::config::workflow_get_config,
+            workflow::config::workflow_save_config,
+            workflow::config::workflow_default_profile,
+            workflow::import::workflow_import_preview,
+            workflow::import::workflow_import_run,
+            workflow::filing::workflow_set_filing,
+            workflow::filing::workflow_get_filing,
+            workflow::relocate::workflow_move_plan,
+            workflow::relocate::workflow_move_run,
+            workflow::trash::workflow_trash_info,
+            workflow::trash::workflow_trash_empty,
+            workflow::inventory::workflow_inventory_scan,
+            workflow::inventory::workflow_inventory_cancel,
+            workflow::inventory::workflow_duplicates,
+            workflow::inventory::workflow_duplicates_apply,
             render::gpu::fallback::get_gpu_fallbacks,
             render::gpu::fallback::reset_gpu_fallback,
             render::commands::apply_adjustments,

@@ -31,6 +31,7 @@ import {
   useOverflowRoom,
 } from '../ui/Overflow';
 import { useContextMenu } from '../../context/ContextMenuContext';
+import { ColorLabelButtons, FilingButtons, useRuleTooltip } from '../workflow/RatingTools';
 import { flagMenu, ratingMenu } from '../../utils/metadataMenus';
 
 interface BottomBarProps {
@@ -94,7 +95,7 @@ interface StarRatingProps {
 
 const StarRating = ({ rating, onRate, disabled }: StarRatingProps) => {
   const { t } = useTranslation();
-  const shortcut = useShortcuts();
+  const ruleTooltip = useRuleTooltip();
 
   return (
     <div className={clsx('flex items-center gap-1', disabled && 'cursor-not-allowed')}>
@@ -107,11 +108,8 @@ const StarRating = ({ rating, onRate, disabled }: StarRatingProps) => {
             key={starValue}
             onClick={() => !disabled && onRate(starValue)}
             data-tooltip={
-              disabled
-                ? t('ui.bottomBar.tooltips.selectToRate')
-                : t('ui.bottomBar.tooltips.rateStars', { count: starValue })
+              disabled ? t('ui.bottomBar.tooltips.selectToRate') : ruleTooltip(starValue)
             }
-            {...shortcut(disabled ? null : `rate_${starValue}`)}
           >
             <Star
               size={18}
@@ -414,6 +412,10 @@ export default function BottomBar({
                     disabled={isRatingDisabled}
                     showShortcuts
                   />
+                  <div className="h-5 w-px bg-surface" />
+                  <ColorLabelButtons disabled={isRatingDisabled} />
+                  <div className="h-5 w-px bg-surface" />
+                  <FilingButtons disabled={isRatingDisabled} />
                   <div className="h-5 w-px bg-surface" />
                 </OverflowItem>
               </>

@@ -1,0 +1,162 @@
+//! Raw-o-mat trash: `<trash>\<YYYY>\<YYYY-MM>`. Files are moved, never deleted,
+//! until "empty trash" removes what is older than the grace period. The moment
+//! a file entered the trash is kept in a log inside the trash folder.
+
+use super::config::{Profile, load_config};
+use super::{date_from_name, free_name, move_file, now_ts, year_month};
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::fs;
+use std::io::Write;
+use std::path::{Path, PathBuf};
+use tauri::AppHandle;
+
+const LOG_NAME: &str = "_rawomat_papierkorb.jsonl";
+
+#[derive(Serialize, Deserialize)]
+struct LogLine {
+    path: String,
+    at: i64,
+}
+
+pub fn trash_dir_for(profile: &Profile, file: &Path) -> PathBuf {
+    let name = file.file_name().unwrap_or_default().to_string_lossy();
+    let (y, m) = date_from_name(&name).unwrap_or_else(|| year_month(file));
+    let root = PathBuf::from(&profile.trash_root);
+    if y.is_empty() {
+        root.join("_ohne_Datum")
+    } else {
+        root.join(&y).join(profile.month_folder(&y, &m))
+    }
+}
+
+/// Moves a file into the trash folder that matches its date. Returns the new path.
+pub fn to_trash(profile: &Profile, file: &Path, dir_hint: Option<&Path>) -> Result<PathBuf, String> {
+    let dir = match dir_hint {
+        Some(d) => trash_dir_for(profile, d),
+        None => trash_dir_for(profile, file),
+    };
+    let name = file.file_name().unwrap_or_default().to_string_lossy().to_string();
+    let dest = free_name(&dir, &name);
+    move_file(file, &dest)?;
+    log(profile, &dest);
+    Ok(dest)
+}
+
+fn log(profile: &Profile, path: &Path) {
+    let log_path = PathBuf::from(&profile.trash_root).join(LOG_NAME);
+    if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(log_path) {
+        let line = serde_json::to_string(&LogLine {
+            path: path.to_string_lossy().to_string(),
+            at: now_ts(),
+        })
+        .unwrap_or_default();
+        let _ = writeln!(f, "{line}");
+    }
+}
+
+fn trashed_times(profile: &Profile) -> HashMap<String, i64> {
+    let log_path = PathBuf::from(&profile.trash_root).join(LOG_NAME);
+    let mut map = HashMap::new();
+    if let Ok(c) = fs::read_to_string(log_path) {
+        for l in c.lines() {
+            if let Ok(e) = serde_json::from_str::<LogLine>(l) {
+                map.insert(e.path.to_lowercase(), e.at);
+            }
+        }
+    }
+    map
+}
+
+#[derive(Serialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct TrashInfo {
+    pub root: String,
+    pub days: u32,
+    pub total_files: usize,
+    pub total_bytes: u64,
+    pub expired_files: usize,
+    pub expired_bytes: u64,
+}
+
+fn expired_files(profile: &Profile) -> (TrashInfo, Vec<PathBuf>) {
+    let root = PathBuf::from(&profile.trash_root);
+    let times = trashed_times(profile);
+    let limit = now_ts() - profile.trash_days as i64 * 86_400;
+    let mut info = TrashInfo {
+        root: profile.trash_root.clone(),
+        days: profile.trash_days,
+        ..Default::default()
+    };
+    let mut expired = Vec::new();
+    if !root.exists() {
+        return (info, expired);
+    }
+    for e in walkdir::WalkDir::new(&root).into_iter().filter_map(|e| e.ok()) {
+        if !e.file_type().is_file() || e.file_name().to_string_lossy() == LOG_NAME {
+            continue;
+        }
+        let size = e.metadata().map(|m| m.len()).unwrap_or(0);
+        info.total_files += 1;
+        info.total_bytes += size;
+        let at = times.get(&e.path().to_string_lossy().to_lowercase()).copied().unwrap_or_else(|| {
+            e.metadata()
+                .ok()
+                .and_then(|m| m.modified().ok())
+                .map(|t| chrono::DateTime::<chrono::Utc>::from(t).timestamp())
+                .unwrap_or(0)
+        });
+        if at < limit {
+            info.expired_files += 1;
+            info.expired_bytes += size;
+            expired.push(e.into_path());
+        }
+    }
+    (info, expired)
+}
+
+#[tauri::command]
+pub async fn workflow_trash_info(app_handle: AppHandle) -> Result<TrashInfo, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let profile = load_config(&app_handle).active();
+        Ok(expired_files(&profile).0)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+/// Deletes for good what is older than the grace period. Returns the info of what was removed.
+#[tauri::command]
+pub async fn workflow_trash_empty(app_handle: AppHandle) -> Result<TrashInfo, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let profile = load_config(&app_handle).active();
+        let (info, files) = expired_files(&profile);
+        let mut book = super::book::Book::open(&app_handle, &profile)?;
+        let mut gone = Vec::new();
+        for f in &files {
+            if fs::remove_file(f).is_ok()
+                && let Some(mut e) = book.get(&f.to_string_lossy()).cloned()
+            {
+                e.state = super::book::EntryState::Gone;
+                gone.push(e);
+            }
+        }
+        book.put(&gone)?;
+        // remove empty month folders
+        let root = PathBuf::from(&profile.trash_root);
+        let mut dirs: Vec<PathBuf> = walkdir::WalkDir::new(&root)
+            .min_depth(1)
+            .into_iter()
+            .filter_map(|e| e.ok())
+            .filter(|e| e.file_type().is_dir())
+            .map(|e| e.into_path())
+            .collect();
+        dirs.sort_by_key(|d| std::cmp::Reverse(d.components().count()));
+        for d in dirs {
+            let _ = fs::remove_dir(d);
+        }
+        Ok(info)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}

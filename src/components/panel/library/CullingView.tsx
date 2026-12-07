@@ -36,6 +36,7 @@ import { expandGroupedPaths } from '../../../utils/imageGrouping';
 import { videoFacts } from '../../../utils/exif';
 import { photoItems, videoFactItems } from '../editor/ExifIcons';
 import { VideoBadge, VideoSkim } from './VideoOverlays';
+import { useRuleTooltip } from '../../workflow/RatingTools';
 
 const NOOP = () => {};
 
@@ -80,6 +81,7 @@ function CullingPreview({
   setShowInfoBar: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
   const { t } = useTranslation();
+  const ruleTooltip = useRuleTooltip();
   const thumbUrl = useProcessStore((s) => s.mediumThumbnails[image.path] || s.thumbnails[image.path]);
   const initialPreview = useProcessStore((s) => s.previews[image.path]);
   const setPreview = useProcessStore((s) => s.setPreview);
@@ -637,6 +639,7 @@ function CullingPreview({
                     key={star}
                     onClick={() => handleRate(star, [image.path])}
                     className="focus:outline-hidden transition-transform active:scale-95 hover:scale-110"
+                    data-tooltip={ruleTooltip(star)}
                   >
                     <StarIcon
                       size={18}

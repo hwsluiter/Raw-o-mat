@@ -19,6 +19,7 @@ import {
   Clapperboard,
   SquareMousePointer,
   SlidersVertical,
+  ListChecks,
   type LucideIcon,
 } from 'lucide-react';
 import { Panel, PanelRegion } from '../../types/ui';
@@ -44,6 +45,7 @@ export const PANEL_ICONS: Record<Panel, LucideIcon> = {
   [Panel.Effects]: Blend,
   [Panel.Captions]: Captions,
   [Panel.Mixer]: SlidersVertical,
+  [Panel.Workflow]: ListChecks,
 };
 
 const PANEL_TITLES: Record<Panel, ParseKeys> = {
@@ -62,6 +64,7 @@ const PANEL_TITLES: Record<Panel, ParseKeys> = {
   [Panel.Effects]: 'video.effectsPanel.title',
   [Panel.Captions]: 'video.captions.title',
   [Panel.Mixer]: 'video.mixer.title',
+  [Panel.Workflow]: 'workflow.panel.title',
 };
 
 const PANEL_SHORTCUTS: Partial<Record<Panel, ShortcutAction>> = {

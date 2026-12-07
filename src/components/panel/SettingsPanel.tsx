@@ -26,6 +26,8 @@ import {
   MousePointerClick,
   ArrowBigUp,
 } from 'lucide-react';
+import { ListChecks } from 'lucide-react';
+import WorkflowSettings from '../workflow/WorkflowSettings';
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { relaunch } from '@tauri-apps/plugin-process';
@@ -747,6 +749,7 @@ export default function SettingsPanel({
       { id: 'general', label: t('settings.categories.general'), icon: SlidersHorizontal },
       { id: 'processing', label: t('settings.categories.processing'), icon: Cpu },
       { id: 'shortcuts', label: t('settings.categories.shortcuts'), icon: Keyboard },
+      { id: 'workflow', label: t('workflow.settings.category'), icon: ListChecks },
     ],
     [t],
   );
@@ -1086,7 +1089,7 @@ export default function SettingsPanel({
 
             <SegmentedControl
               variant="embedded"
-              className="min-[1200px]:w-112.5 p-2 bg-surface rounded-md"
+              className="min-[1200px]:w-150 p-2 bg-surface rounded-md"
               options={settingCategories}
               value={activeCategory}
               onChange={setActiveCategory}
@@ -2500,6 +2503,18 @@ export default function SettingsPanel({
                       rootPaths={effectiveRootPaths}
                     />
                   </SettingsSection>
+                </motion.div>
+              )}
+
+              {activeCategory === 'workflow' && (
+                <motion.div
+                  key="workflow"
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <WorkflowSettings />
                 </motion.div>
               )}
 

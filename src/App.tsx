@@ -39,6 +39,8 @@ import MasksPanel from './components/panel/right/MasksPanel';
 import AIPanel from './components/panel/right/AIPanel';
 import PresetsPanel from './components/panel/right/PresetsPanel';
 import TetheringPanel from './components/panel/right/TetheringPanel';
+import WorkflowPanel from './components/workflow/WorkflowPanel';
+import WorkflowGlobals from './components/workflow/WorkflowGlobals';
 import ProjectPanel from './components/video/ProjectPanel';
 import InspectorPanel from './components/video/inspector/InspectorPanel';
 import EffectsPanel from './components/video/EffectsPanel';
@@ -914,6 +916,8 @@ function App() {
               <PresetsPanel onNavigateToCommunity={() => setUI({ activeView: 'community' })} />
             </LookPanelFrame>
           );
+        case Panel.Workflow:
+          return <WorkflowPanel onLibraryRefresh={handleLibraryRefresh} onOpenFolder={handleTreeFolderSelect} />;
         case Panel.Tethering:
           return <TetheringPanel onLibraryRefresh={handleLibraryRefresh} onImageSelect={handleImageSelect} />;
         case Panel.MediaPool:
@@ -971,6 +975,7 @@ function App() {
       thumbnailAspectRatio,
       groupBadgeInfo,
       handleBackToLibrary,
+      handleLibraryRefresh,
     ],
   );
 
@@ -1371,6 +1376,7 @@ const AppWrapper = () => {
   return (
     <ContextMenuProvider>
       <App />
+      <WorkflowGlobals />
       <GlobalTooltip />
     </ContextMenuProvider>
   );

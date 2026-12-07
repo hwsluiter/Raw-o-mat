@@ -89,7 +89,25 @@ pub fn extract_xmp_tags(content: &str) -> Vec<String> {
     tags
 }
 
+/// Raw-o-mat: XMP sidecars are named like darktable does (`P1040001.RW2.xmp`).
+/// The old RapidRAW form (`P1040001.xmp`) is still read when no darktable file exists.
+pub fn darktable_xmp_path(image_path: &Path) -> PathBuf {
+    let mut name = image_path.file_name().unwrap_or_default().to_os_string();
+    name.push(".xmp");
+    image_path.with_file_name(name)
+}
+
 pub fn resolve_xmp_path(image_path: &Path) -> Option<PathBuf> {
+    let darktable = darktable_xmp_path(image_path);
+    if darktable.exists() {
+        return Some(darktable);
+    }
+    let mut darktable_upper = image_path.file_name().unwrap_or_default().to_os_string();
+    darktable_upper.push(".XMP");
+    let darktable_upper = image_path.with_file_name(darktable_upper);
+    if darktable_upper.exists() {
+        return Some(darktable_upper);
+    }
     let xmp_path = image_path.with_extension("xmp");
     let xmp_path_upper = image_path.with_extension("XMP");
     if xmp_path.exists() {
@@ -176,7 +194,7 @@ pub fn sync_metadata_to_xmp(
     }
 
     let _xmp = XMP_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
-    let xmp_path = source_path.with_extension("xmp");
+    let xmp_path = darktable_xmp_path(source_path);
     let mut actual_xmp = resolve_xmp_path(source_path);
 
     if actual_xmp.is_none() {
@@ -224,6 +242,7 @@ pub fn sync_metadata_to_xmp(
         let normal_tags: Vec<String> = current_tags
             .into_iter()
             .filter(|t| !t.starts_with(COLOR_TAG_PREFIX))
+            .filter(|t| !t.starts_with(crate::workflow::FILING_TAG_PREFIX))
             .collect();
 
         if let Some(lbl) = label {

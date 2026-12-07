@@ -1,0 +1,40 @@
+# Umzug
+
+Der Umzug kopiert bewertete Gruppen aus dem geöffneten Ordner an ihr Ziel und legt danach die Originale in den Papierkorb. Quelle ist meist der Eingang, es kann aber jeder Archivordner sein, zum Beispiel ein Backlog nach dem Nachbewerten. Sind mehrere Bilder markiert, nimmt er nur diese, sonst den ganzen Ordner.
+
+## Ablauf
+
+1. **Plan**: Zählung je Zielordner in Paaren (1 Paar = RAW + JPG + XMPs), dann Bestätigung.
+2. **Kopieren** mit Zähler. Jede Kopie wird Byte für Byte geprüft. Nur fehlerfreie Paare zählen als fertig.
+3. **Ergebnis**: kopiert, Kollisionen, Final-Ersetzungen, Kopierfehler. Bei Kopierfehlern bleiben die Originale der Gruppe im Eingang.
+4. **Papierkorb**: kopierte Originale, Abgelehntes, aussortierte JPGs oder RAWs, Final-Verlierer und Kollisionsreste kommen nach `<Papierkorb>\<Jahr>\<JJJJ-MM>`.
+5. **Schlussmeldung**: Unbewertete und 0-Sterne-Bilder bleiben im Eingang, fremde Dateien werden genannt.
+
+## Regeltabelle (Voreinstellung)
+
+| Bewertung | RAW | JPG |
+|---|---|---|
+| 5 | `<Ziel> Final RAW` | `<Ziel> Final` |
+| 4 | Hauptordner | Hauptordner |
+| 3 | Hauptordner | Papierkorb |
+| 2 | Papierkorb | Hauptordner |
+| 1 | `<Ziel> Backlog` | `<Ziel> Backlog` |
+| Abgelehnt | Papierkorb | Papierkorb |
+| 0 / unbewertet | bleibt im Eingang | bleibt im Eingang |
+
+`<Ziel>` ist der Ordner der Ablageart. Die Unterordner liegen im Zielordner, zum Beispiel `M:\2026\2026-12\2026-12 Backlog`.
+
+- **Partner fehlt**: Bei 3 Sternen ohne RAW kommt das JPG in den Hauptordner, bei 2 Sternen ohne JPG das RAW.
+- Bei 2 Sternen gilt „RAW immer behalten“ bewusst nicht.
+- Die Tabelle änderst du unter Einstellungen → Workflow → Regeln.
+
+## Kollisionen
+
+| Ort | gleicher Inhalt | anderer Inhalt |
+|---|---|---|
+| Hauptordner, Backlog | überspringen, Eingangskopie in den Papierkorb | neue Datei mit Zusatz `_2` behalten, melden |
+| Final, Final RAW | überspringen | neuere Datei gewinnt, ältere samt XMP in den Papierkorb |
+
+## Bild schon im Archiv
+
+Kennt das Importbuch dasselbe Bild schon an einer anderen Stelle im Archiv, gilt: Ist die Eingangskopie höher bewertet, steigt die Archivkopie in den neuen Zielordner auf (samt Begleitdateien, mit der höheren Bewertung). Ist sie niedriger oder gleich bewertet, bleibt das Archiv, wie es ist, die Eingangskopie geht in den Papierkorb. Es gibt keinen Abstieg. Damit das greift, müssen die Bestände initialisiert sein (siehe Bestand und Duplikate).

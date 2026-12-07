@@ -44,6 +44,8 @@ export enum Panel {
   Effects = 'effects',
   Captions = 'captions',
   Mixer = 'mixer',
+  // Raw-o-mat: culling menu (import, filing types, move, trash)
+  Workflow = 'workflow',
 }
 
 export type PanelRegion = 'leftTop' | 'leftBottom' | 'rightTop' | 'rightBottom';
