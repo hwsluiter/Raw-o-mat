@@ -1,6 +1,24 @@
 # X-Touch Mini: Drehen, Zuschneiden, Weißabgleich
 
-Die Tasten von Layer A wählen ein Modul, die Drehregler 1 bis 8 stellen dann dessen Werte. Ein zweiter Druck auf dieselbe Taste wählt das Modul wieder ab. Die Tasten 7 und 8 der unteren Reihe machen das Drehen zehnmal schneller oder zehnmal langsamer, solange du sie hältst.
+Die Tasten von Layer A wählen ein Modul, die Drehregler 1 bis 8 stellen dann dessen Werte. Die Tasten 7 und 8 der unteren Reihe machen das Drehen zehnmal schneller oder zehnmal langsamer, solange du sie hältst.
+
+## Module wählen, ein- und ausschalten
+
+Wie in darktable lässt sich jedes Modul einzeln ausschalten. Ein ausgeschaltetes Modul wird nicht mitgerechnet, seine Werte bleiben aber erhalten.
+
+| Bedienung | Wirkung |
+|---|---|
+| Taste eines anderen Moduls | Wählt das Modul. Es klappt im Bearbeiten-Panel auf und wird ganz sichtbar, das vorige Modul klappt zu. Ein- oder ausgeschaltet bleibt jedes Modul, wie es war. |
+| Taste des gewählten Moduls | Schaltet das Modul aus oder wieder ein. |
+| Drehregler drücken | Setzt genau diesen Wert auf den Vorschlag von RapidRAW zurück, wie ein Doppelklick auf den Regler. Bei Zuschnitt-Kanten passiert nichts. |
+| LED der Taste | Leuchtet beim gewählten Modul, alle anderen sind aus. |
+| LED-Ring am Drehregler | Zeigt, wo der Regler steht. Halber Ring = Mitte. |
+
+Ob ein Modul an oder aus ist, siehst du im Bearbeiten-Panel am Auge neben dem Namen. Ist das Auge durchgestrichen, ist das Modul aus und seine Regler sind blass. Ein Klick auf das Auge schaltet ebenfalls um.
+
+Der frühere Block „Basic“ ist dafür in drei Gruppen geteilt, die sich einzeln ausschalten lassen: **Belichtung** (Belichtung, Helligkeit), **Kontrast** und **Schatten und Lichter** (Lichter, Schatten, Weiß, Schwarz). Lokaler Kontrast (Taste 6) und Dunstentfernung teilen sich in RapidRAW das Werkzeug „Präsenz“ und schalten deshalb nur gemeinsam. Drehen und Zuschneiden haben keinen Ausschalter.
+
+Schalten Windows und das X-Touch nichts durch, sieh unter „Fragen und Fehler“ nach.
 
 ## Drehen und Perspektive (obere Reihe, Taste 4)
 

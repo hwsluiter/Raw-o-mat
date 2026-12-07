@@ -113,6 +113,36 @@ export interface MidiAdjustDetail extends KnobTarget {
 
 export type MidiToggle = 'lensCorrection';
 
+// Layer A module buttons: first press selects (opens the module), a press on the
+// selected module switches it on or off like darktable's power button.
+export const MIDI_MODULE_EVENT = 'rawomat-module';
+// Encoder push: one slider back to its default, like a double click on it.
+export const MIDI_RESET_EVENT = 'rawomat-reset';
+
+export interface MidiModuleDetail {
+  action: 'show' | 'toggle';
+  tool: string | null;
+  section: string | null;
+  previousTool?: string | null;
+  previousSection?: string | null;
+}
+
+// Switchable tool and panel section behind each module (null: no on/off in RapidRAW).
+export const MODULE_TOOLS: Record<string, { tool: string | null; section: string | null }> = {
+  exposure: { tool: 'basicExposure', section: 'basic' },
+  shadowsHighlights: { tool: 'basicTone', section: 'basic' },
+  whiteBalance: { tool: 'whiteBalance', section: 'color' },
+  rotate: { tool: null, section: null },
+  crop: { tool: null, section: null },
+  // clarity, structure and dehaze share RapidRAW's "Presence" tool
+  localContrast: { tool: 'presence', section: 'details' },
+  toneMapping: { tool: 'basicContrast', section: 'basic' },
+  velvia: { tool: 'colorPresence', section: 'color' },
+  dehaze: { tool: 'presence', section: 'details' },
+  sharpen: { tool: 'sharpening', section: 'details' },
+  vignette: { tool: 'vignette', section: 'effects' },
+};
+
 const percent = (key: string, min = -100): KnobTarget => ({ key, step: 1, min, max: 100 });
 const edge = (key: string): KnobTarget => ({ key, step: 0.25, min: 0, max: 100 });
 const stops = (key: string): KnobTarget => ({ key, step: 0.05, min: -5, max: 5 });

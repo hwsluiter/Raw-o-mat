@@ -3847,6 +3847,11 @@
       "scanProgress": "{{current}} of {{total}} files (packages of 500)",
       "scanDone": "Done: {{found}} images, {{added}} new or changed read, {{unchanged}} unchanged, {{vanished}} no longer present.",
       "scanCancelled": "Cancelled after {{added}} files. A new start continues there."
+    },
+    "basicGroups": {
+      "exposure": "Exposure",
+      "contrast": "Contrast",
+      "tone": "Shadows and highlights"
     }
   }
 }

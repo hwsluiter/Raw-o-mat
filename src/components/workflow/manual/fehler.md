@@ -44,3 +44,13 @@
 
 - **Alle Einstellungen sind auf dem Anfangsstand**: Die Datei `workflow.json` war unlesbar. Raw-o-mat hat sie als `workflow.json.defekt` aufbewahrt (siehe [Dateien von Raw-o-mat](#dateien)).
 - **Änderungen wirken nicht**: Sie gelten erst nach **Speichern**, und nur für das aktive Profil.
+
+## Das X-Touch reagiert nicht
+
+Die LEDs am Gerät gehen an, aber in Raw-o-mat passiert nichts. Dann kommt meist schon in Windows nichts an. Auf diesem Rechner hat Windows 11 den neuen MIDI-Dienst (Windows MIDI Services). Prüfe:
+
+1. Ist darktable oder ein anderes MIDI-Programm offen? Schließen.
+2. X-Touch ab- und wieder anstecken, etwa 30 Sekunden warten.
+3. In der Registry unter `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32` dürfen für MIDI nur `midi = wdmaud.drv` und `midi1 = wdmaud2.drv` stehen. Ein zusätzlicher Eintrag wie `midi7 = wdmaud.drv` kann die Eingabe stören. Vorher sichern, dann entfernen und neu starten.
+
+Ob Raw-o-mat das Gerät gefunden hat, steht in der Protokolldatei `app.log` (Zeilen mit „MIDI“).

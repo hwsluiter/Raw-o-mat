@@ -3,6 +3,7 @@ import { listen } from '@tauri-apps/api/event';
 import { invoke } from '@tauri-apps/api/core';
 import { toast } from 'react-toastify';
 import { useEditorStore } from '../store/useEditorStore';
+import { getActiveTools, isToolActive } from '../utils/adjustments';
 import {
   CROP_PANEL_MODULES,
   DEFAULT_KNOBS,
@@ -14,7 +15,10 @@ import {
   LAYER_A_ENCODER_COUNT,
   MIDI_ACTION_EVENT,
   MIDI_ADJUST_EVENT,
+  MIDI_MODULE_EVENT,
+  MIDI_RESET_EVENT,
   MIDI_TOGGLE_EVENT,
+  MODULE_TOOLS,
   MODULE_KNOBS,
   MODULE_LABELS,
   NOTE_BINDINGS,
@@ -68,20 +72,35 @@ export const useMidiController = () => {
       }
     };
     let ringTimer: ReturnType<typeof setTimeout> | undefined;
+    let ledTimer: ReturnType<typeof setTimeout> | undefined;
+    const updateLedsSoon = () => {
+      clearTimeout(ledTimer);
+      ledTimer = setTimeout(() => updateLeds(), 80);
+    };
     const scheduleRings = () => {
       clearTimeout(ringTimer);
       ringTimer = setTimeout(updateRings, 60);
     };
     const stopRingWatch = useEditorStore.subscribe((state, prev) => {
-      if (state.adjustments !== prev.adjustments) scheduleRings();
+      if (state.adjustments !== prev.adjustments) {
+        scheduleRings();
+        if (activeModule) updateLedsSoon();
+      }
     });
 
-    // Button LEDs: the selected module's button stays lit, all others are off.
+    // Button LEDs: the selected module's button is lit, all others are off.
+    const moduleOn = (module: MidiModule) => {
+      const tool = MODULE_TOOLS[module]?.tool;
+      if (!tool) return true;
+      const adjustments = useEditorStore.getState().adjustments as any;
+      return isToolActive(getActiveTools(adjustments ?? {}), tool);
+    };
     const updateLeds = () => {
       for (const [note, button] of Object.entries(LAYER_A_BUTTONS)) {
         if (button.kind !== 'module') continue;
-        const on = activeModule === button.module;
-        invoke('midi_send', { bytes: [NOTE_ON | channel, Number(note), on ? 1 : 0] }).catch(() => {});
+        // the LED shows which module is selected; on/off is visible in the panel
+        const led = activeModule === button.module ? 1 : 0;
+        invoke('midi_send', { bytes: [NOTE_ON | channel, Number(note), led] }).catch(() => {});
       }
     };
 
@@ -98,15 +117,33 @@ export const useMidiController = () => {
         if (button.kind === 'module') setTimeout(updateLeds, 30);
         return true;
       } else if (button.kind === 'module') {
-        activeModule = activeModule === button.module ? null : button.module;
-        announce(activeModule ? MODULE_LABELS[activeModule] : 'Basis-Regler');
+        const { tool, section } = MODULE_TOOLS[button.module] ?? { tool: null, section: null };
+        if (activeModule === button.module) {
+          // second press on the selected module: switch it off or on, values stay
+          if (tool) {
+            const on = !moduleOn(button.module);
+            window.dispatchEvent(new CustomEvent(MIDI_MODULE_EVENT, { detail: { action: 'toggle', tool, section } }));
+            announce(`${MODULE_LABELS[button.module]}: ${on ? 'an' : 'aus'}`);
+          }
+        } else {
+          // another module: select and open it (the previous one folds up); on/off states stay
+          const previous = activeModule ? MODULE_TOOLS[activeModule] : null;
+          activeModule = button.module;
+          const off = tool && !moduleOn(button.module);
+          announce(`${MODULE_LABELS[button.module]}${off ? ' (aus)' : ''}`);
+          window.dispatchEvent(
+            new CustomEvent(MIDI_MODULE_EVENT, {
+              detail: { action: 'show', tool, section, previousTool: previous?.tool ?? null, previousSection: previous?.section ?? null },
+            }),
+          );
+          sentRing.clear();
+          scheduleRings();
+          if (CROP_PANEL_MODULES.includes(button.module)) {
+            fire({ kind: 'action', action: 'toggle_crop_panel' });
+          }
+        }
         // after the device's own momentary LED handling
         setTimeout(updateLeds, 30);
-        sentRing.clear();
-        scheduleRings();
-        if (activeModule && CROP_PANEL_MODULES.includes(activeModule)) {
-          fire({ kind: 'action', action: 'toggle_crop_panel' });
-        }
       } else if (button.kind === 'action') {
         fire({ kind: 'action', action: button.action });
       } else {
@@ -136,6 +173,14 @@ export const useMidiController = () => {
       channel = payload.status & 0x0f;
       const isNote = kind === NOTE_ON || kind === NOTE_OFF;
       if (isNote && pressLayerA(payload.data1, kind === NOTE_ON && payload.data2 > 0)) return;
+      // Layer A encoder push (notes 0-7): this slider back to its default
+      if (isNote && payload.data1 < LAYER_A_ENCODER_COUNT) {
+        if (kind === NOTE_ON && payload.data2 > 0) {
+          const target = (activeModule ? MODULE_KNOBS[activeModule] : DEFAULT_KNOBS)[payload.data1];
+          if (target) window.dispatchEvent(new CustomEvent(MIDI_RESET_EVENT, { detail: target.key }));
+        }
+        return;
+      }
       if (kind === NOTE_ON && payload.data2 > 0) {
         const binding = NOTE_BINDINGS[payload.data1];
         if (binding) fire(binding);

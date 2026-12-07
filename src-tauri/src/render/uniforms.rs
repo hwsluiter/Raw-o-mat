@@ -559,6 +559,11 @@ fn get_global_adjustments_from_json(
         }
     };
 
+    // a group counts only while the whole "Basic" block is on as well
+    let basic_val = |group: &str, key: &str, scale: f32| -> f32 {
+        if is_visible(group) { get_val("basic", key, scale, None) } else { 0.0 }
+    };
+
     let default_curve = serde_json::json!([{"x": 0.0, "y": 0.0}, {"x": 255.0, "y": 255.0}]);
     let curves_obj = js_adjustments.get("curves").cloned().unwrap_or_default();
 
@@ -671,13 +676,14 @@ fn get_global_adjustments_from_json(
     let grain_size = 0.243 * get_val("grain", "grainSize", SCALES.grain_size, Some(25.0)).exp2();
 
     GlobalAdjustments {
-        exposure: get_val("basic", "exposure", SCALES.exposure, None) + baseline_exposure,
-        brightness: get_val("basic", "brightness", SCALES.brightness, None),
-        contrast: get_val("basic", "contrast", SCALES.contrast, None),
-        highlights: get_val("basic", "highlights", SCALES.highlights, None),
-        shadows: get_val("basic", "shadows", SCALES.shadows, None),
-        whites: get_val("basic", "whites", SCALES.whites, None),
-        blacks: get_val("basic", "blacks", SCALES.blacks, None),
+        // Raw-o-mat: "Basic" is split into groups that can be switched off one by one.
+        exposure: basic_val("basicExposure", "exposure", SCALES.exposure) + baseline_exposure,
+        brightness: basic_val("basicExposure", "brightness", SCALES.brightness),
+        contrast: basic_val("basicContrast", "contrast", SCALES.contrast),
+        highlights: basic_val("basicTone", "highlights", SCALES.highlights),
+        shadows: basic_val("basicTone", "shadows", SCALES.shadows),
+        whites: basic_val("basicTone", "whites", SCALES.whites),
+        blacks: basic_val("basicTone", "blacks", SCALES.blacks),
 
         saturation: if is_monochrome {
             0.0

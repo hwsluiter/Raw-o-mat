@@ -3,7 +3,9 @@ import Slider from '../ui/Slider';
 import { Adjustments, BasicAdjustment } from '../../utils/adjustments';
 import { useState, useMemo, memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { areSectionPropsEqual } from '../../utils/adjustments';
+import { areSectionPropsEqual, getAdjustmentToolOrder } from '../../utils/adjustments';
+import AdjustmentSubSection from './AdjustmentSubSection';
+import { ReactNode } from 'react';
 
 interface BasicAdjustmentsProps {
   adjustments: Adjustments;
@@ -128,9 +130,19 @@ function BasicAdjustments({
   };
 
   const hideTonemapper = isForMask || appSettings?.tonemapperOverrideEnabled;
+  const toolOrder = getAdjustmentToolOrder('basic', appSettings?.adjustmentLayout?.toolOrder);
+  // Masks keep the flat list; the main image gets switchable groups.
+  const group = (id: string, title: string, children: ReactNode) =>
+    isForMask ? (
+      <div>{children}</div>
+    ) : (
+      <AdjustmentSubSection id={id} order={toolOrder.indexOf(id)} title={title}>
+        {children}
+      </AdjustmentSubSection>
+    );
 
-  return (
-    <div>
+  const exposureSliders = (
+    <>
       {hideTonemapper ? (
         <Slider
           resetKey="exposure"
@@ -153,6 +165,22 @@ function BasicAdjustments({
         />
       )}
       <Slider
+        resetKey="brightness"
+        label={t('adjustments.basic.brightness')}
+        max={5}
+        min={-5}
+        onChange={(e: any) => handleAdjustmentChange(BasicAdjustment.Brightness, e.target.value)}
+        speedEditId={BasicAdjustment.Brightness}
+        step={0.01}
+        value={adjustments.brightness}
+        onDragStateChange={onDragStateChange}
+      />
+    </>
+  );
+
+  const contrastSliders = (
+    <>
+      <Slider
         resetKey="contrast"
         label={t('adjustments.basic.contrast')}
         max={100}
@@ -163,6 +191,11 @@ function BasicAdjustments({
         value={adjustments.contrast}
         onDragStateChange={onDragStateChange}
       />
+    </>
+  );
+
+  const toneSliders = (
+    <>
       <Slider
         resetKey="highlights"
         label={t('adjustments.basic.highlights')}
@@ -207,17 +240,23 @@ function BasicAdjustments({
         value={adjustments.blacks}
         onDragStateChange={onDragStateChange}
       />
-      <Slider
-        resetKey="brightness"
-        label={t('adjustments.basic.brightness')}
-        max={5}
-        min={-5}
-        onChange={(e: any) => handleAdjustmentChange(BasicAdjustment.Brightness, e.target.value)}
-        speedEditId={BasicAdjustment.Brightness}
-        step={0.01}
-        value={adjustments.brightness}
-        onDragStateChange={onDragStateChange}
-      />
+    </>
+  );
+
+  if (isForMask) {
+    return (
+      <div>
+        {exposureSliders}
+        {contrastSliders}
+        {toneSliders}
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-4">
+      {group('basicExposure', t('workflow.basicGroups.exposure' as any), exposureSliders)}
+      {group('basicContrast', t('workflow.basicGroups.contrast' as any), contrastSliders)}
+      {group('basicTone', t('workflow.basicGroups.tone' as any), toneSliders)}
     </div>
   );
 }

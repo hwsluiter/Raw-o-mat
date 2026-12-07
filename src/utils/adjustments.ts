@@ -1400,6 +1400,12 @@ export interface AdjustmentSectionTool {
 }
 
 export const ADJUSTMENT_SECTION_TOOLS: Record<string, Array<AdjustmentSectionTool>> = {
+  // Raw-o-mat: Basic split into groups that can be switched off one by one (like darktable modules)
+  basic: [
+    { id: 'basicExposure', label: 'workflow.basicGroups.exposure' },
+    { id: 'basicContrast', label: 'workflow.basicGroups.contrast' },
+    { id: 'basicTone', label: 'workflow.basicGroups.tone' },
+  ],
   color: [
     { id: 'whiteBalance', label: 'adjustments.color.whiteBalance' },
     { id: 'colorPresence', label: 'adjustments.color.presence' },

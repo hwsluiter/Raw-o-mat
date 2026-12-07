@@ -43,12 +43,23 @@ import {
 import {
   MIDI_ACTION_EVENT,
   MIDI_ADJUST_EVENT,
+  MIDI_MODULE_EVENT,
+  MIDI_RESET_EVENT,
   MIDI_TOGGLE_EVENT,
   KELVIN_STEP,
   type MidiAdjustDetail,
+  type MidiModuleDetail,
   type MidiToggle,
 } from '../utils/midiMap';
-import { isLensCorrectionActive, LENS_CORRECTION_AUTO, LENS_CORRECTION_OFF } from '../utils/adjustments';
+import {
+  getActiveTools,
+  isLensCorrectionActive,
+  LENS_CORRECTION_AUTO,
+  LENS_CORRECTION_OFF,
+  toggleToolActive,
+  withToolCollapsed,
+} from '../utils/adjustments';
+import { getOpenImageDefaults } from '../utils/developDefaults';
 import { deleteActivePenPoint, hasActivePenPoint } from '../components/panel/editor/overlays/ShapeMaskOverlay';
 
 const SPEED_EDIT_IMAGE_DIRECTIONS: Record<string, number> = { KeyQ: -1, KeyE: 1 };
@@ -954,12 +965,62 @@ export const useKeyboardShortcuts = ({
       }));
     };
 
+    // Raw-o-mat: X-Touch module buttons (open / switch on-off) and encoder push (reset one slider)
+    const handleMidiModule = (event: Event) => {
+      const { action, tool, section, previousTool, previousSection } = (event as CustomEvent<MidiModuleDetail>).detail;
+      if (!midiEditable()) return;
+      if (action === 'toggle' && tool) {
+        setAdjustments((prev: any) => ({ ...prev, activeTools: toggleToolActive(getActiveTools(prev), tool) }));
+        return;
+      }
+      // fold up the previous module (its on/off state stays), open the new one fully
+      useUIStore.getState().setUI((state: any) => {
+        const sections = { ...state.collapsibleSectionsState };
+        if (previousSection && previousSection !== section) sections[previousSection] = false;
+        if (section) sections[section] = true;
+        return { collapsibleSectionsState: sections };
+      });
+      const settingsStore = useSettingsStore.getState();
+      let settings = settingsStore.appSettings;
+      if (settings) {
+        if (previousTool && previousTool !== tool) settings = withToolCollapsed(settings, previousTool, true);
+        if (tool) settings = withToolCollapsed(settings, tool, false);
+        if (settings !== settingsStore.appSettings) settingsStore.handleSettingsChange(settings);
+      }
+      // after the unfold animation: scroll so that all its sliders are visible
+      if (tool) {
+        setTimeout(() => {
+          document.querySelector(`[data-tool-id="${tool}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 400);
+      }
+    };
+    const handleMidiReset = async (event: Event) => {
+      const key = (event as CustomEvent<string>).detail;
+      if (!midiEditable() || key.startsWith('crop')) return;
+      const image = useEditorStore.getState().selectedImage;
+      if (key === 'rotation') {
+        setAdjustments((prev: any) => withRotation(prev, image, 0));
+        return;
+      }
+      const defaults: any = await getOpenImageDefaults();
+      setAdjustments((prev: any) => ({
+        ...prev,
+        [key]: defaults[key],
+        // Kelvin white balance is stored separately: back to "as shot" as well
+        ...((key === 'temperature' || key === 'tint') && prev.whiteBalance ? { whiteBalance: defaults.whiteBalance } : {}),
+      }));
+    };
+
     window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener(MIDI_MODULE_EVENT, handleMidiModule);
+    window.addEventListener(MIDI_RESET_EVENT, handleMidiReset);
     window.addEventListener(MIDI_ACTION_EVENT, handleMidiAction);
     window.addEventListener(MIDI_ADJUST_EVENT, handleMidiAdjust);
     window.addEventListener(MIDI_TOGGLE_EVENT, handleMidiToggle);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener(MIDI_MODULE_EVENT, handleMidiModule);
+      window.removeEventListener(MIDI_RESET_EVENT, handleMidiReset);
       window.removeEventListener(MIDI_ACTION_EVENT, handleMidiAction);
       window.removeEventListener(MIDI_ADJUST_EVENT, handleMidiAdjust);
       window.removeEventListener(MIDI_TOGGLE_EVENT, handleMidiToggle);
