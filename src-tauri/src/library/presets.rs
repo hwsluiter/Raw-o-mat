@@ -607,6 +607,17 @@ mod builtin_preset_tests {
         };
         assert_eq!(folder.name, "Lumix S5D");
         assert_eq!(folder.children.len(), 7);
+        assert_eq!(presets.len(), 4);
+
+        // A look added by an update joins its folder; nothing else comes back.
+        seeded.retain(|id| id != "raw-o-mat-1100d-velvia-50");
+        presets.remove(3);
+        assert!(merge_builtin_presets(&mut presets, &mut seeded, builtin()));
+        let PresetItem::Folder(canon) = &presets[3] else {
+            panic!("expected folder");
+        };
+        assert_eq!(canon.children.len(), 1);
+        assert_eq!(canon.children[0].name, "Velvia 50");
 
         presets.clear();
         assert!(!merge_builtin_presets(&mut presets, &mut seeded, builtin()));

@@ -104,12 +104,15 @@ export interface MidiAdjustDetail extends KnobTarget {
 export type MidiToggle = 'lensCorrection';
 
 const percent = (key: string, min = -100): KnobTarget => ({ key, step: 1, min, max: 100 });
+const edge = (key: string): KnobTarget => ({ key, step: 0.25, min: 0, max: 100 });
 const stops = (key: string): KnobTarget => ({ key, step: 0.05, min: -5, max: 5 });
 
 export type MidiModule =
   | 'exposure'
   | 'shadowsHighlights'
   | 'whiteBalance'
+  | 'rotate'
+  | 'crop'
   | 'localContrast'
   | 'toneMapping'
   | 'velvia'
@@ -121,6 +124,8 @@ export const MODULE_LABELS: Record<MidiModule, string> = {
   exposure: 'Belichtung',
   shadowsHighlights: 'Schatten und Lichter',
   whiteBalance: 'Weißabgleich',
+  rotate: 'Drehen und Perspektive',
+  crop: 'Zuschneiden',
   localContrast: 'Lokaler Kontrast',
   toneMapping: 'Tonwerte',
   velvia: 'Velvia',
@@ -134,6 +139,14 @@ export const MODULE_KNOBS: Record<MidiModule, Array<KnobTarget | null>> = {
   exposure: [stops('exposure'), percent('blacks'), stops('brightness')],
   shadowsHighlights: [percent('shadows'), percent('highlights'), percent('whites'), percent('blacks')],
   whiteBalance: [percent('temperature'), percent('tint')],
+  // Shear (encoder 4 in darktable) has no counterpart here.
+  rotate: [
+    { key: 'rotation', step: 0.1, min: -45, max: 45 },
+    percent('transformVertical'),
+    percent('transformHorizontal'),
+  ],
+  // Left, right, top, bottom edge; one step is 0.25 % of the image side.
+  crop: [edge('cropLeft'), edge('cropRight'), edge('cropTop'), edge('cropBottom')],
   localContrast: [percent('clarity'), percent('structure')],
   toneMapping: [percent('contrast'), stops('brightness'), percent('whites'), percent('blacks')],
   velvia: [percent('velviaStrength', 0), percent('velviaBias', 0)],
@@ -170,8 +183,8 @@ export const LAYER_A_BUTTONS: Record<number, LayerAButton> = {
   8: { kind: 'module', module: 'exposure' },
   9: { kind: 'module', module: 'shadowsHighlights' },
   10: { kind: 'module', module: 'whiteBalance' },
-  11: { kind: 'action', action: 'toggle_crop_panel' }, // rotate: crop panel, by mouse for now
-  12: { kind: 'action', action: 'toggle_crop_panel' }, // crop: crop panel, by mouse for now
+  11: { kind: 'module', module: 'rotate' },
+  12: { kind: 'module', module: 'crop' },
   13: { kind: 'module', module: 'localContrast' },
   14: { kind: 'module', module: 'toneMapping' },
   // 15 (colour curve) has no counterpart yet
@@ -185,6 +198,12 @@ export const LAYER_A_BUTTONS: Record<number, LayerAButton> = {
   22: { kind: 'modifier', modifier: 'fast' },
   23: { kind: 'modifier', modifier: 'slow' },
 };
+
+// Modules that work on the geometry open the crop panel when selected.
+export const CROP_PANEL_MODULES: MidiModule[] = ['rotate', 'crop'];
+
+// Kelvin white balance: one encoder step in Kelvin and in tint units.
+export const KELVIN_STEP = 50;
 
 export const FIRST_LAYER_A_ENCODER = 1;
 export const LAYER_A_ENCODER_COUNT = 8;

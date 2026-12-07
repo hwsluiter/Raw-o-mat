@@ -1,11 +1,11 @@
 # Bildstile
 
-Ein Bildstil ist eine Vorgabe, die mit einem Klick mehrere Regler auf einmal setzt. Mitgelieferte Bildstile stehen im Vorgaben-Panel der rechten Leiste, im Ordner **Lumix S5D**.
+Ein Bildstil ist eine Vorgabe, die mit einem Klick mehrere Regler auf einmal setzt. Mitgelieferte Bildstile stehen im Vorgaben-Panel der rechten Leiste, je Kamera in einem Ordner: **Lumix S5D**, **Pentax K20D**, **Konica Minolta 7D** und **Canon EOS 1100D**.
 
 ## Anwenden
 
 1. Bild in der Bearbeitung öffnen.
-2. Rechts das Vorgaben-Panel öffnen und den Ordner **Lumix S5D** aufklappen.
+2. Rechts das Vorgaben-Panel öffnen und den Ordner der Kamera aufklappen.
 3. Auf einen Bildstil klicken. Bleibst du mit der Maus darüber, siehst du vorher eine Vorschau.
 4. Mit dem Regler **Stärke** an der Vorgabe dosierst du die Wirkung.
 
@@ -38,7 +38,7 @@ Grundlage sind deine „Mein Bildstil“-Slots an der Kamera. Die erste Zeile je
 | Kodachrome 64 (Kamera) | Lebhaft | +2 | −1 | −1,5 | +2,5 | +2 | LOW | – |
 | Kodachrome 64 (Raw-o-mat) | | +21 | −8 | −12 | +23 | 36 | 15 | – |
 
-## Wie die Werte entstanden sind
+## Wie die S5D-Werte entstanden sind
 
 Die Kamerawerte sind belegt, sie stammen aus deiner Rezeptliste. Die Umrechnung in Reglerwerte ist **geschätzt**, Panasonic veröffentlicht keine:
 
@@ -54,6 +54,42 @@ Die Kamerawerte sind belegt, sie stammen aus deiner Rezeptliste. Die Umrechnung 
 | Filter Gelb | Farbton 55, Stärke 60 (Gelbfilter von Raw-o-mat) |
 
 Die Bildstile treffen deshalb die Richtung des Kamera-JPGs, aber noch nicht dessen Farben. Der eigene Farbcharakter der Basen (vor allem L.ClassicNeo) fehlt. Er wird erst durch das Einmessen an Bildpaaren aus RAW und Kamera-JPG erreicht.
+
+## Die sieben Filme der Canon EOS 1100D
+
+Grundlage ist deine Filmtabelle der Kamera (dieselben Filme wie im Filmrollen-Skript). Canon-Skalen: Schärfe 0 bis 7, Kontrast und Sättigung −4 bis +4.
+
+| Bildstil | Kamera | Raw-o-mat |
+|---|---|---|
+| Pentax Vivid | Standard, Schärfe 5, Kontrast +2, Sättigung +3 | Kontrast +16, Sättigung +22, Schärfe 40 |
+| Kodak Gold | Porträt, Schärfe 1, Kontrast +1, Sättigung +1, Farbton +1 | Kontrast +6, Sättigung +6, Schärfe 8 |
+| Velvia 50 | Landschaft, Schärfe 4, Kontrast +2, Sättigung +2 | Kontrast +16, Sättigung +20, Schärfe 32 |
+| Leica Mono Rot | Monochrom, Schärfe 5, Kontrast +3, Filter Rot | Schwarzweiß, Kontrast +18, Schärfe 40, Filter Rot |
+| Leica Mono Grün | Monochrom, Schärfe 5, Kontrast +3, Filter Grün | Schwarzweiß, Kontrast +18, Schärfe 40, Filter Grün |
+| Ilford HP5 | Monochrom, Schärfe 1, Kontrast −3, Filter Gelb | Schwarzweiß, Kontrast −18, Schärfe 8, Filter Gelb |
+| Kodak Ektar | Standard, Schärfe 5, Kontrast +2, Sättigung +3 | Kontrast +16, Sättigung +22, Schärfe 40 |
+
+Geschätzte Umrechnung: Kontrast und Sättigung 6 Punkte je Stufe, Schärfe 8 Punkte je Stufe, Basis Standard Kontrast +4 und Sättigung +4, Basis Landschaft Kontrast +4 und Sättigung +8, Basis Porträt ohne Zuschlag.
+
+- Pentax Vivid und Kodak Ektar haben an der Kamera dieselben Reglerwerte und unterscheiden sich nur im Weißabgleich. Als Bildstil sind sie deshalb gleich.
+- Der Farbton +1 von Kodak Gold und die Tonwert-Priorität der Kamera sind nicht nachgebildet.
+
+## Pentax K20D
+
+| Bildstil | Kamera | Raw-o-mat |
+|---|---|---|
+| Vivid (Lebendig) | Farbdynamik Lebendig, Sättigung +1, Kontrast +1 | Kontrast +12, Sättigung +18, Schärfe 20 |
+| Leica Mono | Monochrom, Filter ohne, Kontrast +1, Schärfe +2 | Schwarzweiß, Kontrast +6, Schärfe 36 |
+
+Geschätzte Umrechnung: 6 Punkte je Stufe, Schärfe 20 + 8 je Stufe, Basis Lebendig Kontrast +6 und Sättigung +12. Die Kamerawerte stammen aus deinem Regentage-Setup und dem Rezept „Leica-Mono-nah“. Die Schärfe von Vivid ist dort nicht notiert und mit 0 angenommen.
+
+## Konica Minolta 7D
+
+| Bildstil | Kamera | Raw-o-mat |
+|---|---|---|
+| Natural+ | Farbmodus Natürl.+, Digitaleffekte alle 0 (angenommen) | Kontrast +8, Schärfe 28 |
+
+Belegt ist nur, dass Natürl.+ laut Handbuch mehr Kontrast und Schärfe hat als Natürlich. Die Werte der Digitaleffekte (Kontrast, Schärfe, Sättigung, Farbton) sind nicht notiert.
 
 ## Mitgelieferte Bildstile ändern oder löschen
 

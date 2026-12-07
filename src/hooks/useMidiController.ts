@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { listen } from '@tauri-apps/api/event';
 import { toast } from 'react-toastify';
 import {
+  CROP_PANEL_MODULES,
   DEFAULT_KNOBS,
   ENCODER_STEP_BINDINGS,
   EncoderDecoder,
@@ -55,6 +56,9 @@ export const useMidiController = () => {
       } else if (button.kind === 'module') {
         activeModule = activeModule === button.module ? null : button.module;
         announce(activeModule ? MODULE_LABELS[activeModule] : 'Basis-Regler');
+        if (activeModule && CROP_PANEL_MODULES.includes(activeModule)) {
+          fire({ kind: 'action', action: 'toggle_crop_panel' });
+        }
       } else if (button.kind === 'action') {
         fire({ kind: 'action', action: button.action });
       } else {

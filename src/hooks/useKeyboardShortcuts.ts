@@ -16,7 +16,17 @@ import {
   useUIStore,
 } from '../store/useUIStore';
 import { useProcessStore } from '../store/useProcessStore';
-import { applyCrop, cancelCrop, useEditorActions } from './useEditorActions';
+import { applyCrop, cancelCrop, useEditorActions, withRotation } from './useEditorActions';
+import { getOrientedDimensions, isCropWithinBounds } from '../utils/cropUtils';
+import {
+  getWhiteBalanceMode,
+  MAX_TEMPERATURE,
+  MAX_TINT,
+  MIN_TEMPERATURE,
+  resolveWhiteBalance,
+  WhiteBalanceMode,
+  withKelvinWhiteBalance,
+} from '../utils/whiteBalance';
 import { useLibraryActions } from './useLibraryActions';
 import { getDevicePixelRatio } from '../utils/displayScale';
 import {
@@ -34,6 +44,7 @@ import {
   MIDI_ACTION_EVENT,
   MIDI_ADJUST_EVENT,
   MIDI_TOGGLE_EVENT,
+  KELVIN_STEP,
   type MidiAdjustDetail,
   type MidiToggle,
 } from '../utils/midiMap';
@@ -876,9 +887,60 @@ export const useKeyboardShortcuts = ({
     const handleMidiAdjust = (event: Event) => {
       const { key, delta, min, max } = (event as CustomEvent<MidiAdjustDetail>).detail;
       if (!midiEditable()) return;
+      const image = useEditorStore.getState().selectedImage;
       setAdjustments((prev: any) => {
-        // Kelvin white balance has its own model; the relative sliders only apply without it.
-        if ((key === 'temperature' || key === 'tint') && prev.whiteBalance) return prev;
+        if (key === 'temperature' || key === 'tint') {
+          // Kelvin mode: the encoder moves the absolute white balance, 50 K per step.
+          const asShot = image?.asShotWhiteBalance;
+          const kelvinMode = getWhiteBalanceMode(useSettingsStore.getState().appSettings) === WhiteBalanceMode.Kelvin;
+          if (asShot && (kelvinMode || prev.whiteBalance)) {
+            const current = resolveWhiteBalance(asShot, prev);
+            const stepsTurned = delta; // percent() targets use step 1
+            return withKelvinWhiteBalance(
+              prev,
+              key === 'temperature'
+                ? {
+                    ...current,
+                    temperature: Math.min(
+                      MAX_TEMPERATURE,
+                      Math.max(MIN_TEMPERATURE, Math.round(current.temperature + stepsTurned * KELVIN_STEP)),
+                    ),
+                  }
+                : { ...current, tint: Math.min(MAX_TINT, Math.max(-MAX_TINT, current.tint + stepsTurned)) },
+            );
+          }
+          if (prev.whiteBalance) return prev;
+        }
+        if (key === 'rotation') {
+          const next = Math.min(max, Math.max(min, (Number(prev.rotation) || 0) + delta));
+          return withRotation(prev, image, Math.round(next * 100) / 100);
+        }
+        if (key.startsWith('crop')) {
+          if (!image?.width || !image?.height) return prev;
+          const { width: W, height: H } = getOrientedDimensions(image.width, image.height, prev.orientationSteps || 0);
+          const crop = prev.crop ?? { unit: 'px', x: 0, y: 0, width: W, height: H };
+          let left = crop.x;
+          let top = crop.y;
+          let right = crop.x + crop.width;
+          let bottom = crop.y + crop.height;
+          const dx = (delta / 100) * W;
+          const dy = (delta / 100) * H;
+          const minSize = 32;
+          if (key === 'cropLeft') left = Math.min(right - minSize, Math.max(0, left + dx));
+          else if (key === 'cropRight') right = Math.max(left + minSize, Math.min(W, right + dx));
+          else if (key === 'cropTop') top = Math.min(bottom - minSize, Math.max(0, top + dy));
+          else bottom = Math.max(top + minSize, Math.min(H, bottom + dy));
+          const nextCrop = {
+            ...crop,
+            x: Math.round(left),
+            y: Math.round(top),
+            width: Math.round(right - left),
+            height: Math.round(bottom - top),
+          };
+          // A rotated image leaves empty corners; refuse a step that would reach into them.
+          if (!isCropWithinBounds(nextCrop, W, H, prev.rotation || 0)) return prev;
+          return { ...prev, aspectRatio: null, crop: nextCrop };
+        }
         const next = Math.min(max, Math.max(min, (Number(prev[key]) || 0) + delta));
         return { ...prev, [key]: Math.round(next * 100) / 100 };
       });
