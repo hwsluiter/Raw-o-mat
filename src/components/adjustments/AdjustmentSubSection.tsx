@@ -41,7 +41,14 @@ export default function AdjustmentSubSection({ actions, children, id, order, tit
   return (
     <div className="p-1 bg-bg-tertiary rounded-md" style={{ order }} data-tool-id={id}>
       <div className="group/visibility flex items-center gap-2 cursor-pointer select-none" onClick={handleToggle}>
-        <Text variant={TextVariants.heading} className={clsx(!visibility && 'grow')}>
+        <Text
+          variant={TextVariants.heading}
+          className={clsx(
+            !visibility && 'grow',
+            // Raw-o-mat: a switched-off module is visible at a glance (dimmed, italic)
+            visibility && !visibility.isVisible && 'opacity-40 italic',
+          )}
+        >
           {title}
         </Text>
         {visibility && (
