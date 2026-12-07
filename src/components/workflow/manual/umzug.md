@@ -37,4 +37,10 @@ Der Umzug kopiert bewertete Gruppen aus dem geöffneten Ordner an ihr Ziel und l
 
 ## Bild schon im Archiv
 
-Kennt das Importbuch dasselbe Bild schon an einer anderen Stelle im Archiv, gilt: Ist die Eingangskopie höher bewertet, steigt die Archivkopie in den neuen Zielordner auf (samt Begleitdateien, mit der höheren Bewertung). Ist sie niedriger oder gleich bewertet, bleibt das Archiv, wie es ist, die Eingangskopie geht in den Papierkorb. Es gibt keinen Abstieg. Damit das greift, müssen die Bestände initialisiert sein (siehe Bestand und Duplikate).
+Kennt das Importbuch dasselbe Bild schon an einer anderen Stelle im selben Bereich des Archivs, gilt: Ist die Eingangskopie höher bewertet, steigt die Archivkopie in den neuen Zielordner auf (samt Begleitdateien, mit der höheren Bewertung). Ist sie niedriger oder gleich bewertet, bleibt das Archiv, wie es ist, die Eingangskopie geht in den Papierkorb. Es gibt keinen Abstieg. Damit das greift, müssen die Bestände initialisiert sein (siehe Bestand und Duplikate).
+
+Die Zeitablage und jedes Projekt sind dabei getrennte Bereiche, wie bei der Duplikatsuche. Liegt ein Bild schon in einem Projekt und du ziehst es mit Ablageart Standard um, wird es zusätzlich in die Zeitablage kopiert, und umgekehrt. Raw-o-mat verlässt sich auch nicht allein auf das Importbuch: Die Archivkopie zählt nur, wenn sie Byte für Byte mit der Eingangskopie übereinstimmt.
+
+## Begleitdateien
+
+XMP-, `.rrdata`- und `.rrexif`-Dateien ziehen mit ihrem Bild um, auch die Bearbeitungen virtueller Kopien. Im Papierkorb liegen Bild und Begleitdateien einer Gruppe im selben Ordner. Mehr dazu im Kapitel [Dateien von Raw-o-mat](#dateien).

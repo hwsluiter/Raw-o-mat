@@ -3,7 +3,7 @@
 
 use super::book::{Book, Entry, EntryState, read_facts};
 use super::config::{Profile, load_config};
-use super::trash::to_trash;
+use super::trash::to_trash_in;
 use super::{hash_file, image_kind};
 use crate::metadata::sidecar::update_primary_metadata;
 use rayon::prelude::*;
@@ -34,8 +34,18 @@ fn file_mtime(m: &fs::Metadata) -> i64 {
         .unwrap_or(0)
 }
 
-fn under(path: &str, root: &str) -> bool {
-    !root.trim().is_empty() && path.to_lowercase().starts_with(&root.trim_end_matches('\\').to_lowercase())
+/// True when `path` lies inside the folder `root` (not for `M:\\Projekte alt`
+/// when the root is `M:\\Projekte`).
+pub(super) fn under(path: &str, root: &str) -> bool {
+    let r = root.trim().trim_end_matches(['\\', '/']).to_lowercase();
+    if r.is_empty() {
+        return false;
+    }
+    let p = path.to_lowercase();
+    match p.strip_prefix(&r) {
+        Some(rest) => rest.is_empty() || rest.starts_with(['\\', '/']),
+        None => false,
+    }
 }
 
 #[tauri::command]
@@ -62,6 +72,12 @@ fn scan(app: &AppHandle) -> Result<ScanReport, String> {
     let mut report = ScanReport::default();
     let mut todo: Vec<(PathBuf, u64, i64)> = Vec::new();
     let mut seen = std::collections::HashSet::new();
+    // A missing drive must not look like "all images are gone".
+    for root in &profile.scan_folders {
+        if !Path::new(root).is_dir() {
+            return Err(format!("Ordner nicht erreichbar: {root}"));
+        }
+    }
     for root in &profile.scan_folders {
         let _ = app.emit("workflow-progress", serde_json::json!({"phase":"scanList","current":0,"total":0,"name":root}));
         for e in walkdir::WalkDir::new(root).into_iter().filter_map(|e| e.ok()) {
@@ -201,10 +217,11 @@ fn class_of(profile: &Profile, path: &Path) -> String {
     }
 }
 
-fn area_of(profile: &Profile, path: &str) -> String {
+pub(super) fn area_of(profile: &Profile, path: &str) -> String {
     if under(path, &profile.projects_root) {
-        let rest = &path[profile.projects_root.trim_end_matches('\\').len()..];
-        let name = rest.trim_start_matches('\\').split('\\').next().unwrap_or("");
+        let root_len = profile.projects_root.trim().trim_end_matches(['\\', '/']).len();
+        let rest = path.get(root_len..).unwrap_or("");
+        let name = rest.trim_start_matches(['\\', '/']).split(['\\', '/']).next().unwrap_or("");
         return format!("Projekt {name}");
     }
     "Zeitablage".into()
@@ -327,18 +344,24 @@ pub async fn workflow_duplicates_apply(groups: Vec<DupGroup>, app_handle: AppHan
             }
             for f in g.files.iter().filter(|f| !f.keep) {
                 let p = PathBuf::from(&f.path);
+                // "sure" means identical bytes: check again right before the file goes
+                if g.sure && !super::files_equal(&kp, &p).unwrap_or(false) {
+                    res.errors.push(format!("Nicht mehr identisch, behalten: {}", p.display()));
+                    continue;
+                }
+                let trash_dir = super::trash::trash_dir_for(&profile, &p);
                 let name = p.file_name().unwrap_or_default().to_string_lossy().to_string();
                 let side: Vec<PathBuf> = [".xmp", ".XMP", ".rrdata", ".rrexif"]
                     .iter()
                     .map(|s| p.with_file_name(format!("{name}{s}")))
                     .filter(|s| s.exists())
                     .collect();
-                match to_trash(&profile, &p, None) {
+                match to_trash_in(&profile, &p, &trash_dir) {
                     Ok(dest) => {
                         res.trashed += 1;
                         let _ = book.moved(&f.path, &dest.to_string_lossy(), EntryState::Trashed);
                         for s in side {
-                            let _ = to_trash(&profile, &s, Some(&p));
+                            let _ = to_trash_in(&profile, &s, &trash_dir);
                         }
                     }
                     Err(e) => res.errors.push(e),
@@ -354,6 +377,22 @@ pub async fn workflow_duplicates_apply(groups: Vec<DupGroup>, app_handle: AppHan
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn under_needs_a_folder_boundary() {
+        assert!(under("M:\\Projekte\\Portale\\a.RW2", "M:\\Projekte"));
+        assert!(under("m:\\projekte\\Portale\\a.RW2", "M:\\Projekte\\"));
+        assert!(!under("M:\\Projekte alt\\a.RW2", "M:\\Projekte"));
+        assert!(under("M:\\2026\\a.RW2", "M:\\"));
+        assert!(!under("M:\\2026\\a.RW2", ""));
+    }
+
+    #[test]
+    fn areas() {
+        let p = Profile::default();
+        assert_eq!(area_of(&p, "M:\\Projekte\\Portale\\Portale Backlog\\a.RW2"), "Projekt Portale");
+        assert_eq!(area_of(&p, "M:\\2026\\2026-12\\a.RW2"), "Zeitablage");
+    }
 
     #[test]
     fn original_from_renamed() {

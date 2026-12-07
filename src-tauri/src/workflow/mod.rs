@@ -129,7 +129,13 @@ pub fn scan_folder(dir: &Path) -> std::io::Result<FolderScan> {
         while let Some(b) = sidecar_base(&base) {
             base = b.to_string();
         }
-        if let Some((g, idx)) = by_name.get(&base.to_lowercase()) {
+        // edits of a virtual copy: `P1.RW2.a1b2c3.rrdata` belongs to `P1.RW2`
+        let copy_of = crate::library::sidecars::parse_sidecar_name(&name)
+            .and_then(|(image, id)| id.map(|_| image.to_lowercase()));
+        if let Some((g, idx)) = by_name
+            .get(&base.to_lowercase())
+            .or_else(|| copy_of.as_ref().and_then(|n| by_name.get(n)))
+        {
             groups.get_mut(g).unwrap().members[*idx].sidecars.push(sc);
         } else if let Some(g) = groups.get_mut(&base.to_lowercase()) {
             g.loose.push(sc);
@@ -282,4 +288,66 @@ pub fn year_month(path: &Path) -> (String, String) {
 
 pub fn now_ts() -> i64 {
     chrono::Utc::now().timestamp()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn folder_groups_and_sidecars() {
+        let dir = std::env::temp_dir().join(format!("rawomat_scan_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        for n in [
+            "P1.JPG",
+            "P1.JPG.rrdata",
+            "P1.JPG.xmp",
+            "P1.JPG.a1b2c3.rrdata",
+            "P1.xmp",
+            "P2.jpg",
+            "notiz.txt",
+            "P9.JPG.xmp",
+        ] {
+            fs::write(dir.join(n), b"x").unwrap();
+        }
+        let scan = scan_folder(&dir).unwrap();
+        assert_eq!(scan.groups.len(), 2);
+        let g = scan.groups.iter().find(|g| g.stem == "P1").unwrap();
+        assert_eq!(g.members.len(), 1);
+        // rating file, darktable xmp and the virtual copy travel with the image
+        assert_eq!(g.members[0].sidecars.len(), 3);
+        assert_eq!(g.loose.len(), 1);
+        // text files and sidecars without an image are reported, never moved
+        assert_eq!(scan.foreign.len(), 2);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn free_name_counts_up() {
+        let dir = std::env::temp_dir().join(format!("rawomat_free_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        assert_eq!(free_name(&dir, "P1.RW2"), dir.join("P1.RW2"));
+        fs::write(dir.join("P1.RW2"), b"x").unwrap();
+        assert_eq!(free_name(&dir, "P1.RW2"), dir.join("P1_2.RW2"));
+        assert_eq!(free_name(&dir, "P1.RW2.xmp"), dir.join("P1.RW2.xmp"));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn copy_is_checked_and_never_overwrites() {
+        let dir = std::env::temp_dir().join(format!("rawomat_copy_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let a = dir.join("a.bin");
+        let b = dir.join("sub").join("b.bin");
+        fs::write(&a, vec![7u8; 3_000_000]).unwrap();
+        copy_verified(&a, &b).unwrap();
+        assert!(files_equal(&a, &b).unwrap());
+        assert!(copy_verified(&a, &b).is_err());
+        fs::write(&a, b"anders").unwrap();
+        assert!(!files_equal(&a, &b).unwrap());
+        let _ = fs::remove_dir_all(&dir);
+    }
 }

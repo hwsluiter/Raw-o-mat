@@ -4,7 +4,8 @@
 use super::book::{Book, Entry, EntryState, read_facts};
 use super::config::{Dest, Profile, load_config};
 use super::filing::filing_of;
-use super::trash::to_trash;
+use super::inventory::{area_of, under};
+use super::trash::{to_trash_in, trash_dir_for};
 use super::{Group, Kind, copy_verified, files_equal, free_name, hash_file, now_ts, scan_folder, year_month};
 use crate::library::sidecars::parse_virtual_path;
 use crate::metadata::sidecar::{ImageFlag, load_primary_metadata, update_primary_metadata};
@@ -243,8 +244,14 @@ fn build(profile: &Profile, req: &MoveRequest) -> Result<Planned, String> {
             }
             "E" => {
                 let (y, m) = event_month.get(&info.name).cloned().unwrap_or(info.ym.clone());
-                let folder_name = format!("{}-{}", profile.month_folder(&y, &m), info.name);
-                let planned = PathBuf::from(&profile.archive_root).join(&y).join(&folder_name);
+                // no date at all: keep such events together instead of building "--Name"
+                let (folder_name, planned) = if y.is_empty() {
+                    let n = format!("_ohne_Datum-{}", info.name);
+                    (n.clone(), PathBuf::from(&profile.archive_root).join(&n))
+                } else {
+                    let n = format!("{}-{}", profile.month_folder(&y, &m), info.name);
+                    (n.clone(), PathBuf::from(&profile.archive_root).join(&y).join(&n))
+                };
                 if let Some(chosen) = req.event_targets.get(&info.name).filter(|s| !s.is_empty()) {
                     let base = PathBuf::from(chosen);
                     let folder_name = base.file_name().unwrap_or_default().to_string_lossy().to_string();
@@ -329,7 +336,7 @@ fn build(profile: &Profile, req: &MoveRequest) -> Result<Planned, String> {
                 sidecars,
             });
         }
-        if actions.iter().all(|a| a.dir.is_none()) {
+        if !actions.is_empty() && actions.iter().all(|a| a.dir.is_none()) {
             plan.trash_groups += 1;
         }
         let mut counted = HashSet::new();
@@ -376,12 +383,19 @@ fn renamed_sidecar(sidecar: &Path, old_image: &Path, new_image: &Path, dir: &Pat
     let new = new_image.file_name().unwrap_or_default().to_string_lossy().to_string();
     let old_stem = super::stem_of(&old).to_string();
     let new_stem = super::stem_of(&new).to_string();
-    let name = if sc.len() >= old.len() && sc[..old.len()].eq_ignore_ascii_case(&old) {
-        format!("{new}{}", &sc[old.len()..])
-    } else if sc.len() >= old_stem.len() && sc[..old_stem.len()].eq_ignore_ascii_case(&old_stem) {
-        format!("{new_stem}{}", &sc[old_stem.len()..])
+    // `get` instead of slicing: never panic on names with umlauts
+    let rest_after = |prefix: &str| {
+        sc.get(..prefix.len())
+            .filter(|head| head.eq_ignore_ascii_case(prefix))
+            .and_then(|_| sc.get(prefix.len()..))
+            .map(str::to_string)
+    };
+    let name = if let Some(rest) = rest_after(&old) {
+        format!("{new}{rest}")
+    } else if let Some(rest) = rest_after(&old_stem) {
+        format!("{new_stem}{rest}")
     } else {
-        sc
+        sc.clone()
     };
     dir.join(name)
 }
@@ -441,14 +455,20 @@ pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> R
 
                 // already in the archive somewhere else? (promotion / no demotion)
                 if let Some(paths) = hash_paths.get(&src_hash) {
+                    // Time archive and every project are separate areas: the same image
+                    // may live in a project and in the time archive (and in several projects).
+                    let target_area = area_of(&profile, &dir.to_string_lossy());
                     let archived: Vec<&String> = paths
                         .iter()
                         .filter(|p| {
                             let pp = Path::new(p);
                             pp.exists()
                                 && pp.parent() != Some(source_folder.as_path())
-                                && !p.to_lowercase().starts_with(&profile.trash_root.to_lowercase())
-                                && !p.to_lowercase().starts_with(&profile.inbox.to_lowercase())
+                                && !under(p, &profile.trash_root)
+                                && !under(p, &profile.inbox)
+                                && area_of(&profile, p) == target_area
+                                // the book may be out of date: trust only what is really identical
+                                && files_equal(&a.src, pp).unwrap_or(false)
                         })
                         .collect();
                     if let Some(existing) = archived.first() {
@@ -492,8 +512,9 @@ pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> R
                     } else if is_final {
                         if mtime(&a.src) > mtime(&target) {
                             let mut moved_ok = true;
+                            let trash_dir = trash_dir_for(&profile, &target);
                             for f in std::iter::once(target.clone()).chain(sidecars_of(&target)) {
-                                if let Err(e) = to_trash(&profile, &f, Some(&target)) {
+                                if let Err(e) = to_trash_in(&profile, &f, &trash_dir) {
                                     res.errors.push(e);
                                     moved_ok = false;
                                 }
@@ -565,12 +586,15 @@ pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> R
                 continue;
             }
             res.groups_done += 1;
+            // one trash folder for the whole group, worked out while the image still exists
+            let Some(trash_dir) = g.originals.first().map(|f| trash_dir_for(&profile, f)) else {
+                continue;
+            };
             for f in &g.originals {
                 if !f.exists() {
                     continue;
                 }
-                let hint = g.originals.first().cloned();
-                match to_trash(&profile, f, hint.as_deref()) {
+                match to_trash_in(&profile, f, &trash_dir) {
                     Ok(dest) => {
                         res.trashed_files += 1;
                         let _ = book.moved(&f.to_string_lossy(), &dest.to_string_lossy(), EntryState::Trashed);
@@ -592,10 +616,18 @@ mod tests {
 
     #[test]
     fn sidecar_rename() {
-        let d = Path::new("X:\\z");
-        let r = renamed_sidecar(Path::new("a\\P1.RW2.xmp"), Path::new("a\\P1.RW2"), Path::new("X:\\z\\P1_2.RW2"), d);
-        assert_eq!(r, Path::new("X:\\z\\P1_2.RW2.xmp"));
-        let r = renamed_sidecar(Path::new("a\\P1.xmp"), Path::new("a\\P1.RW2"), Path::new("X:\\z\\P1_2.RW2"), d);
-        assert_eq!(r, Path::new("X:\\z\\P1_2.xmp"));
+        // file names only, so the test also runs where `\\` is no path separator
+        let d = Path::new("ziel");
+        let r = renamed_sidecar(Path::new("P1.RW2.xmp"), Path::new("P1.RW2"), Path::new("P1_2.RW2"), d);
+        assert_eq!(r, d.join("P1_2.RW2.xmp"));
+        let r = renamed_sidecar(Path::new("P1.xmp"), Path::new("P1.RW2"), Path::new("P1_2.RW2"), d);
+        assert_eq!(r, d.join("P1_2.xmp"));
+        let r = renamed_sidecar(Path::new("P1.RW2.a1b2c3.rrdata"), Path::new("P1.RW2"), Path::new("P1_2.RW2"), d);
+        assert_eq!(r, d.join("P1_2.RW2.a1b2c3.rrdata"));
+        // umlauts and a sidecar that does not share the name must not panic
+        let r = renamed_sidecar(Path::new("Zürich.RW2.xmp"), Path::new("Zürich.RW2"), Path::new("Zürich_2.RW2"), d);
+        assert_eq!(r, d.join("Zürich_2.RW2.xmp"));
+        let r = renamed_sidecar(Path::new("ä.xmp"), Path::new("Zürich.RW2"), Path::new("Zürich.RW2"), d);
+        assert_eq!(r, d.join("ä.xmp"));
     }
 }
