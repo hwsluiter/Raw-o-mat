@@ -10,10 +10,10 @@ import { LibraryDisplayMode } from '../../types/settings';
 /** Culling view gets the most room: hide "Sources" (left panel) while it is open. */
 function useCullingSpace() {
   useEffect(() => {
-    let previous = useSettingsStore.getState().appSettings?.libraryDisplayMode;
+    // start from "unknown" so a culling view that is already on at start also hides Sources
+    let previous: LibraryDisplayMode | undefined = undefined;
     let leftWasVisible: boolean | null = null;
-    return useSettingsStore.subscribe((state) => {
-      const mode = state.appSettings?.libraryDisplayMode;
+    const apply = (mode: LibraryDisplayMode | undefined) => {
       if (mode === previous) return;
       const ui = useUIStore.getState();
       if (mode === LibraryDisplayMode.Cull) {
@@ -24,7 +24,9 @@ function useCullingSpace() {
         leftWasVisible = null;
       }
       previous = mode;
-    });
+    };
+    apply(useSettingsStore.getState().appSettings?.libraryDisplayMode);
+    return useSettingsStore.subscribe((state) => apply(state.appSettings?.libraryDisplayMode));
   }, []);
 }
 

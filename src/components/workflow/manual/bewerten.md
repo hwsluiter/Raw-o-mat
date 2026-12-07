@@ -20,7 +20,9 @@ Die Tooltips an den Sternen zeigen zuerst den Shortcut, dann, wohin RAW und JPG 
 
 ## Gruppen
 
-RAW und JPG sind einzeln sichtbar. Pro Gruppe (gleicher Name, RAW + JPG + XMPs) zählt die höchste Bewertung, du musst also nur eine Datei bewerten. Sterne schlagen Ablehnen: Abgelehnt gilt nur, wenn keine Datei der Gruppe Sterne hat.
+RAW und JPG sind einzeln sichtbar. Pro Gruppe (gleicher Name, RAW + JPG + XMPs) zählt die höchste Bewertung, du musst also nur eine Datei bewerten. Sterne schlagen Ablehnen: Abgelehnt gilt nur, wenn keine Datei der Gruppe Sterne hat. Beim Umzug bekommen die Archivkopien die Gruppenbewertung, eine Ablehnung einzelner Dateien wird dort entfernt.
+
+Tipp: In den Ansichtsoptionen der Bibliothek (Symbol oben rechts) fasst **Group RAW + JPEG** beide Dateien zu einem Vorschaubild zusammen. Dann siehst du jedes Motiv nur einmal.
 
 ## Sortieren-Ansicht
 

@@ -548,6 +548,16 @@ pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> R
                         ok = false;
                     }
                 }
+                // the archived copy carries the group's rating, never a reject flag
+                if g.rating > 0 {
+                    let r = g.rating as u8;
+                    let _ = update_primary_metadata(&target, true, |m| {
+                        m.rating = r;
+                        if m.flag == Some(ImageFlag::Reject) {
+                            m.flag = None;
+                        }
+                    });
+                }
             }
             book.put(&new_entries)?;
             if !ok {
