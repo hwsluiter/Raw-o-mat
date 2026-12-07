@@ -2,34 +2,57 @@ import { Fragment, ReactNode } from 'react';
 import clsx from 'clsx';
 import WfModal, { useWT } from './WfModal';
 import { useWorkflowStore } from './workflowStore';
-import ueberblick from './manual/ueberblick.md?raw';
-import importMd from './manual/import.md?raw';
-import bewerten from './manual/bewerten.md?raw';
-import ablagearten from './manual/ablagearten.md?raw';
-import umzug from './manual/umzug.md?raw';
-import papierkorb from './manual/papierkorb.md?raw';
-import bestand from './manual/bestand.md?raw';
-import einstellungen from './manual/einstellungen.md?raw';
-import profile from './manual/profile.md?raw';
-
 // The manual is German only (as agreed). Keep it in step with every change.
-export const CHAPTERS: { id: string; text: string }[] = [
-  { id: 'ueberblick', text: ueberblick },
-  { id: 'import', text: importMd },
-  { id: 'bewerten', text: bewerten },
-  { id: 'ablagearten', text: ablagearten },
-  { id: 'umzug', text: umzug },
-  { id: 'papierkorb', text: papierkorb },
-  { id: 'bestand', text: bestand },
-  { id: 'einstellungen', text: einstellungen },
-  { id: 'profile', text: profile },
+// Every `manual/*.md` file is a chapter: the file name is the chapter id, the
+// first line (`# Title`) its title. A new chapter only needs its file and, for
+// a fixed place in the list, an entry in ORDER (others follow at the end).
+const FILES = import.meta.glob<string>('./manual/*.md', { query: '?raw', import: 'default', eager: true });
+
+const ORDER = [
+  'ueberblick',
+  'erster-testlauf',
+  'import',
+  'bewerten',
+  'ablagearten',
+  'umzug',
+  'papierkorb',
+  'bestand',
+  'einstellungen',
+  'profile',
+  'bildstile',
+  'velvia',
+  'xtouch',
+  'tasten',
+  'dateien',
+  'fehler',
+  'aenderungen',
 ];
+
+const rank = (id: string) => {
+  const i = ORDER.indexOf(id);
+  return i < 0 ? ORDER.length : i;
+};
+
+export const CHAPTERS: { id: string; text: string }[] = Object.entries(FILES)
+  .map(([path, text]) => ({ id: path.replace(/^.*\/|\.md$/g, ''), text }))
+  .sort((x, y) => rank(x.id) - rank(y.id) || x.id.localeCompare(y.id));
 
 const titleOf = (md: string) => md.split('\n')[0].replace(/^#\s*/, '');
 
 function inline(text: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(#[a-z0-9-]+\))/g);
   return parts.map((p, i) => {
+    const link = p.match(/^\[([^\]]+)\]\(#([a-z0-9-]+)\)$/);
+    if (link)
+      return (
+        <button
+          key={i}
+          className="underline text-accent"
+          onClick={() => useWorkflowStore.getState().set({ manualChapter: link[2] })}
+        >
+          {link[1]}
+        </button>
+      );
     if (p.startsWith('**') && p.endsWith('**')) return <strong key={i}>{p.slice(2, -2)}</strong>;
     if (p.startsWith('`') && p.endsWith('`'))
       return (

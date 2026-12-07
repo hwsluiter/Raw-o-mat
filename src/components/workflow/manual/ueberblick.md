@@ -19,4 +19,11 @@ Alles findest du im **Culling-Menü** in der rechten Leiste (Icon unter den Pres
 
 ## Erst testen
 
-Starte mit dem Profil **Test**. Es zeigt auf `C:\Fototest` statt auf `M:`. Lege dort eine kleine „Karte“ an (`C:\Fototest\Karte\DCIM`) mit ein paar Bildpaaren und spiele den ganzen Weg einmal durch.
+Starte mit dem Profil **Test**. Es zeigt auf `C:\Fototest` statt auf `M:`. Lege dort eine kleine „Karte“ an (`C:\Fototest\Karte\DCIM`) mit ein paar Bildpaaren und spiele den ganzen Weg einmal durch. Die Schritte stehen im Kapitel [Erster Testlauf](#erster-testlauf).
+
+## Wo du was findest
+
+- Tasten auf einen Blick: [Tasten](#tasten)
+- Welche Dateien Raw-o-mat anlegt und wo: [Dateien von Raw-o-mat](#dateien)
+- Wenn etwas nicht klappt: [Fragen und Fehler](#fehler)
+- Was sich zuletzt geändert hat: [Stand des Handbuchs](#aenderungen)

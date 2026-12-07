@@ -239,11 +239,23 @@ fn config_path(app: &AppHandle) -> Result<PathBuf, String> {
 }
 
 pub fn load_config(app: &AppHandle) -> WorkflowConfig {
-    config_path(app)
-        .ok()
-        .and_then(|p| fs::read_to_string(p).ok())
-        .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default()
+    let Ok(path) = config_path(app) else {
+        return WorkflowConfig::default();
+    };
+    let Ok(text) = fs::read_to_string(&path) else {
+        return WorkflowConfig::default();
+    };
+    match serde_json::from_str(&text) {
+        Ok(cfg) => cfg,
+        Err(_) => {
+            // unreadable settings: keep a copy before the defaults get saved over them
+            let backup = path.with_extension("json.defekt");
+            if !backup.exists() {
+                let _ = fs::copy(&path, &backup);
+            }
+            WorkflowConfig::default()
+        }
+    }
 }
 
 pub fn store_config(app: &AppHandle, cfg: &WorkflowConfig) -> Result<(), String> {

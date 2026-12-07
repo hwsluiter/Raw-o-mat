@@ -30,29 +30,49 @@ pub fn trash_dir_for(profile: &Profile, file: &Path) -> PathBuf {
     }
 }
 
-/// Moves a file into the trash folder that matches its date. Returns the new path.
-pub fn to_trash(profile: &Profile, file: &Path, dir_hint: Option<&Path>) -> Result<PathBuf, String> {
-    let dir = match dir_hint {
-        Some(d) => trash_dir_for(profile, d),
-        None => trash_dir_for(profile, file),
-    };
+/// Moves a file into the given trash folder and returns the new path. For a whole group work
+/// out the folder once with `trash_dir_for` (while the image still exists and its date can be read),
+/// so image and sidecars end up in the same trash folder.
+pub fn to_trash_in(profile: &Profile, file: &Path, dir: &Path) -> Result<PathBuf, String> {
     let name = file.file_name().unwrap_or_default().to_string_lossy().to_string();
-    let dest = free_name(&dir, &name);
+    let dest = free_name(dir, &name);
     move_file(file, &dest)?;
     log(profile, &dest);
     Ok(dest)
 }
 
 fn log(profile: &Profile, path: &Path) {
+    log_many(profile, std::slice::from_ref(&path.to_path_buf()));
+}
+
+fn log_many(profile: &Profile, paths: &[PathBuf]) {
+    if paths.is_empty() {
+        return;
+    }
     let log_path = PathBuf::from(&profile.trash_root).join(LOG_NAME);
     if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(log_path) {
-        let line = serde_json::to_string(&LogLine {
-            path: path.to_string_lossy().to_string(),
-            at: now_ts(),
-        })
-        .unwrap_or_default();
-        let _ = writeln!(f, "{line}");
+        let at = now_ts();
+        let mut buf = String::new();
+        for path in paths {
+            buf.push_str(
+                &serde_json::to_string(&LogLine {
+                    path: path.to_string_lossy().to_string(),
+                    at,
+                })
+                .unwrap_or_default(),
+            );
+            buf.push('\n');
+        }
+        let _ = f.write_all(buf.as_bytes());
     }
+}
+
+/// A file is expired when the trash log says it entered the trash before `limit`.
+/// Files the log does not know (put there by hand or by an older script) are
+/// never expired: their grace period starts when Raw-o-mat first sees them.
+/// The file date is no help here, a moved photo keeps its old date.
+fn is_expired(logged_at: Option<i64>, limit: i64) -> bool {
+    logged_at.is_some_and(|at| at < limit)
 }
 
 fn trashed_times(profile: &Profile) -> HashMap<String, i64> {
@@ -89,6 +109,7 @@ fn expired_files(profile: &Profile) -> (TrashInfo, Vec<PathBuf>) {
         ..Default::default()
     };
     let mut expired = Vec::new();
+    let mut unknown = Vec::new();
     if !root.exists() {
         return (info, expired);
     }
@@ -99,19 +120,17 @@ fn expired_files(profile: &Profile) -> (TrashInfo, Vec<PathBuf>) {
         let size = e.metadata().map(|m| m.len()).unwrap_or(0);
         info.total_files += 1;
         info.total_bytes += size;
-        let at = times.get(&e.path().to_string_lossy().to_lowercase()).copied().unwrap_or_else(|| {
-            e.metadata()
-                .ok()
-                .and_then(|m| m.modified().ok())
-                .map(|t| chrono::DateTime::<chrono::Utc>::from(t).timestamp())
-                .unwrap_or(0)
-        });
-        if at < limit {
+        let logged_at = times.get(&e.path().to_string_lossy().to_lowercase()).copied();
+        if logged_at.is_none() {
+            unknown.push(e.path().to_path_buf());
+        }
+        if is_expired(logged_at, limit) {
             info.expired_files += 1;
             info.expired_bytes += size;
             expired.push(e.into_path());
         }
     }
+    log_many(profile, &unknown);
     (info, expired)
 }
 
@@ -159,4 +178,17 @@ pub async fn workflow_trash_empty(app_handle: AppHandle) -> Result<TrashInfo, St
     })
     .await
     .map_err(|e| e.to_string())?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_logged_files_expire() {
+        assert!(is_expired(Some(100), 200));
+        assert!(!is_expired(Some(300), 200));
+        // unknown to the log: never deleted, whatever the file date says
+        assert!(!is_expired(None, 200));
+    }
 }

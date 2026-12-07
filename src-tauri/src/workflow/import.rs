@@ -83,6 +83,15 @@ fn wildcard_match(pattern: &str, text: &str) -> bool {
     pi == p.len()
 }
 
+/// Does a book entry in this state stop the same content from being imported again?
+fn blocks_reimport(state: &EntryState, skip_trashed: bool) -> bool {
+    match state {
+        EntryState::Active => true,
+        EntryState::Trashed => skip_trashed,
+        EntryState::Gone => false,
+    }
+}
+
 pub fn short_for(profile: &Profile, exif_model: &str) -> String {
     let m = exif_model.trim();
     if m.is_empty() {
@@ -242,8 +251,15 @@ pub async fn workflow_import_run(items: Vec<ImportItem>, app_handle: AppHandle) 
     tauri::async_runtime::spawn_blocking(move || {
         let profile = load_config(&app_handle).active();
         let mut book = Book::open(&app_handle, &profile)?;
-        let known_hashes: std::collections::HashSet<String> =
-            book.entries.values().filter(|e| !e.hash.is_empty()).map(|e| e.hash.clone()).collect();
+        // Contents the book knows and that still count: active files that exist, and
+        // trashed ones while "skip trashed" is on. Deleted ("gone") images may come back.
+        let mut known_hashes: std::collections::HashSet<String> = book
+            .entries
+            .values()
+            .filter(|e| !e.hash.is_empty())
+            .filter(|e| blocks_reimport(&e.state, profile.import.skip_trashed) && Path::new(&e.path).exists())
+            .map(|e| e.hash.clone())
+            .collect();
         let total = items.len();
         let mut report = ImportReport {
             total,
@@ -259,10 +275,11 @@ pub async fn workflow_import_run(items: Vec<ImportItem>, app_handle: AppHandle) 
             );
             let src = PathBuf::from(&item.src);
             let dir = PathBuf::from(&item.dest_dir);
-            let result: Result<Option<PathBuf>, String> = (|| {
+            // (file in the inbox, true = this run created it)
+            let result: Result<Option<(PathBuf, bool)>, String> = (|| {
                 let wanted = dir.join(&item.new_name);
                 if wanted.exists() && files_equal(&src, &wanted).unwrap_or(false) {
-                    return Ok(Some(wanted));
+                    return Ok(Some((wanted, false)));
                 }
                 let dest = free_name(&dir, &item.new_name);
                 if profile.import.verify {
@@ -271,16 +288,21 @@ pub async fn workflow_import_run(items: Vec<ImportItem>, app_handle: AppHandle) 
                     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
                     fs::copy(&src, &dest).map_err(|e| e.to_string())?;
                 }
-                Ok(Some(dest))
+                Ok(Some((dest, true)))
             })();
             match result {
-                Ok(Some(dest)) => {
+                Ok(Some((dest, created))) => {
                     let hash = hash_file(&dest).unwrap_or_default();
-                    if !hash.is_empty() && known_hashes.contains(&hash) && book.get(&dest.to_string_lossy()).is_none() {
-                        // same content already in the book: nothing is imported twice
+                    // Same content already in the book: nothing is imported twice. Only for
+                    // items the list showed as new (ticking a known image is a decision),
+                    // and only a copy made right now is removed, never an older file.
+                    if created && item.status == "new" && !hash.is_empty() && known_hashes.contains(&hash) {
                         let _ = fs::remove_file(&dest);
                         report.duplicates += 1;
                         continue;
+                    }
+                    if !hash.is_empty() {
+                        known_hashes.insert(hash.clone());
                     }
                     folders.insert(dir.to_string_lossy().to_string());
                     report.copied += 1;
@@ -327,7 +349,7 @@ mod tests {
             "{YYYY}-{MM}-{DD}_{hh}-{mm}-{ss}_{camera}_{original_filename}",
             "2026-12-07 14:03:59",
             "S5D",
-            Path::new("D:\\DCIM\\P1040001.RW2"),
+            Path::new("P1040001.RW2"),
         );
         assert_eq!(n, "2026-12-07_14-03-59_S5D_P1040001.RW2");
         let n = build_name(
@@ -337,6 +359,14 @@ mod tests {
             Path::new("P1040001.JPG"),
         );
         assert_eq!(n, "2026-12-07_14-03-59_P1040001.JPG");
+    }
+
+    #[test]
+    fn reimport_rules() {
+        assert!(blocks_reimport(&EntryState::Active, false));
+        assert!(blocks_reimport(&EntryState::Trashed, true));
+        assert!(!blocks_reimport(&EntryState::Trashed, false));
+        assert!(!blocks_reimport(&EntryState::Gone, true));
     }
 
     #[test]
