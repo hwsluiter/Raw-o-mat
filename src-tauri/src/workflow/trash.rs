@@ -34,7 +34,11 @@ pub fn trash_dir_for(profile: &Profile, file: &Path) -> PathBuf {
 /// out the folder once with `trash_dir_for` (while the image still exists and its date can be read),
 /// so image and sidecars end up in the same trash folder.
 pub fn to_trash_in(profile: &Profile, file: &Path, dir: &Path) -> Result<PathBuf, String> {
-    let name = file.file_name().unwrap_or_default().to_string_lossy().to_string();
+    let name = file
+        .file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .to_string();
     let dest = free_name(dir, &name);
     move_file(file, &dest)?;
     log(profile, &dest);
@@ -50,7 +54,11 @@ fn log_many(profile: &Profile, paths: &[PathBuf]) {
         return;
     }
     let log_path = PathBuf::from(&profile.trash_root).join(LOG_NAME);
-    if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(log_path) {
+    if let Ok(mut f) = fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(log_path)
+    {
         let at = now_ts();
         let mut buf = String::new();
         for path in paths {
@@ -113,14 +121,19 @@ fn expired_files(profile: &Profile) -> (TrashInfo, Vec<PathBuf>) {
     if !root.exists() {
         return (info, expired);
     }
-    for e in walkdir::WalkDir::new(&root).into_iter().filter_map(|e| e.ok()) {
+    for e in walkdir::WalkDir::new(&root)
+        .into_iter()
+        .filter_map(|e| e.ok())
+    {
         if !e.file_type().is_file() || e.file_name().to_string_lossy() == LOG_NAME {
             continue;
         }
         let size = e.metadata().map(|m| m.len()).unwrap_or(0);
         info.total_files += 1;
         info.total_bytes += size;
-        let logged_at = times.get(&e.path().to_string_lossy().to_lowercase()).copied();
+        let logged_at = times
+            .get(&e.path().to_string_lossy().to_lowercase())
+            .copied();
         if logged_at.is_none() {
             unknown.push(e.path().to_path_buf());
         }

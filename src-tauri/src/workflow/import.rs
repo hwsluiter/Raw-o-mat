@@ -108,7 +108,10 @@ pub fn short_for(profile: &Profile, exif_model: &str) -> String {
 
 /// Builds the new file name from the template. `captured` is "YYYY-MM-DD HH:MM:SS".
 pub fn build_name(template: &str, captured: &str, camera: &str, original: &Path) -> String {
-    let stem = original.file_stem().and_then(|s| s.to_str()).unwrap_or("bild");
+    let stem = original
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or("bild");
     let ext = original.extension().and_then(|s| s.to_str()).unwrap_or("");
     let part = |a: usize, b: usize| captured.get(a..b).unwrap_or("00").to_string();
     let mut r = template.to_string();
@@ -116,7 +119,7 @@ pub fn build_name(template: &str, captured: &str, camera: &str, original: &Path)
         // no empty camera part like "..._ _P104.." when the camera is unknown
         r = r.replace("_{camera}", "").replace("{camera}_", "");
     }
-    r = r.replace("{YYYY}", &captured.get(0..4).unwrap_or("0000"));
+    r = r.replace("{YYYY}", captured.get(0..4).unwrap_or("0000"));
     r = r.replace("{MM}", &part(5, 7));
     r = r.replace("{DD}", &part(8, 10));
     r = r.replace("{hh}", &part(11, 13));
@@ -124,7 +127,11 @@ pub fn build_name(template: &str, captured: &str, camera: &str, original: &Path)
     r = r.replace("{ss}", &part(17, 19));
     r = r.replace("{camera}", camera);
     r = r.replace("{original_filename}", stem);
-    if ext.is_empty() { r } else { format!("{r}.{ext}") }
+    if ext.is_empty() {
+        r
+    } else {
+        format!("{r}.{ext}")
+    }
 }
 
 fn captured_or_mtime(path: &Path, captured: String) -> String {
@@ -175,7 +182,10 @@ pub async fn workflow_import_preview(
             })
             .collect();
         let total = files.len();
-        let _ = app_handle.emit("workflow-progress", serde_json::json!({"phase":"preview","current":0,"total":total}));
+        let _ = app_handle.emit(
+            "workflow-progress",
+            serde_json::json!({"phase":"preview","current":0,"total":total}),
+        );
         let counter = std::sync::atomic::AtomicUsize::new(0);
         let mut items: Vec<ImportItem> = files
             .par_iter()
@@ -183,12 +193,19 @@ pub async fn workflow_import_preview(
                 let (captured, camera, serial) = read_facts(p);
                 let captured = captured_or_mtime(p, captured);
                 let n = counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                if n % 25 == 0 {
-                    let _ = app_handle.emit("workflow-progress", serde_json::json!({"phase":"preview","current":n,"total":total}));
+                if n.is_multiple_of(25) {
+                    let _ = app_handle.emit(
+                        "workflow-progress",
+                        serde_json::json!({"phase":"preview","current":n,"total":total}),
+                    );
                 }
                 ImportItem {
                     src: p.to_string_lossy().to_string(),
-                    old_name: p.file_name().unwrap_or_default().to_string_lossy().to_string(),
+                    old_name: p
+                        .file_name()
+                        .unwrap_or_default()
+                        .to_string_lossy()
+                        .to_string(),
                     size: fs::metadata(p).map(|m| m.len()).unwrap_or(0),
                     camera_exif: camera,
                     serial,
@@ -223,7 +240,9 @@ pub async fn workflow_import_preview(
                 &item.camera_short,
                 Path::new(&item.src),
             );
-            item.dest_dir = dest_dir_for(&profile, &item.captured).to_string_lossy().to_string();
+            item.dest_dir = dest_dir_for(&profile, &item.captured)
+                .to_string_lossy()
+                .to_string();
             if let Some(e) = quick.get(&quick_key(&item.old_name, item.size, &item.captured)) {
                 let trashed = e.state != EntryState::Active;
                 item.imported_at = e.imported_at;
@@ -236,7 +255,11 @@ pub async fn workflow_import_preview(
                 }
             }
         }
-        items.sort_by(|a, b| a.captured.cmp(&b.captured).then(a.old_name.cmp(&b.old_name)));
+        items.sort_by(|a, b| {
+            a.captured
+                .cmp(&b.captured)
+                .then(a.old_name.cmp(&b.old_name))
+        });
         Ok(ImportPreview {
             items,
             unknown_cameras: unknown.into_iter().collect(),
@@ -247,7 +270,10 @@ pub async fn workflow_import_preview(
 }
 
 #[tauri::command]
-pub async fn workflow_import_run(items: Vec<ImportItem>, app_handle: AppHandle) -> Result<ImportReport, String> {
+pub async fn workflow_import_run(
+    items: Vec<ImportItem>,
+    app_handle: AppHandle,
+) -> Result<ImportReport, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let profile = load_config(&app_handle).active();
         let mut book = Book::open(&app_handle, &profile)?;

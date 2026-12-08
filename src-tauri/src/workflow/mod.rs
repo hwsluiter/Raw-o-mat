@@ -101,7 +101,10 @@ pub fn scan_folder(dir: &Path) -> std::io::Result<FolderScan> {
             images.push(path);
         } else if sidecar_base(&name).is_some() {
             sidecars.push(path);
-        } else if !name.starts_with('.') && !name.eq_ignore_ascii_case("desktop.ini") && !name.eq_ignore_ascii_case("thumbs.db") {
+        } else if !name.starts_with('.')
+            && !name.eq_ignore_ascii_case("desktop.ini")
+            && !name.eq_ignore_ascii_case("thumbs.db")
+        {
             foreign.push(path);
         }
     }

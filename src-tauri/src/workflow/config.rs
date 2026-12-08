@@ -70,8 +70,18 @@ impl Default for ImportOptions {
     fn default() -> Self {
         // EXIF names are learned in the import preview (no guessing here).
         let cams = [
-            "S5D", "EPM1", "E-PL8", "1000D", "K200D", "K20D", "istDL", "A100",
-            "MinoltaBridgeCam", "FE-100", "1100D", "Jen5",
+            "S5D",
+            "EPM1",
+            "E-PL8",
+            "1000D",
+            "K200D",
+            "K20D",
+            "istDL",
+            "A100",
+            "MinoltaBridgeCam",
+            "FE-100",
+            "1100D",
+            "Jen5",
         ];
         ImportOptions {
             source: "D:\\DCIM".into(),
@@ -121,12 +131,36 @@ pub struct Profile {
 pub fn default_rules() -> Vec<Rule> {
     use Dest::*;
     vec![
-        Rule { rating: 5, raw: FinalRaw, jpg: Final },
-        Rule { rating: 4, raw: Main, jpg: Main },
-        Rule { rating: 3, raw: Main, jpg: Trash },
-        Rule { rating: 2, raw: Trash, jpg: Main },
-        Rule { rating: 1, raw: Backlog, jpg: Backlog },
-        Rule { rating: -1, raw: Trash, jpg: Trash },
+        Rule {
+            rating: 5,
+            raw: FinalRaw,
+            jpg: Final,
+        },
+        Rule {
+            rating: 4,
+            raw: Main,
+            jpg: Main,
+        },
+        Rule {
+            rating: 3,
+            raw: Main,
+            jpg: Trash,
+        },
+        Rule {
+            rating: 2,
+            raw: Trash,
+            jpg: Main,
+        },
+        Rule {
+            rating: 1,
+            raw: Backlog,
+            jpg: Backlog,
+        },
+        Rule {
+            rating: -1,
+            raw: Trash,
+            jpg: Trash,
+        },
     ]
 }
 
@@ -148,7 +182,12 @@ impl Default for Profile {
             projects: Vec::new(),
             events: Vec::new(),
             scan_folders: vec!["M:\\".into()],
-            keep_rank: vec!["final".into(), "main".into(), "backlog".into(), "inbox".into()],
+            keep_rank: vec![
+                "final".into(),
+                "main".into(),
+                "backlog".into(),
+                "inbox".into(),
+            ],
             trash_days: 30,
         }
     }
@@ -264,13 +303,20 @@ pub fn store_config(app: &AppHandle, cfg: &WorkflowConfig) -> Result<(), String>
     crate::library::file_ops::write_file_atomic(&path, json.as_bytes()).map_err(|e| e.to_string())
 }
 
-pub fn update_active_profile(app: &AppHandle, f: impl FnOnce(&mut Profile)) -> Result<Profile, String> {
+pub fn update_active_profile(
+    app: &AppHandle,
+    f: impl FnOnce(&mut Profile),
+) -> Result<Profile, String> {
     let mut cfg = load_config(app);
     let name = cfg.active().name;
     if cfg.profiles.is_empty() {
         cfg.profiles.push(Profile::default());
     }
-    let idx = cfg.profiles.iter().position(|p| p.name == name).unwrap_or(0);
+    let idx = cfg
+        .profiles
+        .iter()
+        .position(|p| p.name == name)
+        .unwrap_or(0);
     f(&mut cfg.profiles[idx]);
     let out = cfg.profiles[idx].clone();
     store_config(app, &cfg)?;
@@ -289,5 +335,9 @@ pub fn workflow_save_config(config: WorkflowConfig, app_handle: AppHandle) -> Re
 
 #[tauri::command]
 pub fn workflow_default_profile(test: bool) -> Profile {
-    if test { Profile::test_profile() } else { Profile::default() }
+    if test {
+        Profile::test_profile()
+    } else {
+        Profile::default()
+    }
 }

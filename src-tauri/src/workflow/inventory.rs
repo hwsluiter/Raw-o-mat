@@ -79,8 +79,14 @@ fn scan(app: &AppHandle) -> Result<ScanReport, String> {
         }
     }
     for root in &profile.scan_folders {
-        let _ = app.emit("workflow-progress", serde_json::json!({"phase":"scanList","current":0,"total":0,"name":root}));
-        for e in walkdir::WalkDir::new(root).into_iter().filter_map(|e| e.ok()) {
+        let _ = app.emit(
+            "workflow-progress",
+            serde_json::json!({"phase":"scanList","current":0,"total":0,"name":root}),
+        );
+        for e in walkdir::WalkDir::new(root)
+            .into_iter()
+            .filter_map(|e| e.ok())
+        {
             if CANCEL.load(Ordering::SeqCst) {
                 report.cancelled = true;
                 return Ok(report);
@@ -97,7 +103,9 @@ fn scan(app: &AppHandle) -> Result<ScanReport, String> {
             let Ok(meta) = e.metadata() else { continue };
             let (size, mt) = (meta.len(), file_mtime(&meta));
             match book.get(&p) {
-                Some(old) if old.size == size && old.mtime == mt && old.state == EntryState::Active => {
+                Some(old)
+                    if old.size == size && old.mtime == mt && old.state == EntryState::Active =>
+                {
                     report.unchanged += 1
                 }
                 _ => todo.push((e.into_path(), size, mt)),
@@ -160,13 +168,20 @@ fn scan(app: &AppHandle) -> Result<ScanReport, String> {
         book.put(&vanished)?;
         book.compact()?;
     }
-    let _ = app.emit("workflow-progress", serde_json::json!({"phase":"scan","current":total,"total":total}));
+    let _ = app.emit(
+        "workflow-progress",
+        serde_json::json!({"phase":"scan","current":total,"total":total}),
+    );
     Ok(report)
 }
 
 /// Original camera file name from a renamed file `YYYY-MM-DD_HH-MM-SS_<cam>_<orig>`.
 fn original_name(path: &Path) -> String {
-    let name = path.file_name().unwrap_or_default().to_string_lossy().to_string();
+    let name = path
+        .file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .to_string();
     if super::date_from_name(&name).is_some() {
         let parts: Vec<&str> = name.splitn(4, '_').collect();
         if parts.len() == 4 {
@@ -208,7 +223,9 @@ fn class_of(profile: &Profile, path: &Path) -> String {
         .and_then(|d| d.file_name())
         .map(|s| s.to_string_lossy().to_string())
         .unwrap_or_default();
-    if parent.ends_with(&format!(" {}", profile.final_raw_name)) || parent.ends_with(&format!(" {}", profile.final_name)) {
+    if parent.ends_with(&format!(" {}", profile.final_raw_name))
+        || parent.ends_with(&format!(" {}", profile.final_name))
+    {
         "final".into()
     } else if parent.ends_with(&format!(" {}", profile.backlog_name)) {
         "backlog".into()
@@ -219,9 +236,17 @@ fn class_of(profile: &Profile, path: &Path) -> String {
 
 pub(super) fn area_of(profile: &Profile, path: &str) -> String {
     if under(path, &profile.projects_root) {
-        let root_len = profile.projects_root.trim().trim_end_matches(['\\', '/']).len();
+        let root_len = profile
+            .projects_root
+            .trim()
+            .trim_end_matches(['\\', '/'])
+            .len();
         let rest = path.get(root_len..).unwrap_or("");
-        let name = rest.trim_start_matches(['\\', '/']).split(['\\', '/']).next().unwrap_or("");
+        let name = rest
+            .trim_start_matches(['\\', '/'])
+            .split(['\\', '/'])
+            .next()
+            .unwrap_or("");
         return format!("Projekt {name}");
     }
     "Zeitablage".into()
@@ -248,14 +273,18 @@ pub async fn workflow_duplicates(app_handle: AppHandle) -> Result<Vec<DupGroup>,
                     .and_then(|d| d.file_name())
                     .map(|s| s.to_string_lossy().to_lowercase())
                     .unwrap_or_default();
-                !(parent.ends_with(&exports_suffix) && image_kind(Path::new(&e.path)) == Some(super::Kind::Jpg))
+                !(parent.ends_with(&exports_suffix)
+                    && image_kind(Path::new(&e.path)) == Some(super::Kind::Jpg))
             })
             .collect();
         let rank = |c: &str| profile.keep_rank.iter().position(|r| r == c).unwrap_or(99);
         let mut out = Vec::new();
         let mut by_hash: HashMap<(String, String), Vec<&Entry>> = HashMap::new();
         for e in &live {
-            by_hash.entry((area_of(&profile, &e.path), e.hash.clone())).or_default().push(e);
+            by_hash
+                .entry((area_of(&profile, &e.path), e.hash.clone()))
+                .or_default()
+                .push(e);
         }
         let mut sure_paths = std::collections::HashSet::new();
         for ((area, hash), list) in by_hash {
@@ -269,20 +298,31 @@ pub async fn workflow_duplicates(app_handle: AppHandle) -> Result<Vec<DupGroup>,
         }
         let mut by_facts: HashMap<(String, String), Vec<&Entry>> = HashMap::new();
         for e in &live {
-            if e.captured.is_empty() || e.orig_name.is_empty() || sure_paths.contains(&e.path.to_lowercase()) {
+            if e.captured.is_empty()
+                || e.orig_name.is_empty()
+                || sure_paths.contains(&e.path.to_lowercase())
+            {
                 continue;
             }
             let key = format!("{}|{}|{}", e.captured, e.camera, e.orig_name.to_lowercase());
-            by_facts.entry((area_of(&profile, &e.path), key)).or_default().push(e);
+            by_facts
+                .entry((area_of(&profile, &e.path), key))
+                .or_default()
+                .push(e);
         }
         for ((area, key), list) in by_facts {
-            let distinct: std::collections::HashSet<&str> = list.iter().map(|e| e.hash.as_str()).collect();
+            let distinct: std::collections::HashSet<&str> =
+                list.iter().map(|e| e.hash.as_str()).collect();
             if list.len() < 2 || distinct.len() < 2 {
                 continue;
             }
             out.push(make_group(&profile, key, false, area, &list, &rank));
         }
-        out.sort_by(|a, b| b.sure.cmp(&a.sure).then(a.files[0].path.cmp(&b.files[0].path)));
+        out.sort_by(|a, b| {
+            b.sure
+                .cmp(&a.sure)
+                .then(a.files[0].path.cmp(&b.files[0].path))
+        });
         Ok(out)
     })
     .await
@@ -309,11 +349,20 @@ fn make_group(
             }
         })
         .collect();
-    files.sort_by(|a, b| rank(&a.class).cmp(&rank(&b.class)).then(a.path.cmp(&b.path)));
+    files.sort_by(|a, b| {
+        rank(&a.class)
+            .cmp(&rank(&b.class))
+            .then(a.path.cmp(&b.path))
+    });
     if sure && let Some(f) = files.first_mut() {
         f.keep = true;
     }
-    DupGroup { key, sure, area, files }
+    DupGroup {
+        key,
+        sure,
+        area,
+        files,
+    }
 }
 
 #[derive(Serialize, Default)]
@@ -326,13 +375,18 @@ pub struct DupApplyResult {
 /// Keeps the file marked `keep` in every group, gives it the highest rating of
 /// the group and moves the others (with sidecars) into the trash.
 #[tauri::command]
-pub async fn workflow_duplicates_apply(groups: Vec<DupGroup>, app_handle: AppHandle) -> Result<DupApplyResult, String> {
+pub async fn workflow_duplicates_apply(
+    groups: Vec<DupGroup>,
+    app_handle: AppHandle,
+) -> Result<DupApplyResult, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let profile = load_config(&app_handle).active();
         let mut book = Book::open(&app_handle, &profile)?;
         let mut res = DupApplyResult::default();
         for g in groups {
-            let Some(keeper) = g.files.iter().find(|f| f.keep) else { continue };
+            let Some(keeper) = g.files.iter().find(|f| f.keep) else {
+                continue;
+            };
             let best = g.files.iter().map(|f| f.rating).max().unwrap_or(0).max(0) as u8;
             let kp = PathBuf::from(&keeper.path);
             if best > 0 {
@@ -346,11 +400,16 @@ pub async fn workflow_duplicates_apply(groups: Vec<DupGroup>, app_handle: AppHan
                 let p = PathBuf::from(&f.path);
                 // "sure" means identical bytes: check again right before the file goes
                 if g.sure && !super::files_equal(&kp, &p).unwrap_or(false) {
-                    res.errors.push(format!("Nicht mehr identisch, behalten: {}", p.display()));
+                    res.errors
+                        .push(format!("Nicht mehr identisch, behalten: {}", p.display()));
                     continue;
                 }
                 let trash_dir = super::trash::trash_dir_for(&profile, &p);
-                let name = p.file_name().unwrap_or_default().to_string_lossy().to_string();
+                let name = p
+                    .file_name()
+                    .unwrap_or_default()
+                    .to_string_lossy()
+                    .to_string();
                 let side: Vec<PathBuf> = [".xmp", ".XMP", ".rrdata", ".rrexif"]
                     .iter()
                     .map(|s| p.with_file_name(format!("{name}{s}")))
@@ -390,7 +449,10 @@ mod tests {
     #[test]
     fn areas() {
         let p = Profile::default();
-        assert_eq!(area_of(&p, "M:\\Projekte\\Portale\\Portale Backlog\\a.RW2"), "Projekt Portale");
+        assert_eq!(
+            area_of(&p, "M:\\Projekte\\Portale\\Portale Backlog\\a.RW2"),
+            "Projekt Portale"
+        );
         assert_eq!(area_of(&p, "M:\\2026\\2026-12\\a.RW2"), "Zeitablage");
     }
 
