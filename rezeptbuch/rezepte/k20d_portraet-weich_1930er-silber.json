@@ -1,5 +1,5 @@
 {
- "exposure": 0,
+ "exposure": 1.0,
  "baselineExposure": true,
  "toneMapper": "agx",
  "contrast": 3,
@@ -65,6 +65,7 @@
  "vignetteAmount": -35,
  "glowAmount": 12,
  "sharpness": -10,
+ "rezeptbuchJpegBelichtung": 0.25,
  "pointCurves": {
   "luma": [
    {

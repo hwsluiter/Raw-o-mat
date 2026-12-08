@@ -1,10 +1,11 @@
 {
- "exposure": 0,
+ "exposure": 0.5,
  "baselineExposure": true,
  "toneMapper": "agx",
  "velviaStrength": 70,
  "velviaBias": 100,
  "contrast": 18,
  "saturation": 8,
- "blacks": -8
+ "blacks": -8,
+ "rezeptbuchJpegBelichtung": 0
 }

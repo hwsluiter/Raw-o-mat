@@ -45,7 +45,7 @@
         },
         {
           "x": 255,
-          "y": 216
+          "y": 224
         }
       ]
     },
@@ -59,7 +59,7 @@
       },
       "shadows": {
         "hue": 30,
-        "saturation": 24,
+        "saturation": 18,
         "luminance": 0
       },
       "midtones": {
@@ -69,7 +69,7 @@
       },
       "highlights": {
         "hue": 48,
-        "saturation": 14,
+        "saturation": 10,
         "luminance": 0
       }
     },

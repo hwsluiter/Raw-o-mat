@@ -81,17 +81,18 @@ if ($treffer.Success) {
     $rezeptText = $rezeptText.Replace($lutMarke + $lutDatei, $lutJson)
 }
 
-# --- Belichtung aufschlagen (in Blenden, zum Abstimmen) --------------------------------
-if ($Belichtung -ne 0) {
-    $kultur = [System.Globalization.CultureInfo]::InvariantCulture
-    $stelle = [regex]::Match($rezeptText, '"exposure":\s*(-?[0-9.]+)')
-    if (-not $stelle.Success) { Abbruch "Im Rezept fehlt der Eintrag exposure." }
-    $neu = [double]::Parse($stelle.Groups[1].Value, $kultur) + $Belichtung
-    $rezeptText = $rezeptText.Remove($stelle.Index, $stelle.Length).Insert($stelle.Index, '"exposure": ' + $neu.ToString($kultur))
-}
-
-# Fertige JPEGs sind kein RAW: fuer sie gilt die einfache Tonwert-Abbildung der App
-$rezeptTextJpeg = $rezeptText.Replace('"toneMapper": "agx"', '"toneMapper": "basic"')
+# --- Belichtung: RAW und fertige JPEGs bekommen verschiedene Werte ----------------------
+$kultur = [System.Globalization.CultureInfo]::InvariantCulture
+$stelle = [regex]::Match($rezeptText, '"exposure":\s*(-?[0-9.]+)')
+$stelleJpeg = [regex]::Match($rezeptText, '"rezeptbuchJpegBelichtung":\s*(-?[0-9.]+)')
+if (-not ($stelle.Success -and $stelleJpeg.Success)) { Abbruch "Im Rezept fehlt ein Belichtungs-Eintrag. Bitte rezepte\ neu erzeugen (bauen.py)." }
+$wertRaw = [double]::Parse($stelle.Groups[1].Value, $kultur) + $Belichtung
+$wertJpeg = [double]::Parse($stelleJpeg.Groups[1].Value, $kultur) + $Belichtung
+$vorher = $rezeptText.Substring(0, $stelle.Index)
+$nachher = $rezeptText.Substring($stelle.Index + $stelle.Length)
+$rezeptText = $vorher + '"exposure": ' + $wertRaw.ToString($kultur) + $nachher
+# Fertige JPEGs sind kein RAW: einfache Tonwert-Abbildung der App, kein RAW-Aufschlag
+$rezeptTextJpeg = ($vorher + '"exposure": ' + $wertJpeg.ToString($kultur) + $nachher).Replace('"toneMapper": "agx"', '"toneMapper": "basic"')
 
 # --- Bilder suchen --------------------------------------------------------------------
 $quellOrdner = (Resolve-Path -LiteralPath $Ordner).Path.TrimEnd('\')

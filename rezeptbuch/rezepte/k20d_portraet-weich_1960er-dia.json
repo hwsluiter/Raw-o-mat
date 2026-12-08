@@ -1,5 +1,5 @@
 {
- "exposure": 0,
+ "exposure": 1.0,
  "baselineExposure": true,
  "toneMapper": "agx",
  "contrast": 1,
@@ -84,6 +84,7 @@
   "shadowHue": 350,
   "shadowSaturation": 6
  },
+ "rezeptbuchJpegBelichtung": 0.25,
  "pointCurves": {
   "luma": [
    {

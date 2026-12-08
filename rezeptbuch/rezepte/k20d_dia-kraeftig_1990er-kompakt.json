@@ -1,5 +1,5 @@
 {
- "exposure": 0,
+ "exposure": 0.5,
  "baselineExposure": true,
  "toneMapper": "agx",
  "velviaStrength": 70,
@@ -83,6 +83,7 @@
   "shadowHue": 160,
   "shadowSaturation": 5
  },
+ "rezeptbuchJpegBelichtung": 0,
  "pointCurves": {
   "luma": [
    {

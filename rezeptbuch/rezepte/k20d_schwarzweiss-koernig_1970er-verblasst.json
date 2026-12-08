@@ -1,5 +1,5 @@
 {
- "exposure": 0,
+ "exposure": 0.5,
  "baselineExposure": true,
  "toneMapper": "agx",
  "monochromeEnabled": true,
@@ -50,7 +50,7 @@
    },
    {
     "x": 255,
-    "y": 216
+    "y": 224
    }
   ]
  },
@@ -64,7 +64,7 @@
   },
   "shadows": {
    "hue": 30,
-   "saturation": 24,
+   "saturation": 18,
    "luminance": 0
   },
   "midtones": {
@@ -74,7 +74,7 @@
   },
   "highlights": {
    "hue": 48,
-   "saturation": 14,
+   "saturation": 10,
    "luminance": 0
   }
  },
@@ -87,6 +87,7 @@
   "shadowHue": 35,
   "shadowSaturation": 10
  },
+ "rezeptbuchJpegBelichtung": 0,
  "pointCurves": {
   "luma": [
    {
@@ -125,7 +126,7 @@
    },
    {
     "x": 255,
-    "y": 216
+    "y": 224
    }
   ]
  },

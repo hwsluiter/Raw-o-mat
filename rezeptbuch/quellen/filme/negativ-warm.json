@@ -11,6 +11,8 @@
   },
   "regler": {
     "contrast": 0,
-    "saturation": 0
-  }
+    "saturation": 0,
+    "exposure": 0.5
+  },
+  "belichtungJpeg": 0.25
 }

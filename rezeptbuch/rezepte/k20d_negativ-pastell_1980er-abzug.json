@@ -1,5 +1,5 @@
 {
- "exposure": 0.2,
+ "exposure": 1.2,
  "baselineExposure": true,
  "toneMapper": "agx",
  "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
@@ -84,6 +84,7 @@
   "shadowHue": 260,
   "shadowSaturation": 4
  },
+ "rezeptbuchJpegBelichtung": 0.35,
  "pointCurves": {
   "luma": [
    {

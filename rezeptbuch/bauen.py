@@ -61,7 +61,13 @@ def rezept(kamera, film, jahrzehnt):
     if jahrzehnt:
         regler = mischen(regler, jahrzehnt["regler"])
     # immer vorhanden, damit Rezeptbuch.ps1 mit -Belichtung dort einen Wert aufschlagen kann
-    regler = {"exposure": regler.get("exposure", 0), **regler}
+    regler = {"exposure": round(regler.get("exposure", 0), 2), **regler}
+    # Belichtung fuer fertige Kamera-JPEGs: ohne den RAW-Aufschlag der Kamera-Basis.
+    # Die App kennt diesen Eintrag nicht und uebergeht ihn; Rezeptbuch.ps1 liest ihn.
+    jpeg = film.get("belichtungJpeg", film["regler"].get("exposure", 0))
+    if jahrzehnt:
+        jpeg += jahrzehnt["regler"].get("exposure", 0)
+    regler["rezeptbuchJpegBelichtung"] = round(jpeg, 2)
     if "curves" in regler:
         # die Oberflaeche zeigt die Punktkurve aus "pointCurves", gerechnet wird mit "curves"
         regler["pointCurves"] = regler["curves"]

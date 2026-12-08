@@ -10,6 +10,8 @@
     "quelle": "https://github.com/andreavolpato/spektrafilm"
   },
   "regler": {
-    "contrast": -5
-  }
+    "contrast": -5,
+    "exposure": 0.5
+  },
+  "belichtungJpeg": 0.25
 }
