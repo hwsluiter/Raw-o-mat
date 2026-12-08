@@ -1,0 +1,86 @@
+{
+  "name": "1980er Abzug",
+  "beschreibung": "Bunter Abzug vom Schnelllabor: kräftige Farben, leichter Magentastich, harte Schatten.",
+  "urheber": "Raw-o-mat",
+  "lizenz": "AGPL-3.0, wie Raw-o-mat",
+  "quelle": "eigene Reglerwerte, keine LUT",
+  "regler": {
+    "saturation": 10,
+    "contrast": 10,
+    "curves": {
+      "luma": [
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 255,
+          "y": 252
+        }
+      ],
+      "red": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 255,
+          "y": 255
+        }
+      ],
+      "green": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 255,
+          "y": 243
+        }
+      ],
+      "blue": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 255,
+          "y": 255
+        }
+      ]
+    },
+    "colorGrading": {
+      "balance": 0,
+      "blending": 50,
+      "global": {
+        "hue": 0,
+        "saturation": 0,
+        "luminance": 0
+      },
+      "shadows": {
+        "hue": 260,
+        "saturation": 16,
+        "luminance": 0
+      },
+      "midtones": {
+        "hue": 0,
+        "saturation": 0,
+        "luminance": 0
+      },
+      "highlights": {
+        "hue": 330,
+        "saturation": 12,
+        "luminance": 0
+      }
+    },
+    "grainAmount": 16,
+    "vignetteAmount": -10,
+    "monochromeToning": {
+      "balance": 0,
+      "highlightHue": 40,
+      "highlightSaturation": 4,
+      "shadowHue": 260,
+      "shadowSaturation": 4
+    }
+  }
+}

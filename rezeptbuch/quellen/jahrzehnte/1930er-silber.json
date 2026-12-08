@@ -1,0 +1,67 @@
+{
+  "name": "1930er Silber",
+  "beschreibung": "Schwarzweißabzug mit warmem Papierton, weichen Lichtern, grobem Korn und dunklen Ecken.",
+  "urheber": "Raw-o-mat",
+  "lizenz": "AGPL-3.0, wie Raw-o-mat",
+  "quelle": "eigene Reglerwerte, keine LUT",
+  "regler": {
+    "monochromeEnabled": true,
+    "monochromeFilm": "orthoPanchromatic",
+    "monochromeToning": {
+      "balance": 0,
+      "highlightHue": 45,
+      "highlightSaturation": 14,
+      "shadowHue": 35,
+      "shadowSaturation": 10
+    },
+    "curves": {
+      "luma": [
+        {
+          "x": 0,
+          "y": 14
+        },
+        {
+          "x": 255,
+          "y": 238
+        }
+      ],
+      "red": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 255,
+          "y": 255
+        }
+      ],
+      "green": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 255,
+          "y": 255
+        }
+      ],
+      "blue": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 255,
+          "y": 255
+        }
+      ]
+    },
+    "contrast": 8,
+    "grainAmount": 40,
+    "grainSize": 45,
+    "grainRoughness": 60,
+    "vignetteAmount": -35,
+    "glowAmount": 12,
+    "sharpness": -10
+  }
+}

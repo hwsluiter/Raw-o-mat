@@ -22,6 +22,7 @@ const ORDER = [
   'bildstile',
   'effekte',
   'velvia',
+  'rezeptbuch',
   'xtouch',
   'tasten',
   'dateien',

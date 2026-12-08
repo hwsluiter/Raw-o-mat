@@ -1,0 +1,125 @@
+{
+ "velviaStrength": 70,
+ "velviaBias": 100,
+ "contrast": 24,
+ "saturation": 2,
+ "blacks": -8,
+ "curves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 4
+   },
+   {
+    "x": 255,
+    "y": 250
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 18
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 240
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 4
+   },
+   {
+    "x": 255,
+    "y": 232
+   }
+  ]
+ },
+ "colorGrading": {
+  "balance": 0,
+  "blending": 50,
+  "global": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "shadows": {
+   "hue": 340,
+   "saturation": 20,
+   "luminance": 0
+  },
+  "midtones": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "highlights": {
+   "hue": 25,
+   "saturation": 16,
+   "luminance": 0
+  }
+ },
+ "grainAmount": 14,
+ "vignetteAmount": -22,
+ "monochromeToning": {
+  "balance": 0,
+  "highlightHue": 30,
+  "highlightSaturation": 8,
+  "shadowHue": 350,
+  "shadowSaturation": 6
+ },
+ "pointCurves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 4
+   },
+   {
+    "x": 255,
+    "y": 250
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 18
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 240
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 4
+   },
+   {
+    "x": 255,
+    "y": 232
+   }
+  ]
+ },
+ "curveMode": "point"
+}

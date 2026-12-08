@@ -1,0 +1,8 @@
+{
+ "contrast": -5,
+ "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+ "lutName": "K-Portra 400",
+ "lutSize": 25,
+ "lutIntensity": 100,
+ "lutIsSceneReferred": true
+}

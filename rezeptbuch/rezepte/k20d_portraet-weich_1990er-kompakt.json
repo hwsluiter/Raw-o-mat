@@ -1,0 +1,128 @@
+{
+ "contrast": -1,
+ "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+ "lutName": "K-Portra 400",
+ "lutSize": 25,
+ "lutIntensity": 100,
+ "lutIsSceneReferred": true,
+ "saturation": 4,
+ "curves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 8
+   },
+   {
+    "x": 255,
+    "y": 250
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 5
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ]
+ },
+ "colorGrading": {
+  "balance": 0,
+  "blending": 50,
+  "global": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "shadows": {
+   "hue": 160,
+   "saturation": 20,
+   "luminance": 0
+  },
+  "midtones": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "highlights": {
+   "hue": 45,
+   "saturation": 10,
+   "luminance": 0
+  }
+ },
+ "grainAmount": 10,
+ "grainSize": 20,
+ "vignetteAmount": -8,
+ "monochromeToning": {
+  "balance": 0,
+  "highlightHue": 45,
+  "highlightSaturation": 3,
+  "shadowHue": 160,
+  "shadowSaturation": 5
+ },
+ "pointCurves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 8
+   },
+   {
+    "x": 255,
+    "y": 250
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 5
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ]
+ },
+ "curveMode": "point"
+}

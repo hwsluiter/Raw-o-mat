@@ -1,0 +1,8 @@
+{
+ "exposure": 0.2,
+ "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+ "lutName": "F-Pro 400H",
+ "lutSize": 25,
+ "lutIntensity": 100,
+ "lutIsSceneReferred": true
+}

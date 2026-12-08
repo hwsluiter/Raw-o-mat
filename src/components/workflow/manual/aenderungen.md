@@ -2,6 +2,12 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 08.12.2026, Rezeptbuch
+
+- Neuer Ordner `rezeptbuch` im Quellordner: fünf Film-Rezepte und sechs Jahrzehnt-Looks für die Pentax K20D, dazu das Skript `Rezeptbuch.ps1`. Es rechnet einen ganzen Ordner und legt die Ergebnisse in **GRADED** ab.
+- Am Programm selbst ändert sich nichts.
+- Neues Kapitel: [Rezeptbuch](#rezeptbuch).
+
 ## 08.12.2026, Retro-Paletten
 
 - 20 neue Vorgaben im Ordner **Effekte**: Pop-Art-Raster, Glitch, Ölfarbe, Light Leak sowie Game Boy grün und grau, alle sechs CGA-Paletten, EGA mit 16 Farben, Hercules in grün, bernstein und weiß, 1 Bit schwarzweiß, Halbton schwarzweiß und farbig, Röhrenmonitor.

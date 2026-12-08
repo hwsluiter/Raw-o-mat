@@ -1,0 +1,106 @@
+{
+ "monochromeEnabled": true,
+ "monochromeFilm": "orthoPanchromatic",
+ "monochromeFilterHue": 40,
+ "monochromeFilterStrength": 40,
+ "contrast": 30,
+ "blacks": -6,
+ "grainAmount": 85,
+ "grainSize": 45,
+ "grainRoughness": 60,
+ "monochromeToning": {
+  "balance": 0,
+  "highlightHue": 45,
+  "highlightSaturation": 14,
+  "shadowHue": 35,
+  "shadowSaturation": 10
+ },
+ "curves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 14
+   },
+   {
+    "x": 255,
+    "y": 238
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ]
+ },
+ "vignetteAmount": -35,
+ "glowAmount": 12,
+ "sharpness": -10,
+ "pointCurves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 14
+   },
+   {
+    "x": 255,
+    "y": 238
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ]
+ },
+ "curveMode": "point"
+}

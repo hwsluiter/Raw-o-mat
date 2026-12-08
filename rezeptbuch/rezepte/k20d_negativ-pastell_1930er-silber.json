@@ -1,0 +1,109 @@
+{
+ "exposure": 0.2,
+ "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+ "lutName": "F-Pro 400H",
+ "lutSize": 25,
+ "lutIntensity": 100,
+ "lutIsSceneReferred": true,
+ "monochromeEnabled": true,
+ "monochromeFilm": "orthoPanchromatic",
+ "monochromeToning": {
+  "balance": 0,
+  "highlightHue": 45,
+  "highlightSaturation": 14,
+  "shadowHue": 35,
+  "shadowSaturation": 10
+ },
+ "curves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 14
+   },
+   {
+    "x": 255,
+    "y": 238
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ]
+ },
+ "contrast": 8,
+ "grainAmount": 40,
+ "grainSize": 45,
+ "grainRoughness": 60,
+ "vignetteAmount": -35,
+ "glowAmount": 12,
+ "sharpness": -10,
+ "pointCurves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 14
+   },
+   {
+    "x": 255,
+    "y": 238
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ]
+ },
+ "curveMode": "point"
+}
