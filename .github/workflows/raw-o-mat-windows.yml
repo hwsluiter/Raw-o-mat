@@ -55,7 +55,7 @@ jobs:
         run: npx tauri build --no-bundle
 
       - name: Upload RapidRAW.exe
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: RapidRAW-windows-${{ github.sha }}
           path: src-tauri/target/release/RapidRAW.exe
