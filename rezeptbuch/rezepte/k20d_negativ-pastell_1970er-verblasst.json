@@ -1,5 +1,7 @@
 {
  "exposure": 0.2,
+ "baselineExposure": true,
+ "toneMapper": "agx",
  "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
  "lutName": "F-Pro 400H",
  "lutSize": 25,
@@ -45,7 +47,7 @@
    },
    {
     "x": 255,
-    "y": 208
+    "y": 216
    }
   ]
  },
@@ -64,12 +66,12 @@
   },
   "midtones": {
    "hue": 40,
-   "saturation": 14,
+   "saturation": 10,
    "luminance": 0
   },
   "highlights": {
    "hue": 48,
-   "saturation": 20,
+   "saturation": 14,
    "luminance": 0
   }
  },
@@ -122,7 +124,7 @@
    },
    {
     "x": 255,
-    "y": 208
+    "y": 216
    }
   ]
  },

@@ -1,4 +1,7 @@
 {
+ "exposure": 0,
+ "baselineExposure": true,
+ "toneMapper": "agx",
  "contrast": -6,
  "saturation": -24,
  "lutPath": "@@FILM_LUT@@K-Gold 200.cube",

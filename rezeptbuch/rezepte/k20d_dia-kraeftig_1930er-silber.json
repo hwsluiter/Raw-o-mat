@@ -1,4 +1,7 @@
 {
+ "exposure": 0,
+ "baselineExposure": true,
+ "toneMapper": "agx",
  "velviaStrength": 70,
  "velviaBias": 100,
  "contrast": 26,
@@ -9,19 +12,19 @@
  "monochromeToning": {
   "balance": 0,
   "highlightHue": 45,
-  "highlightSaturation": 14,
+  "highlightSaturation": 28,
   "shadowHue": 35,
-  "shadowSaturation": 10
+  "shadowSaturation": 20
  },
  "curves": {
   "luma": [
    {
     "x": 0,
-    "y": 14
+    "y": 10
    },
    {
     "x": 255,
-    "y": 238
+    "y": 244
    }
   ],
   "red": [
@@ -55,8 +58,8 @@
    }
   ]
  },
- "grainAmount": 40,
- "grainSize": 45,
+ "grainAmount": 20,
+ "grainSize": 35,
  "grainRoughness": 60,
  "vignetteAmount": -35,
  "glowAmount": 12,
@@ -65,11 +68,11 @@
   "luma": [
    {
     "x": 0,
-    "y": 14
+    "y": 10
    },
    {
     "x": 255,
-    "y": 238
+    "y": 244
    }
   ],
   "red": [

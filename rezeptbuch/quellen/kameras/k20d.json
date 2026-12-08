@@ -1,6 +1,9 @@
 {
   "name": "Pentax K20D",
-  "beschreibung": "Kamera-Basis. Noch neutral, wird mit Testbildern (RAW+JPEG) abgestimmt.",
+  "beschreibung": "Kamera-Basis für RAW (DNG/PEF): Grundbelichtung der Kamera und AgX wie bei einem neu geöffneten RAW in Raw-o-mat. Feinabgleich mit Testbildern folgt.",
   "aufnahme": "RAW+JPEG, Bildstil Natürlich, alle Regler 0, auf USER gespeichert",
-  "regler": {}
+  "regler": {
+    "baselineExposure": true,
+    "toneMapper": "agx"
+  }
 }

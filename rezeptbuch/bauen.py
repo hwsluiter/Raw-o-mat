@@ -60,6 +60,8 @@ def rezept(kamera, film, jahrzehnt):
         })
     if jahrzehnt:
         regler = mischen(regler, jahrzehnt["regler"])
+    # immer vorhanden, damit Rezeptbuch.ps1 mit -Belichtung dort einen Wert aufschlagen kann
+    regler = {"exposure": regler.get("exposure", 0), **regler}
     if "curves" in regler:
         # die Oberflaeche zeigt die Punktkurve aus "pointCurves", gerechnet wird mit "curves"
         regler["pointCurves"] = regler["curves"]

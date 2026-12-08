@@ -51,7 +51,7 @@ Das Skript liegt im Quellordner von Raw-o-mat unter `rezeptbuch`. Öffne dort di
 
 Meldet Windows, dass Skripte gesperrt sind, starte so: `powershell -ExecutionPolicy Bypass -File .\Rezeptbuch.ps1 -Liste`
 
-Das Ergebnis liegt in `GRADED\<Rezept>` im gewählten Ordner. Die Dateien heißen wie das Original mit dem Zusatz `_edited`. Aufnahmedaten bleiben erhalten.
+Das Ergebnis liegt in `GRADED\<Rezept>` im gewählten Ordner. Die Dateien heißen wie das Original mit dem Zusatz `_edited` und der Endung `.jpeg`. Aufnahmedaten bleiben erhalten.
 
 ## Was das Skript genau tut
 
@@ -60,6 +60,8 @@ Das Ergebnis liegt in `GRADED\<Rezept>` im gewählten Ordner. Die Dateien heiße
 - Es kopiert die Bilder in einen Zwischenordner und rechnet nur auf den Kopien. Danach leert es den Zwischenordner.
 - Bilder, die für dieses Rezept schon gerechnet sind, lässt es aus. Ein zweiter Lauf rechnet nur Neues.
 - Reicht der Platz im Zwischenordner nicht, bricht es vorher ab. Mit `-Zwischenordner "S:\Temp"` wählst du einen anderen Ort.
+- RAW-Dateien und fertige JPEGs rechnet es in zwei getrennten Durchgängen. Die Farbtabellen der Filme sind für RAW gedacht. Auf einem Kamera-JPEG wirken sie kräftiger und weniger genau.
+- Mit `-Belichtung 0.5` hellst du alle Bilder des Laufs um eine halbe Blende auf, mit `-Belichtung -0.5` dunkelst du sie ab.
 - Liegt das Programm nicht unter `C:\rapidraw\app\RapidRAW.exe`, gib es mit `-Programm` an.
 
 ## Herkunft und Lizenzen

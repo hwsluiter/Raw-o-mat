@@ -1,4 +1,7 @@
 {
+ "exposure": 0,
+ "baselineExposure": true,
+ "toneMapper": "agx",
  "velviaStrength": 70,
  "velviaBias": 100,
  "contrast": 12,

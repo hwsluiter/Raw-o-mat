@@ -1,4 +1,7 @@
 {
+ "exposure": 0,
+ "baselineExposure": true,
+ "toneMapper": "agx",
  "contrast": -12,
  "saturation": -22,
  "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
@@ -44,7 +47,7 @@
    },
    {
     "x": 255,
-    "y": 208
+    "y": 216
    }
   ]
  },
@@ -63,12 +66,12 @@
   },
   "midtones": {
    "hue": 40,
-   "saturation": 14,
+   "saturation": 10,
    "luminance": 0
   },
   "highlights": {
    "hue": 48,
-   "saturation": 20,
+   "saturation": 14,
    "luminance": 0
   }
  },
@@ -121,7 +124,7 @@
    },
    {
     "x": 255,
-    "y": 208
+    "y": 216
    }
   ]
  },

@@ -1,4 +1,7 @@
 {
+ "exposure": 0,
+ "baselineExposure": true,
+ "toneMapper": "agx",
  "contrast": 1,
  "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
  "lutName": "K-Portra 400",

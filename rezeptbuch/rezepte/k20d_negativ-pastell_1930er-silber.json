@@ -1,5 +1,7 @@
 {
  "exposure": 0.2,
+ "baselineExposure": true,
+ "toneMapper": "agx",
  "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
  "lutName": "F-Pro 400H",
  "lutSize": 25,
@@ -10,19 +12,19 @@
  "monochromeToning": {
   "balance": 0,
   "highlightHue": 45,
-  "highlightSaturation": 14,
+  "highlightSaturation": 28,
   "shadowHue": 35,
-  "shadowSaturation": 10
+  "shadowSaturation": 20
  },
  "curves": {
   "luma": [
    {
     "x": 0,
-    "y": 14
+    "y": 10
    },
    {
     "x": 255,
-    "y": 238
+    "y": 244
    }
   ],
   "red": [
@@ -57,8 +59,8 @@
   ]
  },
  "contrast": 8,
- "grainAmount": 40,
- "grainSize": 45,
+ "grainAmount": 20,
+ "grainSize": 35,
  "grainRoughness": 60,
  "vignetteAmount": -35,
  "glowAmount": 12,
@@ -67,11 +69,11 @@
   "luma": [
    {
     "x": 0,
-    "y": 14
+    "y": 10
    },
    {
     "x": 255,
-    "y": 238
+    "y": 244
    }
   ],
   "red": [

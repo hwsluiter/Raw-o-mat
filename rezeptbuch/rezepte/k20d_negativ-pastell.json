@@ -1,5 +1,7 @@
 {
  "exposure": 0.2,
+ "baselineExposure": true,
+ "toneMapper": "agx",
  "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
  "lutName": "F-Pro 400H",
  "lutSize": 25,

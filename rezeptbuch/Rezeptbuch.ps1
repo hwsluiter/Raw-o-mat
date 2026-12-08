@@ -8,7 +8,7 @@
     1. Bilder des Ordners suchen (der Unterordner GRADED wird ausgelassen).
     2. Die Bilder in einen Zwischenordner kopieren. Gerechnet wird nur auf den Kopien.
     3. RapidRAW / Raw-o-mat ohne Fenster starten (eingebauter Export "export").
-    4. Ergebnis: <Ordner>\GRADED\<Rezept>\<Bildname>_edited.jpg, Metadaten bleiben erhalten.
+    4. Ergebnis: <Ordner>\GRADED\<Rezept>\<Bildname>_edited.jpeg, Metadaten bleiben erhalten.
     5. Zwischenordner wieder leeren.
 
 .EXAMPLE
@@ -29,6 +29,8 @@ param(
     [string]$Quelle = "Auto",
     [ValidateRange(1, 100)]
     [int]$Qualitaet = 92,
+    [ValidateRange(-3, 3)]
+    [double]$Belichtung = 0,
     [switch]$Liste
 )
 
@@ -79,6 +81,18 @@ if ($treffer.Success) {
     $rezeptText = $rezeptText.Replace($lutMarke + $lutDatei, $lutJson)
 }
 
+# --- Belichtung aufschlagen (in Blenden, zum Abstimmen) --------------------------------
+if ($Belichtung -ne 0) {
+    $kultur = [System.Globalization.CultureInfo]::InvariantCulture
+    $stelle = [regex]::Match($rezeptText, '"exposure":\s*(-?[0-9.]+)')
+    if (-not $stelle.Success) { Abbruch "Im Rezept fehlt der Eintrag exposure." }
+    $neu = [double]::Parse($stelle.Groups[1].Value, $kultur) + $Belichtung
+    $rezeptText = $rezeptText.Remove($stelle.Index, $stelle.Length).Insert($stelle.Index, '"exposure": ' + $neu.ToString($kultur))
+}
+
+# Fertige JPEGs sind kein RAW: fuer sie gilt die einfache Tonwert-Abbildung der App
+$rezeptTextJpeg = $rezeptText.Replace('"toneMapper": "agx"', '"toneMapper": "basic"')
+
 # --- Bilder suchen --------------------------------------------------------------------
 $quellOrdner = (Resolve-Path -LiteralPath $Ordner).Path.TrimEnd('\')
 $zielOrdner = Join-Path (Join-Path $quellOrdner "GRADED") $rezeptName
@@ -105,8 +119,8 @@ if ($Quelle -eq "RAW") {
 $offen = @()
 foreach ($b in $bilder) {
     $rel = $b.DirectoryName.Substring($quellOrdner.Length).TrimStart('\')
-    $fertig = Join-Path (Join-Path $zielOrdner $rel) ($b.BaseName + "_edited.jpg")
-    if (-not (Test-Path -LiteralPath $fertig)) { $offen += $b }
+    $fertig = Join-Path (Join-Path $zielOrdner $rel) ($b.BaseName + "_edited")
+    if (-not ((Test-Path -LiteralPath ($fertig + ".jpeg")) -or (Test-Path -LiteralPath ($fertig + ".jpg")))) { $offen += $b }
 }
 
 Write-Host "Rezept:   $rezeptName"
@@ -128,51 +142,62 @@ if ($frei -lt ($bedarf + 500MB)) {
 }
 
 $lauf = Join-Path $Zwischenordner ("lauf_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
-$kopien = Join-Path $lauf "bilder"
-New-Item -ItemType Directory -Force -Path $kopien | Out-Null
+$fehlerCode = 0
+
+# RAW und JPEG laufen getrennt, weil sie verschiedene Rezept-Fassungen brauchen
+$gruppen = @(
+    @{ Name = "raw"; Text = $rezeptText; Bilder = @($offen | Where-Object { $rawEndungen -contains $_.Extension.ToLower() }) },
+    @{ Name = "jpeg"; Text = $rezeptTextJpeg; Bilder = @($offen | Where-Object { $jpegEndungen -contains $_.Extension.ToLower() }) }
+)
 
 try {
-    $nr = 0
-    foreach ($b in $offen) {
-        $nr++
-        Write-Progress -Activity "Kopiere in den Zwischenordner" -Status $b.Name -PercentComplete (100 * $nr / $offen.Count)
-        $rel = $b.DirectoryName.Substring($quellOrdner.Length).TrimStart('\')
-        $zielDir = Join-Path $kopien $rel
-        New-Item -ItemType Directory -Force -Path $zielDir | Out-Null
-        Copy-Item -LiteralPath $b.FullName -Destination $zielDir
-    }
-    Write-Progress -Activity "Kopiere in den Zwischenordner" -Completed
-
-    $rezeptKopie = Join-Path $lauf "rezept.json"
-    [System.IO.File]::WriteAllText($rezeptKopie, $rezeptText, $utf8)
     New-Item -ItemType Directory -Force -Path $zielOrdner | Out-Null
-
-    $ausgabe = Join-Path $lauf "ausgabe.txt"
-    $fehler = Join-Path $lauf "fehler.txt"
-    $argumente = @(
-        "export", "`"$kopien`"",
-        "--output", "`"$zielOrdner`"",
-        "--format", "jpeg",
-        "--quality", "$Qualitaet",
-        "--keep-metadata",
-        "--adjustments", "`"$rezeptKopie`"",
-        "--on-conflict", "skip"
-    )
-    Write-Host "Rechne $($offen.Count) Bilder ..."
     $start = Get-Date
-    $prozess = Start-Process -FilePath $Programm -ArgumentList $argumente -Wait -PassThru `
-        -RedirectStandardOutput $ausgabe -RedirectStandardError $fehler
-    $dauer = (Get-Date) - $start
+    foreach ($g in $gruppen) {
+        if ($g.Bilder.Count -eq 0) { continue }
+        $arbeit = Join-Path $lauf $g.Name
+        $kopien = Join-Path $arbeit "bilder"
+        New-Item -ItemType Directory -Force -Path $kopien | Out-Null
 
-    if (Test-Path -LiteralPath $ausgabe) { Get-Content -LiteralPath $ausgabe | ForEach-Object { Write-Host "  $_" } }
-    if (Test-Path -LiteralPath $fehler) { Get-Content -LiteralPath $fehler | ForEach-Object { Write-Host "  $_" -ForegroundColor Yellow } }
+        $nr = 0
+        foreach ($b in $g.Bilder) {
+            $nr++
+            Write-Progress -Activity "Kopiere in den Zwischenordner" -Status $b.Name -PercentComplete (100 * $nr / $g.Bilder.Count)
+            $rel = $b.DirectoryName.Substring($quellOrdner.Length).TrimStart('\')
+            $zielDir = Join-Path $kopien $rel
+            New-Item -ItemType Directory -Force -Path $zielDir | Out-Null
+            Copy-Item -LiteralPath $b.FullName -Destination $zielDir
+        }
+        Write-Progress -Activity "Kopiere in den Zwischenordner" -Completed
 
-    $fertig = @(Get-ChildItem -LiteralPath $zielOrdner -Recurse -File -Filter "*.jpg").Count
-    Write-Host ("Fertig nach {0:N0} Sekunden. Im Zielordner liegen jetzt {1} JPEGs." -f $dauer.TotalSeconds, $fertig)
-    if ($prozess.ExitCode -ne 0) {
-        Abbruch "Das Programm meldet einen Fehler (Code $($prozess.ExitCode)). Meldungen stehen oben."
+        $rezeptKopie = Join-Path $arbeit "rezept.json"
+        [System.IO.File]::WriteAllText($rezeptKopie, $g.Text, $utf8)
+        $ausgabe = Join-Path $arbeit "ausgabe.txt"
+        $fehler = Join-Path $arbeit "fehler.txt"
+        $argumente = @(
+            "export", "`"$kopien`"",
+            "--output", "`"$zielOrdner`"",
+            "--format", "jpeg",
+            "--quality", "$Qualitaet",
+            "--keep-metadata",
+            "--adjustments", "`"$rezeptKopie`"",
+            "--on-conflict", "skip"
+        )
+        Write-Host ("Rechne {0} Bilder ({1}) ..." -f $g.Bilder.Count, $g.Name.ToUpper())
+        $prozess = Start-Process -FilePath $Programm -ArgumentList $argumente -Wait -PassThru `
+            -RedirectStandardOutput $ausgabe -RedirectStandardError $fehler
+
+        if (Test-Path -LiteralPath $ausgabe) { Get-Content -LiteralPath $ausgabe | ForEach-Object { Write-Host "  $_" } }
+        if (Test-Path -LiteralPath $fehler) { Get-Content -LiteralPath $fehler | ForEach-Object { Write-Host "  $_" -ForegroundColor Yellow } }
+        if ($prozess.ExitCode -ne 0) { $fehlerCode = $prozess.ExitCode }
     }
+    $dauer = (Get-Date) - $start
+    $fertig = @(Get-ChildItem -LiteralPath $zielOrdner -Recurse -File | Where-Object { $jpegEndungen -contains $_.Extension.ToLower() }).Count
+    Write-Host ("Fertig nach {0:N0} Sekunden. Im Zielordner liegen jetzt {1} JPEGs." -f $dauer.TotalSeconds, $fertig)
 }
 finally {
     if (Test-Path -LiteralPath $lauf) { Remove-Item -LiteralPath $lauf -Recurse -Force }
+}
+if ($fehlerCode -ne 0) {
+    Abbruch "Das Programm meldet einen Fehler (Code $fehlerCode). Meldungen stehen oben."
 }

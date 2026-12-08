@@ -5,7 +5,7 @@ Diese Datei wird von bauen.py erzeugt. Bitte nicht von Hand ändern.
 Das Rezeptbuch gehört zu Raw-o-mat, einer inoffiziellen Abwandlung von
 [RapidRAW](https://github.com/CyberTimon/RapidRAW) von Timon Käch (AGPL-3.0).
 
-Kamera-Basis: Pentax K20D. Kamera-Basis. Noch neutral, wird mit Testbildern (RAW+JPEG) abgestimmt.
+Kamera-Basis: Pentax K20D. Kamera-Basis für RAW (DNG/PEF): Grundbelichtung der Kamera und AgX wie bei einem neu geöffneten RAW in Raw-o-mat. Feinabgleich mit Testbildern folgt.
 
 ## Filme
 
