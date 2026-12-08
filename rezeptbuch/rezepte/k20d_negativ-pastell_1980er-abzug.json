@@ -1,14 +1,16 @@
 {
- "exposure": 1.2,
+ "exposure": 1.05,
  "baselineExposure": true,
  "toneMapper": "agx",
+ "saturation": -6,
+ "contrast": 4,
+ "blacks": 12,
+ "temperature": -6,
  "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
  "lutName": "F-Pro 400H",
  "lutSize": 25,
  "lutIntensity": 100,
  "lutIsSceneReferred": true,
- "saturation": 10,
- "contrast": 10,
  "curves": {
   "luma": [
    {
@@ -71,7 +73,7 @@
   },
   "highlights": {
    "hue": 330,
-   "saturation": 12,
+   "saturation": 6,
    "luminance": 0
   }
  },
@@ -84,7 +86,7 @@
   "shadowHue": 260,
   "shadowSaturation": 4
  },
- "rezeptbuchJpegBelichtung": 0.35,
+ "rezeptbuchJpegBelichtung": 0.3,
  "pointCurves": {
   "luma": [
    {

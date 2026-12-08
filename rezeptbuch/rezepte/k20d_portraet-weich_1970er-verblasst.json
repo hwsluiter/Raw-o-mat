@@ -1,14 +1,17 @@
 {
- "exposure": 1.0,
+ "exposure": 0.85,
  "baselineExposure": true,
  "toneMapper": "agx",
- "contrast": -17,
+ "contrast": -28,
+ "saturation": -30,
+ "highlights": -12,
+ "shadows": 12,
+ "clarity": -8,
  "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
  "lutName": "K-Portra 400",
  "lutSize": 25,
  "lutIntensity": 100,
  "lutIsSceneReferred": true,
- "saturation": -22,
  "curves": {
   "luma": [
    {
@@ -86,7 +89,7 @@
   "shadowHue": 35,
   "shadowSaturation": 10
  },
- "rezeptbuchJpegBelichtung": 0.25,
+ "rezeptbuchJpegBelichtung": 0.1,
  "pointCurves": {
   "luma": [
    {

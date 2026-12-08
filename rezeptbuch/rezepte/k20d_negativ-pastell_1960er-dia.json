@@ -1,14 +1,16 @@
 {
- "exposure": 1.2,
+ "exposure": 1.05,
  "baselineExposure": true,
  "toneMapper": "agx",
+ "saturation": -28,
+ "contrast": -4,
+ "blacks": 12,
+ "temperature": -6,
  "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
  "lutName": "F-Pro 400H",
  "lutSize": 25,
  "lutIntensity": 100,
  "lutIsSceneReferred": true,
- "saturation": -6,
- "contrast": 6,
  "curves": {
   "luma": [
    {
@@ -23,7 +25,7 @@
   "red": [
    {
     "x": 0,
-    "y": 18
+    "y": 10
    },
    {
     "x": 255,
@@ -37,17 +39,17 @@
    },
    {
     "x": 255,
-    "y": 240
+    "y": 247
    }
   ],
   "blue": [
    {
     "x": 0,
-    "y": 4
+    "y": 2
    },
    {
     "x": 255,
-    "y": 232
+    "y": 242
    }
   ]
  },
@@ -61,7 +63,7 @@
   },
   "shadows": {
    "hue": 340,
-   "saturation": 20,
+   "saturation": 12,
    "luminance": 0
   },
   "midtones": {
@@ -71,7 +73,7 @@
   },
   "highlights": {
    "hue": 25,
-   "saturation": 16,
+   "saturation": 8,
    "luminance": 0
   }
  },
@@ -84,7 +86,7 @@
   "shadowHue": 350,
   "shadowSaturation": 6
  },
- "rezeptbuchJpegBelichtung": 0.35,
+ "rezeptbuchJpegBelichtung": 0.3,
  "pointCurves": {
   "luma": [
    {
@@ -99,7 +101,7 @@
   "red": [
    {
     "x": 0,
-    "y": 18
+    "y": 10
    },
    {
     "x": 255,
@@ -113,17 +115,17 @@
    },
    {
     "x": 255,
-    "y": 240
+    "y": 247
    }
   ],
   "blue": [
    {
     "x": 0,
-    "y": 4
+    "y": 2
    },
    {
     "x": 255,
-    "y": 232
+    "y": 242
    }
   ]
  },

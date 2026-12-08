@@ -6,12 +6,12 @@
  "monochromeFilm": "panchromatic",
  "monochromeFilterHue": 40,
  "monochromeFilterStrength": 40,
- "contrast": 26,
+ "contrast": 30,
  "blacks": -6,
  "grainAmount": 45,
  "grainSize": 20,
  "grainRoughness": 55,
- "saturation": 4,
+ "saturation": 8,
  "curves": {
   "luma": [
    {
@@ -36,7 +36,7 @@
   "green": [
    {
     "x": 0,
-    "y": 5
+    "y": 9
    },
    {
     "x": 255,
@@ -46,11 +46,11 @@
   "blue": [
    {
     "x": 0,
-    "y": 0
+    "y": 6
    },
    {
     "x": 255,
-    "y": 255
+    "y": 246
    }
   ]
  },
@@ -64,7 +64,7 @@
   },
   "shadows": {
    "hue": 160,
-   "saturation": 20,
+   "saturation": 32,
    "luminance": 0
   },
   "midtones": {
@@ -74,7 +74,7 @@
   },
   "highlights": {
    "hue": 45,
-   "saturation": 10,
+   "saturation": 14,
    "luminance": 0
   }
  },
@@ -111,7 +111,7 @@
   "green": [
    {
     "x": 0,
-    "y": 5
+    "y": 9
    },
    {
     "x": 255,
@@ -121,11 +121,11 @@
   "blue": [
    {
     "x": 0,
-    "y": 0
+    "y": 6
    },
    {
     "x": 255,
-    "y": 255
+    "y": 246
    }
   ]
  },

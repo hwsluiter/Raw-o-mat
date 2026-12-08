@@ -4,8 +4,8 @@
  "toneMapper": "agx",
  "velviaStrength": 70,
  "velviaBias": 100,
- "contrast": 22,
- "saturation": 12,
+ "contrast": 26,
+ "saturation": 16,
  "blacks": -8,
  "curves": {
   "luma": [
@@ -31,7 +31,7 @@
   "green": [
    {
     "x": 0,
-    "y": 5
+    "y": 9
    },
    {
     "x": 255,
@@ -41,11 +41,11 @@
   "blue": [
    {
     "x": 0,
-    "y": 0
+    "y": 6
    },
    {
     "x": 255,
-    "y": 255
+    "y": 246
    }
   ]
  },
@@ -59,7 +59,7 @@
   },
   "shadows": {
    "hue": 160,
-   "saturation": 20,
+   "saturation": 32,
    "luminance": 0
   },
   "midtones": {
@@ -69,7 +69,7 @@
   },
   "highlights": {
    "hue": 45,
-   "saturation": 10,
+   "saturation": 14,
    "luminance": 0
   }
  },
@@ -108,7 +108,7 @@
   "green": [
    {
     "x": 0,
-    "y": 5
+    "y": 9
    },
    {
     "x": 255,
@@ -118,11 +118,11 @@
   "blue": [
    {
     "x": 0,
-    "y": 0
+    "y": 6
    },
    {
     "x": 255,
-    "y": 255
+    "y": 246
    }
   ]
  },

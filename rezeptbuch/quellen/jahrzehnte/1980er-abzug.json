@@ -5,8 +5,8 @@
   "lizenz": "AGPL-3.0, wie Raw-o-mat",
   "quelle": "eigene Reglerwerte, keine LUT",
   "regler": {
-    "saturation": 10,
-    "contrast": 10,
+    "saturation": 16,
+    "contrast": 14,
     "curves": {
       "luma": [
         {
@@ -69,7 +69,7 @@
       },
       "highlights": {
         "hue": 330,
-        "saturation": 12,
+        "saturation": 6,
         "luminance": 0
       }
     },

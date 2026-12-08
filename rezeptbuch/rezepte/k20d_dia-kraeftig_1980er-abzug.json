@@ -4,8 +4,8 @@
  "toneMapper": "agx",
  "velviaStrength": 70,
  "velviaBias": 100,
- "contrast": 28,
- "saturation": 18,
+ "contrast": 32,
+ "saturation": 24,
  "blacks": -8,
  "curves": {
   "luma": [
@@ -69,7 +69,7 @@
   },
   "highlights": {
    "hue": 330,
-   "saturation": 12,
+   "saturation": 6,
    "luminance": 0
   }
  },

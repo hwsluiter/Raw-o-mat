@@ -1,9 +1,10 @@
 {
- "exposure": 1.0,
+ "exposure": 0.85,
  "baselineExposure": true,
  "toneMapper": "agx",
  "contrast": -12,
- "saturation": -22,
+ "saturation": -18,
+ "temperature": 6,
  "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
  "lutName": "K-Gold 200",
  "lutSize": 25,
@@ -86,7 +87,7 @@
   "shadowHue": 35,
   "shadowSaturation": 10
  },
- "rezeptbuchJpegBelichtung": 0.25,
+ "rezeptbuchJpegBelichtung": 0.1,
  "pointCurves": {
   "luma": [
    {

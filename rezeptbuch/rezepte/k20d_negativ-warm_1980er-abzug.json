@@ -2,8 +2,9 @@
  "exposure": 1.0,
  "baselineExposure": true,
  "toneMapper": "agx",
- "contrast": 10,
- "saturation": 10,
+ "contrast": 14,
+ "saturation": 20,
+ "temperature": 6,
  "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
  "lutName": "K-Gold 200",
  "lutSize": 25,
@@ -71,7 +72,7 @@
   },
   "highlights": {
    "hue": 330,
-   "saturation": 12,
+   "saturation": 6,
    "luminance": 0
   }
  },

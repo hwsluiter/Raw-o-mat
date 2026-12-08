@@ -6,12 +6,12 @@
  "monochromeFilm": "panchromatic",
  "monochromeFilterHue": 40,
  "monochromeFilterStrength": 40,
- "contrast": 32,
+ "contrast": 36,
  "blacks": -6,
  "grainAmount": 51,
  "grainSize": 35,
  "grainRoughness": 55,
- "saturation": 10,
+ "saturation": 16,
  "curves": {
   "luma": [
    {
@@ -74,7 +74,7 @@
   },
   "highlights": {
    "hue": 330,
-   "saturation": 12,
+   "saturation": 6,
    "luminance": 0
   }
  },

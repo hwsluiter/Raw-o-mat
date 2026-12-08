@@ -3,7 +3,8 @@
  "baselineExposure": true,
  "toneMapper": "agx",
  "contrast": 6,
- "saturation": -6,
+ "saturation": -2,
+ "temperature": 6,
  "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
  "lutName": "K-Gold 200",
  "lutSize": 25,
@@ -23,7 +24,7 @@
   "red": [
    {
     "x": 0,
-    "y": 18
+    "y": 10
    },
    {
     "x": 255,
@@ -37,17 +38,17 @@
    },
    {
     "x": 255,
-    "y": 240
+    "y": 247
    }
   ],
   "blue": [
    {
     "x": 0,
-    "y": 4
+    "y": 2
    },
    {
     "x": 255,
-    "y": 232
+    "y": 242
    }
   ]
  },
@@ -61,7 +62,7 @@
   },
   "shadows": {
    "hue": 340,
-   "saturation": 20,
+   "saturation": 12,
    "luminance": 0
   },
   "midtones": {
@@ -71,7 +72,7 @@
   },
   "highlights": {
    "hue": 25,
-   "saturation": 16,
+   "saturation": 8,
    "luminance": 0
   }
  },
@@ -99,7 +100,7 @@
   "red": [
    {
     "x": 0,
-    "y": 18
+    "y": 10
    },
    {
     "x": 255,
@@ -113,17 +114,17 @@
    },
    {
     "x": 255,
-    "y": 240
+    "y": 247
    }
   ],
   "blue": [
    {
     "x": 0,
-    "y": 4
+    "y": 2
    },
    {
     "x": 255,
-    "y": 232
+    "y": 242
    }
   ]
  },
