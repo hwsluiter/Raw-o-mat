@@ -221,7 +221,11 @@
         "13": "1 bit black and white",
         "14": "Halftone black and white",
         "15": "Halftone colour",
-        "16": "Picture tube"
+        "16": "Picture tube",
+        "17": "Pop art grid (4 tiles)",
+        "18": "Glitch",
+        "19": "Oil paint",
+        "20": "Light leak"
       },
       "motionBlurAngle": "Angle",
       "motionBlurDepth": "Depth",

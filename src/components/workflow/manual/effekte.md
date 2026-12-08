@@ -29,7 +29,7 @@ Die Farb-Effekte setzen nur eine Farbtabelle (LUT). Belichtung, Weißabgleich, K
 | Solarisation | Helle Bereiche kippen ins Negativ, schwarzweiß. |
 | Pop-Art 1 bis 4 | Vier flache Knallfarben je nach Helligkeit, in vier Farbkombinationen. |
 
-## Retro-Paletten und Raster: Game Boy, CGA, EGA, Hercules, Halbton, Röhrenmonitor
+## Retro-Paletten, Raster und Bild-Effekte
 
 Diese Vorgaben stehen im selben Ordner. Sie zerlegen das Bild in grobe Kästchen und geben jedem Kästchen eine Farbe aus der festen Palette des alten Geräts. Zwischentöne entstehen durch ein Punktraster aus zwei Nachbarfarben, so wie früher auf dem Bildschirm.
 
@@ -46,6 +46,10 @@ Diese Vorgaben stehen im selben Ordner. Sie zerlegen das Bild in grobe Kästchen
 | Halbton schwarzweiß | Schwarze Druckpunkte auf Papierweiß, je dunkler desto größer, wie im Zeitungsdruck | 120 |
 | Halbton farbig | Druckpunkte in der Farbe der Bildstelle auf Papierweiß, wie im Comic-Druck | 120 |
 | Röhrenmonitor | Rote, grüne und blaue Leuchtstreifen und dunkle Zeilen wie auf einem alten Fernseher | 240 |
+| Pop-Art-Raster | Das Bild viermal nebeneinander, jede Kachel in vier anderen Knallfarben | ohne |
+| Glitch | Zeilenbänder rutschen seitlich weg, Rot und Blau laufen auseinander, wie bei einer kaputten Bilddatei | ohne |
+| Ölfarbe | Flächen werden zu ruhigen Farbflecken mit klaren Kanten, wie mit dem Pinsel gesetzt | ohne |
+| Light Leak | Warmer orangeroter Lichteinfall vom linken Bildrand, wie bei einer undichten Kamera | ohne |
 
 Feiner einstellen kannst du das bei den Reglern im Bereich **Effekte**, Abschnitt **Verpixeln**:
 
@@ -59,6 +63,9 @@ Hinweise dazu:
 - Die Vorgaben schalten Körnung und eine gewählte LUT ab, weil beides das Raster stört. Schärfe und Klarheit lässt du am besten auf 0, sonst fransen die Kästchen an Kanten leicht aus.
 - Kontrast und Belichtung wirken vor der Palette. Mit ihnen steuerst du, welche Flächen welche Farbe bekommen.
 - Der Regler **Stärke** an der Vorgabe ist hier nicht sinnvoll, weil sich Paletten nicht mischen lassen. Zum Entfernen die Retro-Palette auf **Aus** stellen.
+- Bei Pop-Art-Raster, Glitch, Ölfarbe und Light Leak gibt es keine Kästchen, der Regler Auflösung ist dort ausgeblendet. **Raster-Stärke** regelt die Stärke des Effekts: bei Glitch den Versatz, bei Ölfarbe die Pinselgröße, bei Light Leak die Helligkeit.
+- Glitch verschiebt immer dieselben Zeilen, das Muster ist nicht zufällig. So sieht der Export genauso aus wie die Vorschau.
+- Light Leak kommt immer von links. Für eine andere Seite das Bild vorher drehen oder spiegeln.
 - Die Halbton-Punkte stehen in einem geraden Gitter, nicht im gedrehten Winkel wie im echten Druck. Der Röhrenmonitor wird im Export sehr dunkel, wenn die Kästchen kleiner als drei Bildpunkte werden. Nimm dann eine kleinere Auflösung.
 - Die echten Geräte hatten andere Seitenverhältnisse und nicht quadratische Bildpunkte (Game Boy 160 × 144, CGA 320 × 200, Hercules 720 × 348). Raw-o-mat behält dein Bildformat und nimmt quadratische Kästchen.
 - Die Farbwerte sind die üblichen Tabellenwerte für diese Geräte. Die Grüntöne des Game Boy und die Monitorfarben von Hercules sind Näherungen, echte Geräte fielen unterschiedlich aus.
@@ -69,7 +76,7 @@ Hinweise dazu:
 - **Aerochrome-Look ist eine Nachahmung.** Der echte Film zeichnet Infrarot auf, das steckt in einem normalen Foto nicht. Grüne Autos oder grüne Jacken werden deshalb auch rot.
 - **Wärmebild zeigt Helligkeit**, keine Temperatur.
 - **Harte Kanten sind etwas weicher als bei echten Verfahren.** Eine Farbtabelle rechnet zwischen ihren Stützpunkten weich. Das betrifft Posterisation, Teilfarbe und Pop-Art.
-- **Pop-Art ist eine einzelne Kachel.** Das Raster aus mehreren Farbvarianten nebeneinander gibt es noch nicht.
+- **Pop-Art 1 bis 4 ist je eine einzelne Kachel.** Alle vier nebeneinander liefert die Vorgabe Pop-Art-Raster, siehe unten.
 - Alle Farbwerte sind von Hand abgestimmt und nicht an echtem Film eingemessen.
 
 ## Effekt wieder entfernen
@@ -83,4 +90,4 @@ Raw-o-mat erzeugt die Farbtabellen beim Start selbst und legt sie als `.cube`-Da
 
 ## Was noch kommt
 
-Noch nicht eingebaut sind: Glitch, Ölfarbe, Light Leak und Datumsstempel, Pop-Art-Raster aus mehreren Kacheln, Atkinson-Dithering und Pixel Sorting. Die Maler-Stile per KI sind zurückgestellt.
+Noch nicht eingebaut sind: Datumsstempel, Atkinson-Dithering und Pixel Sorting. Die Maler-Stile per KI sind zurückgestellt.

@@ -136,6 +136,10 @@ const RETRO_PALETTES = [
   { value: 14, label: 'adjustments.effects.retroPalettes.14' },
   { value: 15, label: 'adjustments.effects.retroPalettes.15' },
   { value: 16, label: 'adjustments.effects.retroPalettes.16' },
+  { value: 17, label: 'adjustments.effects.retroPalettes.17' },
+  { value: 18, label: 'adjustments.effects.retroPalettes.18' },
+  { value: 19, label: 'adjustments.effects.retroPalettes.19' },
+  { value: 20, label: 'adjustments.effects.retroPalettes.20' },
 ] as const;
 
 const ProgressRing = ({ progress }: { progress: number }) => (
@@ -776,18 +780,22 @@ function EffectsPanel({
               />
               {retroPalette > 0 && (
                 <>
-                  <Slider
-                    resetKey="retroResolution"
-                    label={t('adjustments.effects.retroResolution')}
-                    max={720}
-                    min={40}
-                    onChange={(e: SliderChangeEvent) => handleAdjustmentChange(Effect.RetroResolution, e.target.value)}
-                    step={8}
-                    value={globalAdjustments.retroResolution ?? 160}
-                    defaultValue={160}
-                    onDragStateChange={onDragStateChange}
-                    fillOrigin="min"
-                  />
+                  {retroPalette <= 16 && (
+                    <Slider
+                      resetKey="retroResolution"
+                      label={t('adjustments.effects.retroResolution')}
+                      max={720}
+                      min={40}
+                      onChange={(e: SliderChangeEvent) =>
+                        handleAdjustmentChange(Effect.RetroResolution, e.target.value)
+                      }
+                      step={8}
+                      value={globalAdjustments.retroResolution ?? 160}
+                      defaultValue={160}
+                      onDragStateChange={onDragStateChange}
+                      fillOrigin="min"
+                    />
+                  )}
                   <Slider
                     resetKey="retroDither"
                     label={t('adjustments.effects.retroDither')}

@@ -2095,6 +2095,37 @@ fn retro_range(id: u32) -> vec3<u32> {
     }
 }
 
+const RETRO_POP_INKS: array<vec3<f32>, 16> = array<vec3<f32>, 16>(
+    vec3<f32>(0.0784, 0.0784, 0.3529), vec3<f32>(0.9020, 0.1569, 0.4706), vec3<f32>(0.9804, 0.7843, 0.1569), vec3<f32>(1.0000, 0.9608, 0.7843),
+    vec3<f32>(0.1569, 0.0392, 0.1569), vec3<f32>(0.0000, 0.5882, 0.7843), vec3<f32>(0.9804, 0.4706, 0.1569), vec3<f32>(1.0000, 0.9412, 0.4706),
+    vec3<f32>(0.0392, 0.2353, 0.1961), vec3<f32>(0.4706, 0.7843, 0.2353), vec3<f32>(0.9804, 0.3137, 0.6275), vec3<f32>(0.9804, 0.9804, 0.9804),
+    vec3<f32>(0.2353, 0.0392, 0.0392), vec3<f32>(0.9020, 0.2353, 0.1176), vec3<f32>(0.2353, 0.7843, 0.7843), vec3<f32>(1.0000, 0.8627, 0.9020),
+);
+
+// 17: four tiles (laid out by the pixelate pass), each in four flat inks by brightness.
+// 20: light leak, a warm glow that falls in from the left edge.
+fn apply_retro_overlay(display: vec3<f32>, coord: vec2<u32>, id: u32) -> vec3<f32> {
+    let dims = vec2<f32>(textureDimensions(input_texture));
+    let uv = (vec2<f32>(coord) + 0.5) / dims;
+    let srgb = clamp(working_display_to_srgb(display), vec3<f32>(0.0), vec3<f32>(1.0));
+    let amount = adjustments.global.retro_dither;
+    if (id == 17u) {
+        let tile = select(0u, 1u, uv.x >= 0.5) + select(0u, 2u, uv.y >= 0.5);
+        let luma = clamp((dot(srgb, vec3<f32>(0.2126, 0.7152, 0.0722)) - 0.5) * 1.5 + 0.5, 0.0, 1.0);
+        var inks = RETRO_POP_INKS;
+        var level = 0u;
+        if (luma > 0.3) { level = 1u; }
+        if (luma > 0.52) { level = 2u; }
+        if (luma > 0.74) { level = 3u; }
+        return srgb_display_to_working(mix(srgb, inks[tile * 4u + level], amount));
+    }
+    let reach = exp(-uv.x * 3.2) * (0.55 + 0.45 * sin(uv.y * 2.4 + 0.6));
+    let glow = clamp(reach * 1.25 * amount, 0.0, 1.0) * vec3<f32>(1.0, 0.42, 0.12);
+    let core = clamp(exp(-uv.x * 9.0) * amount, 0.0, 1.0) * vec3<f32>(1.0, 0.85, 0.45);
+    let leaked = 1.0 - (1.0 - srgb) * (1.0 - glow) * (1.0 - core * 0.8);
+    return srgb_display_to_working(leaked);
+}
+
 // Screens that are drawn inside every cell instead of picking a palette colour:
 // 14 halftone black on white, 15 halftone in the cell's colour, 16 picture tube.
 fn apply_retro_screen(display: vec3<f32>, coord: vec2<u32>, id: u32) -> vec3<f32> {
@@ -2125,6 +2156,7 @@ fn apply_retro_screen(display: vec3<f32>, coord: vec2<u32>, id: u32) -> vec3<f32
 fn apply_retro_palette(display: vec3<f32>, coord: vec2<u32>) -> vec3<f32> {
     let id = u32(adjustments.global.retro_palette + 0.5);
     if (id >= 14u && id <= 16u) { return apply_retro_screen(display, coord, id); }
+    if (id == 17u || id == 20u) { return apply_retro_overlay(display, coord, id); }
     let range = retro_range(id);
     if (range.y == 0u) { return display; }
     let cell = max(adjustments.global.retro_cell, 1.0);

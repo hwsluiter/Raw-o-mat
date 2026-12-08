@@ -973,6 +973,59 @@
               "lutData": null,
               "lutSize": 0
             }
+          },
+          {
+            "id": "raw-o-mat-effekt-pop-art-raster",
+            "name": "Pop-Art-Raster",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 17,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-glitch",
+            "name": "Glitch",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 18,
+              "retroDither": 60,
+              "pixelateAmount": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-oelfarbe",
+            "name": "Ölfarbe",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 19,
+              "retroDither": 60,
+              "pixelateAmount": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-light-leak",
+            "name": "Light Leak",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 20,
+              "retroDither": 60,
+              "pixelateAmount": 0
+            }
           }
         ]
       }

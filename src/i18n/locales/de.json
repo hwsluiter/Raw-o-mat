@@ -221,7 +221,11 @@
         "13": "1 Bit schwarzweiß",
         "14": "Halbton schwarzweiß",
         "15": "Halbton farbig",
-        "16": "Röhrenmonitor"
+        "16": "Röhrenmonitor",
+        "17": "Pop-Art-Raster (4 Kacheln)",
+        "18": "Glitch",
+        "19": "Ölfarbe",
+        "20": "Light Leak"
       },
       "motionBlurAngle": "Winkel",
       "motionBlurDepth": "Tiefe",

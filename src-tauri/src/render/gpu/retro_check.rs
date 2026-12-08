@@ -255,7 +255,7 @@ fn retro_palettes_render_flat_cells_in_palette_colours() {
     check_palette(&context, 11, 320, &hercules);
 
     // Screens: halftone prints dark ink on light paper, the tube keeps the picture's colours.
-    for id in [14, 15, 16] {
+    for id in [14, 15, 16, 17, 18, 19, 20] {
         let data = render(
             &context,
             serde_json::json!({ "retroPalette": id, "retroResolution": 64, "retroDither": 100 }),
