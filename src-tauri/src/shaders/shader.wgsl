@@ -2095,8 +2095,37 @@ fn retro_range(id: u32) -> vec3<u32> {
     }
 }
 
+// Screens that are drawn inside every cell instead of picking a palette colour:
+// 14 halftone black on white, 15 halftone in the cell's colour, 16 picture tube.
+fn apply_retro_screen(display: vec3<f32>, coord: vec2<u32>, id: u32) -> vec3<f32> {
+    let cell = max(adjustments.global.retro_cell, 1.0);
+    let amount = adjustments.global.retro_dither;
+    let inside = fract((vec2<f32>(coord) + 0.5) / cell);
+    let srgb = clamp(working_display_to_srgb(display), vec3<f32>(0.0), vec3<f32>(1.0));
+    if (id == 16u) {
+        let third = min(u32(inside.x * 3.0), 2u);
+        let stripe = vec3<f32>(
+            select(0.45, 1.75, third == 0u),
+            select(0.45, 1.75, third == 1u),
+            select(0.45, 1.75, third == 2u),
+        );
+        let scanline = 1.0 - 0.65 * smoothstep(0.6, 1.0, inside.y);
+        let lit = srgb * mix(vec3<f32>(1.0), stripe, amount) * mix(1.0, scanline, amount);
+        return srgb_display_to_working(clamp(lit, vec3<f32>(0.0), vec3<f32>(1.0)));
+    }
+    let luma = dot(srgb, vec3<f32>(0.299, 0.587, 0.114));
+    let radius = sqrt((1.0 - luma) / 3.14159265);
+    let soft = 0.75 / cell;
+    let ink = 1.0 - smoothstep(radius - soft, radius + soft, distance(inside, vec2<f32>(0.5)));
+    let ink_colour = select(srgb, vec3<f32>(0.04), id == 14u);
+    let printed = mix(vec3<f32>(0.97, 0.96, 0.93), ink_colour, ink);
+    return srgb_display_to_working(mix(srgb, printed, amount));
+}
+
 fn apply_retro_palette(display: vec3<f32>, coord: vec2<u32>) -> vec3<f32> {
-    let range = retro_range(u32(adjustments.global.retro_palette + 0.5));
+    let id = u32(adjustments.global.retro_palette + 0.5);
+    if (id >= 14u && id <= 16u) { return apply_retro_screen(display, coord, id); }
+    let range = retro_range(id);
     if (range.y == 0u) { return display; }
     let cell = max(adjustments.global.retro_cell, 1.0);
     let c = vec2<u32>(floor(vec2<f32>(coord) / cell));

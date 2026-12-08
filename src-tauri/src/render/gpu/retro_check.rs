@@ -254,6 +254,36 @@ fn retro_palettes_render_flat_cells_in_palette_colours() {
     check_palette(&context, 9, 80, &ega);
     check_palette(&context, 11, 320, &hercules);
 
+    // Screens: halftone prints dark ink on light paper, the tube keeps the picture's colours.
+    for id in [14, 15, 16] {
+        let data = render(
+            &context,
+            serde_json::json!({ "retroPalette": id, "retroResolution": 64, "retroDither": 100 }),
+        );
+        if let Ok(dir) = std::env::var("RETRO_CHECK_DUMP") {
+            image::RgbaImage::from_raw(WIDTH, HEIGHT, data.clone())
+                .unwrap()
+                .save(format!("{dir}/retro-{id}.png"))
+                .unwrap();
+        }
+        let (mut paper, mut ink) = (0, 0);
+        for y in 0..HEIGHT {
+            for x in 0..WIDTH {
+                let [r, g, b] = pixel(&data, x, y);
+                if r > 230 && g > 230 && b > 220 {
+                    paper += 1;
+                } else if r < 30 && g < 30 && b < 30 {
+                    ink += 1;
+                }
+            }
+        }
+        println!("screen {id}: {paper} paper, {ink} ink pixels");
+        if id == 14 {
+            assert!(paper + ink > (WIDTH * HEIGHT) as usize * 6 / 10);
+            assert!(paper > 1000 && ink > 1000);
+        }
+    }
+
     // Off: the picture keeps far more than a handful of colours.
     let plain = render(&context, serde_json::json!({ "retroPalette": 0 }));
     let mut colours = std::collections::HashSet::new();

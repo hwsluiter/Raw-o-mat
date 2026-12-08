@@ -133,6 +133,9 @@ const RETRO_PALETTES = [
   { value: 11, label: 'adjustments.effects.retroPalettes.11' },
   { value: 12, label: 'adjustments.effects.retroPalettes.12' },
   { value: 13, label: 'adjustments.effects.retroPalettes.13' },
+  { value: 14, label: 'adjustments.effects.retroPalettes.14' },
+  { value: 15, label: 'adjustments.effects.retroPalettes.15' },
+  { value: 16, label: 'adjustments.effects.retroPalettes.16' },
 ] as const;
 
 const ProgressRing = ({ progress }: { progress: number }) => (

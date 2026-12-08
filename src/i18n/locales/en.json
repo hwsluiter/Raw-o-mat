@@ -201,9 +201,9 @@
       "midpoint": "Midpoint",
       "motionBlur": "Motion Blur",
       "pixelate": "Pixelate",
-      "retroPalette": "Retro palette",
+      "retroPalette": "Retro palette or screen",
       "retroResolution": "Resolution (cells)",
-      "retroDither": "Dither",
+      "retroDither": "Screen strength",
       "retroPalettes": {
         "0": "Off",
         "1": "Game Boy green",
@@ -218,7 +218,10 @@
         "10": "Hercules green",
         "11": "Hercules amber",
         "12": "Hercules white",
-        "13": "1 bit black and white"
+        "13": "1 bit black and white",
+        "14": "Halftone black and white",
+        "15": "Halftone colour",
+        "16": "Picture tube"
       },
       "motionBlurAngle": "Angle",
       "motionBlurDepth": "Depth",

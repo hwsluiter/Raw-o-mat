@@ -714,14 +714,14 @@ mod builtin_preset_tests {
         let PresetItem::Folder(folder) = waiting.last().unwrap() else {
             panic!("expected folder");
         };
-        assert_eq!(folder.children.len(), 13);
+        assert_eq!(folder.children.len(), 16);
         let mut palettes: Vec<i64> = folder
             .children
             .iter()
             .map(|child| child.adjustments["retroPalette"].as_i64().unwrap())
             .collect();
         palettes.sort();
-        assert_eq!(palettes, (1..=13).collect::<Vec<i64>>());
+        assert_eq!(palettes, (1..=16).collect::<Vec<i64>>());
         let PresetItem::Folder(first) = &waiting[0] else {
             panic!("expected folder");
         };

@@ -919,6 +919,60 @@
               "lutData": null,
               "lutSize": 0
             }
+          },
+          {
+            "id": "raw-o-mat-effekt-halbton-sw",
+            "name": "Halbton schwarzweiß",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 14,
+              "retroResolution": 120,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-halbton-farbe",
+            "name": "Halbton farbig",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 15,
+              "retroResolution": 120,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-roehrenmonitor",
+            "name": "Röhrenmonitor",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 16,
+              "retroResolution": 240,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
           }
         ]
       }

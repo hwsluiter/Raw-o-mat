@@ -29,7 +29,7 @@ Die Farb-Effekte setzen nur eine Farbtabelle (LUT). Belichtung, Weißabgleich, K
 | Solarisation | Helle Bereiche kippen ins Negativ, schwarzweiß. |
 | Pop-Art 1 bis 4 | Vier flache Knallfarben je nach Helligkeit, in vier Farbkombinationen. |
 
-## Retro-Paletten: Game Boy, CGA, EGA, Hercules
+## Retro-Paletten und Raster: Game Boy, CGA, EGA, Hercules, Halbton, Röhrenmonitor
 
 Diese Vorgaben stehen im selben Ordner. Sie zerlegen das Bild in grobe Kästchen und geben jedem Kästchen eine Farbe aus der festen Palette des alten Geräts. Zwischentöne entstehen durch ein Punktraster aus zwei Nachbarfarben, so wie früher auf dem Bildschirm.
 
@@ -43,12 +43,15 @@ Diese Vorgaben stehen im selben Ordner. Sie zerlegen das Bild in grobe Kästchen
 | EGA 16 Farben | Die 16 Standardfarben der EGA-Karte | 320 |
 | Hercules grün, bernstein, weiß | Nur zwei Farben, wie auf einem Monochrom-Monitor | 360 |
 | 1 Bit schwarzweiß | Reines Schwarz und Weiß | 320 |
+| Halbton schwarzweiß | Schwarze Druckpunkte auf Papierweiß, je dunkler desto größer, wie im Zeitungsdruck | 120 |
+| Halbton farbig | Druckpunkte in der Farbe der Bildstelle auf Papierweiß, wie im Comic-Druck | 120 |
+| Röhrenmonitor | Rote, grüne und blaue Leuchtstreifen und dunkle Zeilen wie auf einem alten Fernseher | 240 |
 
 Feiner einstellen kannst du das bei den Reglern im Bereich **Effekte**, Abschnitt **Verpixeln**:
 
-- **Retro-Palette**: Auswahl der Palette, **Aus** schaltet den Effekt ab.
+- **Retro-Palette oder Raster**: Auswahl der Palette oder des Rasters, **Aus** schaltet den Effekt ab.
 - **Auflösung (Kästchen)**: Zahl der Kästchen an der langen Bildkante, 40 bis 720. Kleine Werte geben grobe Klötze, große ein feines Raster. Das Ergebnis sieht in der Vorschau und im exportierten Bild gleich grob aus, egal wie groß du exportierst.
-- **Raster**: Stärke des Punktrasters. Bei 0 gibt es nur harte Flächen, bei 100 das volle Raster.
+- **Raster-Stärke**: Bei den Paletten die Stärke des Punktrasters, bei 0 gibt es nur harte Flächen. Bei Halbton und Röhrenmonitor mischt der Regler den Effekt mit dem verpixelten Bild.
 
 Hinweise dazu:
 
@@ -56,6 +59,7 @@ Hinweise dazu:
 - Die Vorgaben schalten Körnung und eine gewählte LUT ab, weil beides das Raster stört. Schärfe und Klarheit lässt du am besten auf 0, sonst fransen die Kästchen an Kanten leicht aus.
 - Kontrast und Belichtung wirken vor der Palette. Mit ihnen steuerst du, welche Flächen welche Farbe bekommen.
 - Der Regler **Stärke** an der Vorgabe ist hier nicht sinnvoll, weil sich Paletten nicht mischen lassen. Zum Entfernen die Retro-Palette auf **Aus** stellen.
+- Die Halbton-Punkte stehen in einem geraden Gitter, nicht im gedrehten Winkel wie im echten Druck. Der Röhrenmonitor wird im Export sehr dunkel, wenn die Kästchen kleiner als drei Bildpunkte werden. Nimm dann eine kleinere Auflösung.
 - Die echten Geräte hatten andere Seitenverhältnisse und nicht quadratische Bildpunkte (Game Boy 160 × 144, CGA 320 × 200, Hercules 720 × 348). Raw-o-mat behält dein Bildformat und nimmt quadratische Kästchen.
 - Die Farbwerte sind die üblichen Tabellenwerte für diese Geräte. Die Grüntöne des Game Boy und die Monitorfarben von Hercules sind Näherungen, echte Geräte fielen unterschiedlich aus.
 - Noch nicht auf deinem Rechner erprobt: Dieser Teil wurde bisher nur rechnerisch geprüft.
@@ -79,4 +83,4 @@ Raw-o-mat erzeugt die Farbtabellen beim Start selbst und legt sie als `.cube`-Da
 
 ## Was noch kommt
 
-Noch nicht eingebaut sind: Halbton-Raster, Röhrenmonitor, Glitch, Ölfarbe, Light Leak und Datumsstempel, Pop-Art-Raster aus mehreren Kacheln, Atkinson-Dithering und Pixel Sorting. Die Maler-Stile per KI sind zurückgestellt.
+Noch nicht eingebaut sind: Glitch, Ölfarbe, Light Leak und Datumsstempel, Pop-Art-Raster aus mehreren Kacheln, Atkinson-Dithering und Pixel Sorting. Die Maler-Stile per KI sind zurückgestellt.

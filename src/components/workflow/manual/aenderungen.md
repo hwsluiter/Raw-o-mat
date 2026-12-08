@@ -4,8 +4,8 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 
 ## 08.12.2026, Retro-Paletten
 
-- 13 neue Vorgaben im Ordner **Effekte**: Game Boy grün und grau, alle sechs CGA-Paletten, EGA mit 16 Farben, Hercules in grün, bernstein und weiß, 1 Bit schwarzweiß.
-- Neue Regler im Bereich **Effekte**, Abschnitt **Verpixeln**: Retro-Palette, Auflösung (Kästchen), Raster.
+- 16 neue Vorgaben im Ordner **Effekte**: Game Boy grün und grau, alle sechs CGA-Paletten, EGA mit 16 Farben, Hercules in grün, bernstein und weiß, 1 Bit schwarzweiß, Halbton schwarzweiß und farbig, Röhrenmonitor.
+- Neue Regler im Bereich **Effekte**, Abschnitt **Verpixeln**: Retro-Palette oder Raster, Auflösung (Kästchen), Raster-Stärke.
 - Kapitel [Effekt-Stile](#effekte) um den Abschnitt Retro-Paletten ergänzt.
 
 ## 08.12.2026, Effekt-Stile

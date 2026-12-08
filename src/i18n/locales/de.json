@@ -201,9 +201,9 @@
       "midpoint": "Mittelpunkt",
       "motionBlur": "Bewegungsunschärfe",
       "pixelate": "Verpixeln",
-      "retroPalette": "Retro-Palette",
+      "retroPalette": "Retro-Palette oder Raster",
       "retroResolution": "Auflösung (Kästchen)",
-      "retroDither": "Raster",
+      "retroDither": "Raster-Stärke",
       "retroPalettes": {
         "0": "Aus",
         "1": "Game Boy grün",
@@ -218,7 +218,10 @@
         "10": "Hercules grün",
         "11": "Hercules bernstein",
         "12": "Hercules weiß",
-        "13": "1 Bit schwarzweiß"
+        "13": "1 Bit schwarzweiß",
+        "14": "Halbton schwarzweiß",
+        "15": "Halbton farbig",
+        "16": "Röhrenmonitor"
       },
       "motionBlurAngle": "Winkel",
       "motionBlurDepth": "Tiefe",
