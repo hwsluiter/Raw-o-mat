@@ -707,13 +707,21 @@ mod builtin_preset_tests {
         let path = folder.children[0].adjustments["lutPath"].as_str().unwrap();
         assert!(path.starts_with("luts") && path.ends_with(".cube"));
 
-        // Without a LUT folder the effect presets wait; the camera looks stay.
+        // Without a LUT folder the LUT presets wait; the retro palettes (no LUT)
+        // and the camera looks stay.
         let mut waiting = builtin();
         resolve_effect_luts(&mut waiting, None);
         let PresetItem::Folder(folder) = waiting.last().unwrap() else {
             panic!("expected folder");
         };
-        assert!(folder.children.is_empty());
+        assert_eq!(folder.children.len(), 13);
+        let mut palettes: Vec<i64> = folder
+            .children
+            .iter()
+            .map(|child| child.adjustments["retroPalette"].as_i64().unwrap())
+            .collect();
+        palettes.sort();
+        assert_eq!(palettes, (1..=13).collect::<Vec<i64>>());
         let PresetItem::Folder(first) = &waiting[0] else {
             panic!("expected folder");
         };

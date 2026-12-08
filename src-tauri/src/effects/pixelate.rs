@@ -39,6 +39,19 @@ fn phase(amount: f32) -> [f32; 2] {
     [next(), next()]
 }
 
+/// Edge length in pixels of one retro-palette cell: the long edge of the picture is cut
+/// into `retro_resolution` cells. Always a whole number, so that the mosaic drawn here and
+/// the raster in the develop shader land on the same grid. 1.0 means no mosaic.
+pub fn retro_cell(adjustments: &AllAdjustments, size: (u32, u32)) -> f32 {
+    let global = &adjustments.global;
+    if global.retro_palette < 0.5 {
+        return 1.0;
+    }
+    let long_edge = size.0.max(size.1) as f32;
+    let resolution = global.retro_resolution.clamp(16.0, 2000.0);
+    (long_edge / resolution).round().max(1.0)
+}
+
 impl Pixelation {
     pub fn new(adjustments: &AllAdjustments, size: (u32, u32), mask_layers: u32) -> Option<Self> {
         let long_edge = size.0.max(size.1) as f32;
@@ -57,10 +70,19 @@ impl Pixelation {
             cells[index] = cell(amount);
             phases[index] = phase(amount);
         }
-        let global = cell(adjustments.global.pixelate);
+        let retro = retro_cell(adjustments, size);
+        let retro_active = adjustments.global.retro_palette >= 0.5;
+        let (global, global_phase) = if retro_active {
+            (if retro >= MIN_CELL { retro } else { 0.0 }, [0.0, 0.0])
+        } else {
+            (
+                cell(adjustments.global.pixelate),
+                phase(adjustments.global.pixelate),
+            )
+        };
         (global > 0.0 || cells.iter().any(|cell| *cell > 0.0)).then_some(Self {
             global,
-            global_phase: phase(adjustments.global.pixelate),
+            global_phase,
             cells,
             phases,
             count,
@@ -70,6 +92,9 @@ impl Pixelation {
     pub fn cache_key(&self, input_id: u64, mask_key: u64) -> u64 {
         let mut hasher = DefaultHasher::new();
         (input_id, mask_key, self.global.to_bits(), self.count).hash(&mut hasher);
+        self.global_phase
+            .iter()
+            .for_each(|phase| phase.to_bits().hash(&mut hasher));
         self.cells
             .iter()
             .for_each(|cell| cell.to_bits().hash(&mut hasher));
@@ -117,5 +142,38 @@ impl Pixelation {
             },
         );
         output.detach()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn adjustments(palette: f32, resolution: f32, pixelate: f32) -> AllAdjustments {
+        let mut all = AllAdjustments::default();
+        all.global.retro_palette = palette;
+        all.global.retro_resolution = resolution;
+        all.global.pixelate = pixelate;
+        all
+    }
+
+    #[test]
+    fn retro_cell_is_whole_and_follows_the_long_edge() {
+        assert_eq!(retro_cell(&adjustments(1.0, 160.0, 0.0), (1600, 1067)), 10.0);
+        assert_eq!(retro_cell(&adjustments(1.0, 160.0, 0.0), (1067, 1600)), 10.0);
+        assert_eq!(retro_cell(&adjustments(9.0, 320.0, 0.0), (6000, 4000)), 19.0);
+        assert_eq!(retro_cell(&adjustments(1.0, 720.0, 0.0), (500, 300)), 1.0);
+        assert_eq!(retro_cell(&adjustments(0.0, 160.0, 0.0), (1600, 1067)), 1.0);
+    }
+
+    #[test]
+    fn retro_palette_drives_the_mosaic_without_a_phase() {
+        let retro = Pixelation::new(&adjustments(1.0, 160.0, 50.0), (1600, 1067), 0).unwrap();
+        assert_eq!(retro.global, 10.0);
+        assert_eq!(retro.global_phase, [0.0, 0.0]);
+        let plain = Pixelation::new(&adjustments(0.0, 160.0, 50.0), (1600, 1067), 0).unwrap();
+        assert_eq!(plain.global, 64.0);
+        assert!(Pixelation::new(&adjustments(1.0, 720.0, 0.0), (500, 300), 0).is_none());
+        assert_ne!(retro.cache_key(1, 1), plain.cache_key(1, 1));
     }
 }

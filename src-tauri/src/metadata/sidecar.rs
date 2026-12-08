@@ -117,7 +117,10 @@ pub fn is_image_edited(
     if is_tool_active(adj, "motionBlur") && adj["motionBlurAmount"].as_f64().unwrap_or(0.0) > 0.0 {
         return true;
     }
-    if is_tool_active(adj, "pixelate") && adj["pixelateAmount"].as_f64().unwrap_or(0.0) > 0.0 {
+    if is_tool_active(adj, "pixelate")
+        && (adj["pixelateAmount"].as_f64().unwrap_or(0.0) > 0.0
+            || adj["retroPalette"].as_f64().unwrap_or(0.0) > 0.0)
+    {
         return true;
     }
 

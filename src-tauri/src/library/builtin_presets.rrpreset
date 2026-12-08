@@ -405,7 +405,8 @@
               "lutName": "Effekt Posterisation",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -419,7 +420,8 @@
               "lutName": "Effekt Teilfarbe Rot",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -433,7 +435,8 @@
               "lutName": "Effekt Teilfarbe Gelb",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -447,7 +450,8 @@
               "lutName": "Effekt Teilfarbe Gruen",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -461,7 +465,8 @@
               "lutName": "Effekt Teilfarbe Blau",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -479,7 +484,8 @@
               "vignetteAmount": -60,
               "vignetteMidpoint": 35,
               "vignetteFeather": 60,
-              "vignetteRoundness": 0
+              "vignetteRoundness": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -493,7 +499,8 @@
               "lutName": "Effekt Cross-Processing",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -510,7 +517,8 @@
               "lutIsSceneReferred": false,
               "grainAmount": 35,
               "grainSize": 30,
-              "grainRoughness": 55
+              "grainRoughness": 55,
+              "retroPalette": 0
             }
           },
           {
@@ -524,7 +532,8 @@
               "lutName": "Effekt Aerochrome",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -538,7 +547,8 @@
               "lutName": "Effekt Purple",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -552,7 +562,8 @@
               "lutName": "Effekt Redscale",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -566,7 +577,8 @@
               "lutName": "Effekt Zweifarben",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -580,7 +592,8 @@
               "lutName": "Effekt Waermebild",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -594,7 +607,8 @@
               "lutName": "Effekt Cyanotypie",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -608,7 +622,8 @@
               "lutName": "Effekt Solarisation",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -622,7 +637,8 @@
               "lutName": "Effekt Pop-Art 1",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -636,7 +652,8 @@
               "lutName": "Effekt Pop-Art 2",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -650,7 +667,8 @@
               "lutName": "Effekt Pop-Art 3",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
             }
           },
           {
@@ -664,7 +682,242 @@
               "lutName": "Effekt Pop-Art 4",
               "lutSize": 33,
               "lutIntensity": 100,
-              "lutIsSceneReferred": false
+              "lutIsSceneReferred": false,
+              "retroPalette": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-game-boy-gruen",
+            "name": "Game Boy grün",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 1,
+              "retroResolution": 160,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-game-boy-grau",
+            "name": "Game Boy grau",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 2,
+              "retroResolution": 160,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-cga-1-hell",
+            "name": "CGA Palette 1 hell",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 3,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-cga-1-dunkel",
+            "name": "CGA Palette 1 dunkel",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 4,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-cga-0-hell",
+            "name": "CGA Palette 0 hell",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 5,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-cga-0-dunkel",
+            "name": "CGA Palette 0 dunkel",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 6,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-cga-5-hell",
+            "name": "CGA Modus 5 hell",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 7,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-cga-5-dunkel",
+            "name": "CGA Modus 5 dunkel",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 8,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-ega-16",
+            "name": "EGA 16 Farben",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 9,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-hercules-gruen",
+            "name": "Hercules grün",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 10,
+              "retroResolution": 360,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-hercules-bernstein",
+            "name": "Hercules bernstein",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 11,
+              "retroResolution": 360,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-hercules-weiss",
+            "name": "Hercules weiß",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 12,
+              "retroResolution": 360,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-1-bit",
+            "name": "1 Bit schwarzweiß",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 13,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
             }
           }
         ]

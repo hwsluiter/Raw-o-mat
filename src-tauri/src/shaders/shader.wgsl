@@ -111,7 +111,7 @@ struct GlobalAdjustments {
     color_grading_global: ColorGradeSettings,
     color_grading_blending: f32,
     color_grading_balance: f32,
-    _pad2: f32,
+    retro_resolution: f32,
     _pad3: f32,
 
     color_calibration: ColorCalibrationSettings,
@@ -126,9 +126,9 @@ struct GlobalAdjustments {
     green_curve_count: u32,
     blue_curve_count: u32,
     _pad_end1: f32,
-    _pad_end2: f32,
-    _pad_end3: f32,
-    _pad_end4: f32,
+    retro_palette: f32,
+    retro_cell: f32,
+    retro_dither: f32,
 
     glow_amount: f32,
     halation_amount: f32,
@@ -2007,6 +2007,124 @@ fn srgb_display_to_working(display: vec3<f32>) -> vec3<f32> {
     return linear_to_srgb(SRGB_TO_WORKING * srgb_to_linear(display));
 }
 
+// Retro palettes: the picture is cut into big cells by the pixelate pass, here every
+// cell gets one palette colour, with a 4x4 ordered raster between neighbouring colours.
+const RETRO_COLOR_COUNT: u32 = 56u;
+const RETRO_COLORS: array<vec3<f32>, 56> = array<vec3<f32>, 56>(
+    vec3<f32>(0.05882, 0.21961, 0.05882),
+    vec3<f32>(0.18824, 0.38431, 0.18824),
+    vec3<f32>(0.54510, 0.67451, 0.05882),
+    vec3<f32>(0.60784, 0.73725, 0.05882),
+    vec3<f32>(0.00000, 0.00000, 0.00000),
+    vec3<f32>(0.33333, 0.33333, 0.33333),
+    vec3<f32>(0.66667, 0.66667, 0.66667),
+    vec3<f32>(1.00000, 1.00000, 1.00000),
+    vec3<f32>(0.00000, 0.00000, 0.00000),
+    vec3<f32>(0.33333, 1.00000, 1.00000),
+    vec3<f32>(1.00000, 0.33333, 1.00000),
+    vec3<f32>(1.00000, 1.00000, 1.00000),
+    vec3<f32>(0.00000, 0.00000, 0.00000),
+    vec3<f32>(0.00000, 0.66667, 0.66667),
+    vec3<f32>(0.66667, 0.00000, 0.66667),
+    vec3<f32>(0.66667, 0.66667, 0.66667),
+    vec3<f32>(0.00000, 0.00000, 0.00000),
+    vec3<f32>(0.33333, 1.00000, 0.33333),
+    vec3<f32>(1.00000, 0.33333, 0.33333),
+    vec3<f32>(1.00000, 1.00000, 0.33333),
+    vec3<f32>(0.00000, 0.00000, 0.00000),
+    vec3<f32>(0.00000, 0.66667, 0.00000),
+    vec3<f32>(0.66667, 0.00000, 0.00000),
+    vec3<f32>(0.66667, 0.33333, 0.00000),
+    vec3<f32>(0.00000, 0.00000, 0.00000),
+    vec3<f32>(0.33333, 1.00000, 1.00000),
+    vec3<f32>(1.00000, 0.33333, 0.33333),
+    vec3<f32>(1.00000, 1.00000, 1.00000),
+    vec3<f32>(0.00000, 0.00000, 0.00000),
+    vec3<f32>(0.00000, 0.66667, 0.66667),
+    vec3<f32>(0.66667, 0.00000, 0.00000),
+    vec3<f32>(0.66667, 0.66667, 0.66667),
+    vec3<f32>(0.00000, 0.00000, 0.00000),
+    vec3<f32>(0.00000, 0.00000, 0.66667),
+    vec3<f32>(0.00000, 0.66667, 0.00000),
+    vec3<f32>(0.00000, 0.66667, 0.66667),
+    vec3<f32>(0.66667, 0.00000, 0.00000),
+    vec3<f32>(0.66667, 0.00000, 0.66667),
+    vec3<f32>(0.66667, 0.33333, 0.00000),
+    vec3<f32>(0.66667, 0.66667, 0.66667),
+    vec3<f32>(0.33333, 0.33333, 0.33333),
+    vec3<f32>(0.33333, 0.33333, 1.00000),
+    vec3<f32>(0.33333, 1.00000, 0.33333),
+    vec3<f32>(0.33333, 1.00000, 1.00000),
+    vec3<f32>(1.00000, 0.33333, 0.33333),
+    vec3<f32>(1.00000, 0.33333, 1.00000),
+    vec3<f32>(1.00000, 1.00000, 0.33333),
+    vec3<f32>(1.00000, 1.00000, 1.00000),
+    vec3<f32>(0.01569, 0.07059, 0.03137),
+    vec3<f32>(0.27451, 1.00000, 0.43137),
+    vec3<f32>(0.07843, 0.03922, 0.00000),
+    vec3<f32>(1.00000, 0.69020, 0.00000),
+    vec3<f32>(0.03922, 0.03922, 0.03922),
+    vec3<f32>(0.94118, 0.94118, 0.94118),
+    vec3<f32>(0.00000, 0.00000, 0.00000),
+    vec3<f32>(1.00000, 1.00000, 1.00000),
+);
+const RETRO_BAYER: array<f32, 16> = array<f32, 16>(
+    0.0, 8.0, 2.0, 10.0,
+    12.0, 4.0, 14.0, 6.0,
+    3.0, 11.0, 1.0, 9.0,
+    15.0, 7.0, 13.0, 5.0,
+);
+
+// start, count, 1 = brightness ramp (dark to light) / 0 = nearest colour
+fn retro_range(id: u32) -> vec3<u32> {
+    switch id {
+        case 1u: { return vec3<u32>(0u, 4u, 1u); } // Game Boy gruen
+        case 2u: { return vec3<u32>(4u, 4u, 1u); } // Game Boy grau
+        case 3u: { return vec3<u32>(8u, 4u, 0u); } // CGA 1 hell
+        case 4u: { return vec3<u32>(12u, 4u, 0u); } // CGA 1 dunkel
+        case 5u: { return vec3<u32>(16u, 4u, 0u); } // CGA 0 hell
+        case 6u: { return vec3<u32>(20u, 4u, 0u); } // CGA 0 dunkel
+        case 7u: { return vec3<u32>(24u, 4u, 0u); } // CGA Modus 5 hell
+        case 8u: { return vec3<u32>(28u, 4u, 0u); } // CGA Modus 5 dunkel
+        case 9u: { return vec3<u32>(32u, 16u, 0u); } // EGA 16
+        case 10u: { return vec3<u32>(48u, 2u, 1u); } // Hercules gruen
+        case 11u: { return vec3<u32>(50u, 2u, 1u); } // Hercules bernstein
+        case 12u: { return vec3<u32>(52u, 2u, 1u); } // Hercules weiss
+        case 13u: { return vec3<u32>(54u, 2u, 1u); } // 1 Bit
+        default: { return vec3<u32>(0u, 0u, 0u); }
+    }
+}
+
+fn apply_retro_palette(display: vec3<f32>, coord: vec2<u32>) -> vec3<f32> {
+    let range = retro_range(u32(adjustments.global.retro_palette + 0.5));
+    if (range.y == 0u) { return display; }
+    let cell = max(adjustments.global.retro_cell, 1.0);
+    let c = vec2<u32>(floor(vec2<f32>(coord) / cell));
+    var bayer = RETRO_BAYER;
+    let threshold = ((bayer[(c.y % 4u) * 4u + (c.x % 4u)] + 0.5) / 16.0 - 0.5) * adjustments.global.retro_dither;
+    let srgb = clamp(working_display_to_srgb(display), vec3<f32>(0.0), vec3<f32>(1.0));
+    var colors = RETRO_COLORS;
+    var index = 0u;
+    if (range.z == 1u) {
+        let steps = f32(range.y - 1u);
+        let luma = dot(srgb, vec3<f32>(0.299, 0.587, 0.114));
+        index = u32(clamp(floor(luma * steps + 0.5 + threshold), 0.0, steps));
+    } else {
+        let spread = select(0.55, 0.34, range.y > 4u);
+        let wanted = srgb + vec3<f32>(threshold * spread);
+        var best = 1e9;
+        for (var i = 0u; i < range.y; i = i + 1u) {
+            let d = wanted - colors[range.x + i];
+            let dist = dot(d, d);
+            if (dist < best) {
+                best = dist;
+                index = i;
+            }
+        }
+    }
+    return srgb_display_to_working(colors[min(range.x + index, RETRO_COLOR_COUNT - 1u)]);
+}
+
 fn sample_light(t: texture_2d<f32>, uv: vec2<f32>) -> vec4<f32> {
     let dims = vec2<f32>(textureDimensions(t));
     let p = uv * dims - 0.5;
@@ -2399,6 +2517,10 @@ fn main(
         let luma = clamp(get_luma(final_rgb), 0.0005, 0.9995);
         let grained = luma / (luma + (1.0 - luma) * exp(-grain * adjustments.global.grain_amount));
         final_rgb += vec3<f32>(grained - luma);
+    }
+
+    if (adjustments.global.retro_palette > 0.5) {
+        final_rgb = apply_retro_palette(final_rgb, absolute_coord);
     }
 
     final_rgb = output_transform(final_rgb);

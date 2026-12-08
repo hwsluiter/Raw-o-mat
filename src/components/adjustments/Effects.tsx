@@ -118,6 +118,22 @@ const hasMap = (map: string | null | undefined) => !!map && map !== CLIP_MAPS;
 const RING_RADIUS = 6;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 const STARTING_BLUR_AMOUNT = 25;
+const RETRO_PALETTES = [
+  { value: 0, label: 'adjustments.effects.retroPalettes.0' },
+  { value: 1, label: 'adjustments.effects.retroPalettes.1' },
+  { value: 2, label: 'adjustments.effects.retroPalettes.2' },
+  { value: 3, label: 'adjustments.effects.retroPalettes.3' },
+  { value: 4, label: 'adjustments.effects.retroPalettes.4' },
+  { value: 5, label: 'adjustments.effects.retroPalettes.5' },
+  { value: 6, label: 'adjustments.effects.retroPalettes.6' },
+  { value: 7, label: 'adjustments.effects.retroPalettes.7' },
+  { value: 8, label: 'adjustments.effects.retroPalettes.8' },
+  { value: 9, label: 'adjustments.effects.retroPalettes.9' },
+  { value: 10, label: 'adjustments.effects.retroPalettes.10' },
+  { value: 11, label: 'adjustments.effects.retroPalettes.11' },
+  { value: 12, label: 'adjustments.effects.retroPalettes.12' },
+  { value: 13, label: 'adjustments.effects.retroPalettes.13' },
+] as const;
 
 const ProgressRing = ({ progress }: { progress: number }) => (
   <svg width={16} height={16} viewBox="0 0 16 16" className="shrink-0 -rotate-90">
@@ -495,6 +511,8 @@ function EffectsPanel({
   const isAiFree = useSettingsStore((s) => s.appSettings?.aiProvider === 'ai-free');
   const shutterScope = useShutterScope();
   const offersShutter = !!shutterScope && !isForMask;
+  const globalAdjustments = adjustments as Partial<Adjustments>;
+  const retroPalette = globalAdjustments.retroPalette ?? 0;
   const blurUntouched =
     offersShutter &&
     (adjustments.motionBlurType ?? 'linear') === 'linear' &&
@@ -743,6 +761,46 @@ function EffectsPanel({
             onDragStateChange={onDragStateChange}
             fillOrigin="min"
           />
+          {!isForMask && (
+            <div className="mt-3 space-y-2">
+              <Text variant={TextVariants.label} className="mb-2 block">
+                {t('adjustments.effects.retroPalette')}
+              </Text>
+              <Dropdown<number>
+                options={RETRO_PALETTES.map((palette) => ({ label: t(palette.label), value: palette.value as number }))}
+                value={retroPalette}
+                onChange={(value) => handleAdjustmentChange(Effect.RetroPalette, value)}
+              />
+              {retroPalette > 0 && (
+                <>
+                  <Slider
+                    resetKey="retroResolution"
+                    label={t('adjustments.effects.retroResolution')}
+                    max={720}
+                    min={40}
+                    onChange={(e: SliderChangeEvent) => handleAdjustmentChange(Effect.RetroResolution, e.target.value)}
+                    step={8}
+                    value={globalAdjustments.retroResolution ?? 160}
+                    defaultValue={160}
+                    onDragStateChange={onDragStateChange}
+                    fillOrigin="min"
+                  />
+                  <Slider
+                    resetKey="retroDither"
+                    label={t('adjustments.effects.retroDither')}
+                    max={100}
+                    min={0}
+                    onChange={(e: SliderChangeEvent) => handleAdjustmentChange(Effect.RetroDither, e.target.value)}
+                    step={1}
+                    value={globalAdjustments.retroDither ?? 100}
+                    defaultValue={100}
+                    onDragStateChange={onDragStateChange}
+                    fillOrigin="min"
+                  />
+                </>
+              )}
+            </div>
+          )}
         </AdjustmentSubSection>
       )}
 

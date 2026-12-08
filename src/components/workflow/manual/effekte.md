@@ -9,7 +9,7 @@ Effekt-Stile sind Vorgaben, die das Bild bewusst ins Extreme ziehen: Fehlfarben,
 3. Auf einen Effekt klicken. Bleibst du mit der Maus darüber, siehst du vorher eine Vorschau.
 4. Mit dem Regler **Stärke** an der Vorgabe mischst du den Effekt mit dem unveränderten Bild.
 
-Ein Effekt-Stil setzt nur eine Farbtabelle (LUT). Belichtung, Weißabgleich, Kontrast und deine [Bildstile](#bildstile) bleiben erhalten. Du kannst also zuerst einen Bildstil der Kamera wählen und danach einen Effekt darüberlegen. Ein neuer Effekt ersetzt den vorigen.
+Die Farb-Effekte setzen nur eine Farbtabelle (LUT). Belichtung, Weißabgleich, Kontrast und deine [Bildstile](#bildstile) bleiben erhalten. Du kannst also zuerst einen Bildstil der Kamera wählen und danach einen Effekt darüberlegen. Ein neuer Effekt ersetzt den vorigen.
 
 ## Die Effekte
 
@@ -28,6 +28,37 @@ Ein Effekt-Stil setzt nur eine Farbtabelle (LUT). Belichtung, Weißabgleich, Kon
 | Cyanotypie | Einfarbig in Preußischblau. |
 | Solarisation | Helle Bereiche kippen ins Negativ, schwarzweiß. |
 | Pop-Art 1 bis 4 | Vier flache Knallfarben je nach Helligkeit, in vier Farbkombinationen. |
+
+## Retro-Paletten: Game Boy, CGA, EGA, Hercules
+
+Diese Vorgaben stehen im selben Ordner. Sie zerlegen das Bild in grobe Kästchen und geben jedem Kästchen eine Farbe aus der festen Palette des alten Geräts. Zwischentöne entstehen durch ein Punktraster aus zwei Nachbarfarben, so wie früher auf dem Bildschirm.
+
+| Vorgabe | Palette | Kästchen an der langen Kante |
+|---|---|---|
+| Game Boy grün | 4 Grüntöne des ersten Game Boy | 160 |
+| Game Boy grau | 4 Graustufen | 160 |
+| CGA Palette 1 hell, dunkel | Schwarz, Cyan, Magenta, Weiß (dunkel: Hellgrau) | 320 |
+| CGA Palette 0 hell, dunkel | Schwarz, Grün, Rot, Gelb (dunkel: Braun) | 320 |
+| CGA Modus 5 hell, dunkel | Schwarz, Cyan, Rot, Weiß (dunkel: Hellgrau) | 320 |
+| EGA 16 Farben | Die 16 Standardfarben der EGA-Karte | 320 |
+| Hercules grün, bernstein, weiß | Nur zwei Farben, wie auf einem Monochrom-Monitor | 360 |
+| 1 Bit schwarzweiß | Reines Schwarz und Weiß | 320 |
+
+Feiner einstellen kannst du das bei den Reglern im Bereich **Effekte**, Abschnitt **Verpixeln**:
+
+- **Retro-Palette**: Auswahl der Palette, **Aus** schaltet den Effekt ab.
+- **Auflösung (Kästchen)**: Zahl der Kästchen an der langen Bildkante, 40 bis 720. Kleine Werte geben grobe Klötze, große ein feines Raster. Das Ergebnis sieht in der Vorschau und im exportierten Bild gleich grob aus, egal wie groß du exportierst.
+- **Raster**: Stärke des Punktrasters. Bei 0 gibt es nur harte Flächen, bei 100 das volle Raster.
+
+Hinweise dazu:
+
+- Solange eine Retro-Palette gewählt ist, bestimmt die **Auflösung** die Kästchengröße. Der Regler **Stärke** von Verpixeln wirkt dann nicht auf das ganze Bild.
+- Die Vorgaben schalten Körnung und eine gewählte LUT ab, weil beides das Raster stört. Schärfe und Klarheit lässt du am besten auf 0, sonst fransen die Kästchen an Kanten leicht aus.
+- Kontrast und Belichtung wirken vor der Palette. Mit ihnen steuerst du, welche Flächen welche Farbe bekommen.
+- Der Regler **Stärke** an der Vorgabe ist hier nicht sinnvoll, weil sich Paletten nicht mischen lassen. Zum Entfernen die Retro-Palette auf **Aus** stellen.
+- Die echten Geräte hatten andere Seitenverhältnisse und nicht quadratische Bildpunkte (Game Boy 160 × 144, CGA 320 × 200, Hercules 720 × 348). Raw-o-mat behält dein Bildformat und nimmt quadratische Kästchen.
+- Die Farbwerte sind die üblichen Tabellenwerte für diese Geräte. Die Grüntöne des Game Boy und die Monitorfarben von Hercules sind Näherungen, echte Geräte fielen unterschiedlich aus.
+- Noch nicht auf deinem Rechner erprobt: Dieser Teil wurde bisher nur rechnerisch geprüft.
 
 ## Was du wissen solltest
 
@@ -48,4 +79,4 @@ Raw-o-mat erzeugt die Farbtabellen beim Start selbst und legt sie als `.cube`-Da
 
 ## Was noch kommt
 
-Stile, die mehr als eine Farbtabelle brauchen, sind noch nicht eingebaut: Game Boy, CGA, EGA und Hercules mit Raster, Halbton-Raster, Röhrenmonitor, Glitch, Ölfarbe, Light Leak und Datumsstempel, 1-Bit-Dithering und Pixel Sorting. Die Maler-Stile per KI sind zurückgestellt.
+Noch nicht eingebaut sind: Halbton-Raster, Röhrenmonitor, Glitch, Ölfarbe, Light Leak und Datumsstempel, Pop-Art-Raster aus mehreren Kacheln, Atkinson-Dithering und Pixel Sorting. Die Maler-Stile per KI sind zurückgestellt.
