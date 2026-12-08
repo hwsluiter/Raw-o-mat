@@ -1607,10 +1607,8 @@ impl GpuProcessor {
         if request.lut.is_none() {
             request.adjustments.global.has_lut = 0;
         }
-        request.adjustments.global.retro_cell = crate::effects::pixelate::retro_cell(
-            &request.adjustments,
-            (input.width, input.height),
-        );
+        request.adjustments.global.retro_cell =
+            crate::effects::pixelate::retro_cell(&request.adjustments, (input.width, input.height));
         let input_texture_view = &input.texture_view;
         let gf_coeffs_view = &input.gf_coeffs_view;
         let tone_base_view = &input.tone_base_view;

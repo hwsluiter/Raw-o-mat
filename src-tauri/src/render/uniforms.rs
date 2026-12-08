@@ -561,7 +561,11 @@ fn get_global_adjustments_from_json(
 
     // a group counts only while the whole "Basic" block is on as well
     let basic_val = |group: &str, key: &str, scale: f32| -> f32 {
-        if is_visible(group) { get_val("basic", key, scale, None) } else { 0.0 }
+        if is_visible(group) {
+            get_val("basic", key, scale, None)
+        } else {
+            0.0
+        }
     };
 
     let default_curve = serde_json::json!([{"x": 0.0, "y": 0.0}, {"x": 255.0, "y": 255.0}]);

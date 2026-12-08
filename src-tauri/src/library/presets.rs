@@ -687,7 +687,9 @@ mod builtin_preset_tests {
             };
             for child in folder.children {
                 if let Some(path) = child.adjustments.get("lutPath").and_then(|v| v.as_str()) {
-                    let file = path.strip_prefix(EFFECT_LUT_PREFIX).expect("effect-lut prefix");
+                    let file = path
+                        .strip_prefix(EFFECT_LUT_PREFIX)
+                        .expect("effect-lut prefix");
                     assert!(EFFECT_LUTS.iter().any(|l| l.file == file), "{file}");
                     assert_eq!(child.adjustments["lutIsSceneReferred"], false);
                     named.push(file.to_string());
@@ -695,7 +697,11 @@ mod builtin_preset_tests {
             }
         }
         for lut in EFFECT_LUTS {
-            assert!(named.iter().any(|n| n == lut.file), "{} has no preset", lut.file);
+            assert!(
+                named.iter().any(|n| n == lut.file),
+                "{} has no preset",
+                lut.file
+            );
         }
 
         let mut resolved = builtin();

@@ -76,7 +76,11 @@ impl Pixelation {
         let retro = retro_cell(adjustments, size);
         let palette = adjustments.global.retro_palette.round() as u32;
         let retro_active = palette >= 1;
-        let effect = if (17..=19).contains(&palette) { palette } else { 0 };
+        let effect = if (17..=19).contains(&palette) {
+            palette
+        } else {
+            0
+        };
         let (global, global_phase) = if retro_active {
             (if retro >= MIN_CELL { retro } else { 0.0 }, [0.0, 0.0])
         } else {
@@ -175,9 +179,18 @@ mod tests {
 
     #[test]
     fn retro_cell_is_whole_and_follows_the_long_edge() {
-        assert_eq!(retro_cell(&adjustments(1.0, 160.0, 0.0), (1600, 1067)), 10.0);
-        assert_eq!(retro_cell(&adjustments(1.0, 160.0, 0.0), (1067, 1600)), 10.0);
-        assert_eq!(retro_cell(&adjustments(9.0, 320.0, 0.0), (6000, 4000)), 19.0);
+        assert_eq!(
+            retro_cell(&adjustments(1.0, 160.0, 0.0), (1600, 1067)),
+            10.0
+        );
+        assert_eq!(
+            retro_cell(&adjustments(1.0, 160.0, 0.0), (1067, 1600)),
+            10.0
+        );
+        assert_eq!(
+            retro_cell(&adjustments(9.0, 320.0, 0.0), (6000, 4000)),
+            19.0
+        );
         assert_eq!(retro_cell(&adjustments(1.0, 720.0, 0.0), (500, 300)), 1.0);
         assert_eq!(retro_cell(&adjustments(0.0, 160.0, 0.0), (1600, 1067)), 1.0);
     }
@@ -195,7 +208,10 @@ mod tests {
         // Glitch, oil paint and the pop art tiles run without a mosaic.
         let glitch = Pixelation::new(&adjustments(18.0, 160.0, 0.0), (1600, 1067), 0).unwrap();
         assert_eq!((glitch.global, glitch.effect), (0.0, 18));
-        assert_eq!(retro_cell(&adjustments(18.0, 160.0, 0.0), (1600, 1067)), 1.0);
+        assert_eq!(
+            retro_cell(&adjustments(18.0, 160.0, 0.0), (1600, 1067)),
+            1.0
+        );
         let leak = Pixelation::new(&adjustments(20.0, 160.0, 0.0), (1600, 1067), 0);
         assert!(leak.is_none());
     }

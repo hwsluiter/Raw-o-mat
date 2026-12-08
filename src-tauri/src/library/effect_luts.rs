@@ -23,25 +23,82 @@ pub struct EffectLut {
 }
 
 pub const EFFECT_LUTS: &[EffectLut] = &[
-    EffectLut { file: "Effekt Posterisation.cube", look: poster },
-    EffectLut { file: "Effekt Teilfarbe Rot.cube", look: partial_red },
-    EffectLut { file: "Effekt Teilfarbe Gelb.cube", look: partial_yellow },
-    EffectLut { file: "Effekt Teilfarbe Gruen.cube", look: partial_green },
-    EffectLut { file: "Effekt Teilfarbe Blau.cube", look: partial_blue },
-    EffectLut { file: "Effekt Spielzeugkamera.cube", look: toy },
-    EffectLut { file: "Effekt Cross-Processing.cube", look: cross },
-    EffectLut { file: "Effekt Bleach Bypass.cube", look: bleach },
-    EffectLut { file: "Effekt Aerochrome.cube", look: aero },
-    EffectLut { file: "Effekt Purple.cube", look: purple },
-    EffectLut { file: "Effekt Redscale.cube", look: redscale },
-    EffectLut { file: "Effekt Zweifarben.cube", look: two_color },
-    EffectLut { file: "Effekt Waermebild.cube", look: thermal },
-    EffectLut { file: "Effekt Cyanotypie.cube", look: cyanotype },
-    EffectLut { file: "Effekt Solarisation.cube", look: solarisation },
-    EffectLut { file: "Effekt Pop-Art 1.cube", look: pop_art_1 },
-    EffectLut { file: "Effekt Pop-Art 2.cube", look: pop_art_2 },
-    EffectLut { file: "Effekt Pop-Art 3.cube", look: pop_art_3 },
-    EffectLut { file: "Effekt Pop-Art 4.cube", look: pop_art_4 },
+    EffectLut {
+        file: "Effekt Posterisation.cube",
+        look: poster,
+    },
+    EffectLut {
+        file: "Effekt Teilfarbe Rot.cube",
+        look: partial_red,
+    },
+    EffectLut {
+        file: "Effekt Teilfarbe Gelb.cube",
+        look: partial_yellow,
+    },
+    EffectLut {
+        file: "Effekt Teilfarbe Gruen.cube",
+        look: partial_green,
+    },
+    EffectLut {
+        file: "Effekt Teilfarbe Blau.cube",
+        look: partial_blue,
+    },
+    EffectLut {
+        file: "Effekt Spielzeugkamera.cube",
+        look: toy,
+    },
+    EffectLut {
+        file: "Effekt Cross-Processing.cube",
+        look: cross,
+    },
+    EffectLut {
+        file: "Effekt Bleach Bypass.cube",
+        look: bleach,
+    },
+    EffectLut {
+        file: "Effekt Aerochrome.cube",
+        look: aero,
+    },
+    EffectLut {
+        file: "Effekt Purple.cube",
+        look: purple,
+    },
+    EffectLut {
+        file: "Effekt Redscale.cube",
+        look: redscale,
+    },
+    EffectLut {
+        file: "Effekt Zweifarben.cube",
+        look: two_color,
+    },
+    EffectLut {
+        file: "Effekt Waermebild.cube",
+        look: thermal,
+    },
+    EffectLut {
+        file: "Effekt Cyanotypie.cube",
+        look: cyanotype,
+    },
+    EffectLut {
+        file: "Effekt Solarisation.cube",
+        look: solarisation,
+    },
+    EffectLut {
+        file: "Effekt Pop-Art 1.cube",
+        look: pop_art_1,
+    },
+    EffectLut {
+        file: "Effekt Pop-Art 2.cube",
+        look: pop_art_2,
+    },
+    EffectLut {
+        file: "Effekt Pop-Art 3.cube",
+        look: pop_art_3,
+    },
+    EffectLut {
+        file: "Effekt Pop-Art 4.cube",
+        look: pop_art_4,
+    },
 ];
 
 fn clamp01(x: f32) -> f32 {
@@ -58,7 +115,11 @@ fn luma(c: Rgb) -> f32 {
 
 fn saturate(c: Rgb, amount: f32) -> Rgb {
     let l = luma(c);
-    clamp_rgb([l + (c[0] - l) * amount, l + (c[1] - l) * amount, l + (c[2] - l) * amount])
+    clamp_rgb([
+        l + (c[0] - l) * amount,
+        l + (c[1] - l) * amount,
+        l + (c[2] - l) * amount,
+    ])
 }
 
 fn contrast1(x: f32, amount: f32) -> f32 {
@@ -66,7 +127,11 @@ fn contrast1(x: f32, amount: f32) -> f32 {
 }
 
 fn contrast(c: Rgb, amount: f32) -> Rgb {
-    [contrast1(c[0], amount), contrast1(c[1], amount), contrast1(c[2], amount)]
+    [
+        contrast1(c[0], amount),
+        contrast1(c[1], amount),
+        contrast1(c[2], amount),
+    ]
 }
 
 fn smooth(x: f32) -> f32 {
@@ -74,7 +139,11 @@ fn smooth(x: f32) -> f32 {
 }
 
 fn mix(a: Rgb, b: Rgb, t: f32) -> Rgb {
-    [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+    [
+        a[0] + (b[0] - a[0]) * t,
+        a[1] + (b[1] - a[1]) * t,
+        a[2] + (b[2] - a[2]) * t,
+    ]
 }
 
 /// Piecewise linear colour ramp over 0..1.
@@ -176,7 +245,10 @@ fn bleach(c: Rgb) -> Rgb {
             1.0 - 2.0 * (1.0 - x) * (1.0 - l)
         }
     };
-    contrast(saturate([overlay(c[0]), overlay(c[1]), overlay(c[2])], 0.45), 1.15)
+    contrast(
+        saturate([overlay(c[0]), overlay(c[1]), overlay(c[2])], 0.45),
+        1.15,
+    )
 }
 
 // Imitation only: turns foliage-like greens red. Real colour infrared film
@@ -192,7 +264,13 @@ fn aero(c: Rgb) -> Rgb {
 // Green turns purple, blue turns green, yellow turns pink, red stays.
 fn purple(c: Rgb) -> Rgb {
     let (h, s, v) = to_hsv(c);
-    let stops = [(0.0, 0.0), (60.0, -30.0), (120.0, -80.0), (240.0, -200.0), (360.0, -360.0)];
+    let stops = [
+        (0.0, 0.0),
+        (60.0, -30.0),
+        (120.0, -80.0),
+        (240.0, -200.0),
+        (360.0, -360.0),
+    ];
     let mut shifted = -360.0;
     for pair in stops.windows(2) {
         if h <= pair[1].0 {
@@ -235,7 +313,11 @@ fn thermal(c: Rgb) -> Rgb {
 fn cyanotype(c: Rgb) -> Rgb {
     ramp(
         smooth(clamp01(luma(c))),
-        &[(0.0, [0.03, 0.09, 0.2]), (0.5, [0.12, 0.36, 0.58]), (1.0, [0.92, 0.95, 0.96])],
+        &[
+            (0.0, [0.03, 0.09, 0.2]),
+            (0.5, [0.12, 0.36, 0.58]),
+            (1.0, [0.92, 0.95, 0.96]),
+        ],
     )
 }
 
@@ -249,7 +331,13 @@ fn solarisation(c: Rgb) -> Rgb {
 /// narrow but not hard, so a 33-point LUT can hold them.
 fn pop_art(c: Rgb, inks: [[u8; 3]; 4]) -> Rgb {
     let l = contrast1(luma(c), 1.5);
-    let ink = |i: usize| [inks[i][0] as f32 / 255.0, inks[i][1] as f32 / 255.0, inks[i][2] as f32 / 255.0];
+    let ink = |i: usize| {
+        [
+            inks[i][0] as f32 / 255.0,
+            inks[i][1] as f32 / 255.0,
+            inks[i][2] as f32 / 255.0,
+        ]
+    };
     let mut out = ink(0);
     for (i, edge) in [0.3f32, 0.52, 0.74].iter().enumerate() {
         out = mix(out, ink(i + 1), clamp01((l - edge) / 0.03 + 0.5));
@@ -258,19 +346,41 @@ fn pop_art(c: Rgb, inks: [[u8; 3]; 4]) -> Rgb {
 }
 
 fn pop_art_1(c: Rgb) -> Rgb {
-    pop_art(c, [[20, 20, 90], [230, 40, 120], [250, 200, 40], [255, 245, 200]])
+    pop_art(
+        c,
+        [
+            [20, 20, 90],
+            [230, 40, 120],
+            [250, 200, 40],
+            [255, 245, 200],
+        ],
+    )
 }
 
 fn pop_art_2(c: Rgb) -> Rgb {
-    pop_art(c, [[40, 10, 40], [0, 150, 200], [250, 120, 40], [255, 240, 120]])
+    pop_art(
+        c,
+        [[40, 10, 40], [0, 150, 200], [250, 120, 40], [255, 240, 120]],
+    )
 }
 
 fn pop_art_3(c: Rgb) -> Rgb {
-    pop_art(c, [[10, 60, 50], [120, 200, 60], [250, 80, 160], [250, 250, 250]])
+    pop_art(
+        c,
+        [
+            [10, 60, 50],
+            [120, 200, 60],
+            [250, 80, 160],
+            [250, 250, 250],
+        ],
+    )
 }
 
 fn pop_art_4(c: Rgb) -> Rgb {
-    pop_art(c, [[60, 10, 10], [230, 60, 30], [60, 200, 200], [255, 220, 230]])
+    pop_art(
+        c,
+        [[60, 10, 10], [230, 60, 30], [60, 200, 200], [255, 220, 230]],
+    )
 }
 
 /// The look as text of a .cube file (red changes fastest).
@@ -314,10 +424,21 @@ mod tests {
         for lut in EFFECT_LUTS {
             for i in 0..=1000 {
                 let t = i as f32 / 1000.0;
-                for c in [[t, t, t], [t, 0.0, 1.0 - t], [1.0, t, 0.0], [0.2, 1.0 - t, t]] {
+                for c in [
+                    [t, t, t],
+                    [t, 0.0, 1.0 - t],
+                    [1.0, t, 0.0],
+                    [0.2, 1.0 - t, t],
+                ] {
                     let out = (lut.look)(c);
                     for v in out {
-                        assert!(v.is_finite() && (-0.001..=1.001).contains(&v), "{} {:?} -> {:?}", lut.file, c, out);
+                        assert!(
+                            v.is_finite() && (-0.001..=1.001).contains(&v),
+                            "{} {:?} -> {:?}",
+                            lut.file,
+                            c,
+                            out
+                        );
                     }
                 }
             }
@@ -327,7 +448,10 @@ mod tests {
     #[test]
     fn cube_text_has_header_and_all_rows() {
         let text = cube_text(cyanotype, 5);
-        let rows = text.lines().filter(|l| !l.starts_with('#') && !l.starts_with("LUT")).count();
+        let rows = text
+            .lines()
+            .filter(|l| !l.starts_with('#') && !l.starts_with("LUT"))
+            .count();
         assert_eq!(rows, 125);
         assert!(text.contains("LUT_3D_SIZE 5"));
     }
@@ -355,7 +479,8 @@ mod tests {
 
     #[test]
     fn files_are_written_once_and_names_are_unique() {
-        let dir = std::env::temp_dir().join(format!("raw-o-mat-effect-luts-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("raw-o-mat-effect-luts-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         ensure_effect_luts(&dir).unwrap();
         let first = dir.join(EFFECT_LUTS[0].file);
@@ -363,7 +488,11 @@ mod tests {
         fs::write(dir.join(EFFECT_LUTS[1].file), "old").unwrap();
         ensure_effect_luts(&dir).unwrap();
         assert!(fs::read_to_string(&first).unwrap().ends_with("kept"));
-        assert!(fs::read_to_string(dir.join(EFFECT_LUTS[1].file)).unwrap().contains("LUT_3D_SIZE 33"));
+        assert!(
+            fs::read_to_string(dir.join(EFFECT_LUTS[1].file))
+                .unwrap()
+                .contains("LUT_3D_SIZE 33")
+        );
         assert_eq!(fs::read_dir(&dir).unwrap().count(), EFFECT_LUTS.len());
         let _ = fs::remove_dir_all(&dir);
     }
