@@ -2,6 +2,10 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 09.12.2026, Rezeptbuch mit Startfenster
+
+- **Rezeptbuch**: Neues Startfenster (Doppelklick auf `Rezeptbuch starten.cmd`) für Ordner, Film und Jahrzehnt. Die drei Farbnegativ-Filme unterscheiden sich deutlicher, die Jahrzehnte 1960er, 1970er, 1980er und 1990er sind nachgestellt.
+
 ## 08.12.2026, Rezeptbuch
 
 - Neuer Ordner `rezeptbuch` im Quellordner: fünf Film-Rezepte und sechs Jahrzehnt-Looks für die Pentax K20D, dazu das Skript `Rezeptbuch.ps1`. Es rechnet einen ganzen Ordner und legt die Ergebnisse in **GRADED** ab.

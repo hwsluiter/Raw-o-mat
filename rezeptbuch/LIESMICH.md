@@ -4,7 +4,10 @@ Film-Looks für einen ganzen Ordner, vorerst für die Pentax K20D. Die Anleitung
 Handbuch von Raw-o-mat, Kapitel „Rezeptbuch“
 (`src/components/workflow/manual/rezeptbuch.md`).
 
-Kurzfassung:
+Am einfachsten: Doppelklick auf `Rezeptbuch starten.cmd`. Es öffnet sich ein kleines
+Fenster, in dem du Ordner, Film und Jahrzehnt auswählst.
+
+Oder in der PowerShell:
 
     .\Rezeptbuch.ps1 -Liste
     .\Rezeptbuch.ps1 -Ordner "D:\DCIM" -Film negativ-warm
@@ -14,6 +17,7 @@ Kurzfassung:
 
 | Pfad | Inhalt |
 | --- | --- |
+| `Rezeptbuch starten.cmd`, `Rezeptbuch-Start.ps1` | Fenster zur Auswahl von Ordner, Film und Jahrzehnt, startet den Stapellauf |
 | `Rezeptbuch.ps1` | Stapellauf: Ordner einlesen, Rezept anwenden, Ergebnis nach `GRADED` |
 | `rezepte/` | fertige Rezeptdateien, erzeugt von `bauen.py` |
 | `quellen/kameras/` | Kamera-Basis, eine Datei je Kamera |

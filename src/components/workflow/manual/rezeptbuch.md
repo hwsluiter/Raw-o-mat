@@ -45,6 +45,10 @@ Die Jahrzehnt-Looks sind freie Nachempfindungen. Sie beruhen auf keinem bestimmt
 
 Das Skript liegt im Quellordner von Raw-o-mat unter `rezeptbuch`. Öffne dort die PowerShell.
 
+Am einfachsten startest du mit einem Doppelklick auf **Rezeptbuch starten.cmd**. Es öffnet sich ein kleines Fenster: Bilderordner wählen, Film wählen, Jahrzehnt wählen (oder ohne), dann **Entwickeln**. Am Ende öffnet sich der Ordner `GRADED` mit den Ergebnissen.
+
+Wer lieber tippt, nimmt die PowerShell:
+
 1. Alle Rezepte anzeigen: `.\Rezeptbuch.ps1 -Liste`
 2. Nur Film: `.\Rezeptbuch.ps1 -Ordner "D:\DCIM" -Film negativ-warm`
 3. Film und Jahrzehnt: `.\Rezeptbuch.ps1 -Ordner "D:\DCIM" -Film negativ-warm -Jahrzehnt 1970er-verblasst`
