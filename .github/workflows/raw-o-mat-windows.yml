@@ -1,0 +1,63 @@
+# Raw-o-mat: baut die Windows-Exe in der Cloud, damit der eigene Rechner frei bleibt.
+# Start: bei jedem Push auf einen Bau- oder Claude-Zweig, oder von Hand unter
+# Actions > "Raw-o-mat Windows-Bau" > "Run workflow".
+# Ergebnis: Artefakt "RapidRAW-windows-<Commit>" mit RapidRAW.exe (nur die Exe,
+# sie ersetzt die vorhandene C:\rapidraw\app\RapidRAW.exe).
+name: Raw-o-mat Windows-Bau
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'bau/**'
+      - 'claude/**'
+
+concurrency:
+  group: raw-o-mat-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rustflags: ''
+          cache: false
+
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          shared-key: raw-o-mat-windows
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npx tauri build --no-bundle
+
+      - name: Upload RapidRAW.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: RapidRAW-windows-${{ github.sha }}
+          path: src-tauri/target/release/RapidRAW.exe
+          if-no-files-found: error
+          retention-days: 14
