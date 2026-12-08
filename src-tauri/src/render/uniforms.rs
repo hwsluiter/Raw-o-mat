@@ -153,7 +153,7 @@ pub struct GlobalAdjustments {
     pub color_grading_global: ColorGradeSettings,
     pub color_grading_blending: f32,
     pub color_grading_balance: f32,
-    _pad2: f32,
+    pub retro_resolution: f32,
     _pad3: f32,
 
     pub color_calibration: ColorCalibrationSettings,
@@ -168,9 +168,9 @@ pub struct GlobalAdjustments {
     pub green_curve_count: u32,
     pub blue_curve_count: u32,
     pub pixelate: f32,
-    _pad_end2: f32,
-    _pad_end3: f32,
-    _pad_end4: f32,
+    pub retro_palette: f32,
+    pub retro_cell: f32,
+    pub retro_dither: f32,
 
     pub glow_amount: f32,
     pub halation_amount: f32,
@@ -561,7 +561,11 @@ fn get_global_adjustments_from_json(
 
     // a group counts only while the whole "Basic" block is on as well
     let basic_val = |group: &str, key: &str, scale: f32| -> f32 {
-        if is_visible(group) { get_val("basic", key, scale, None) } else { 0.0 }
+        if is_visible(group) {
+            get_val("basic", key, scale, None)
+        } else {
+            0.0
+        }
     };
 
     let default_curve = serde_json::json!([{"x": 0.0, "y": 0.0}, {"x": 255.0, "y": 255.0}]);
@@ -837,7 +841,7 @@ fn get_global_adjustments_from_json(
         } else {
             0.0
         },
-        _pad2: 0.0,
+        retro_resolution: get_val("pixelate", "retroResolution", 1.0, Some(160.0)),
         _pad3: 0.0,
 
         color_calibration: color_cal_settings,
@@ -856,9 +860,9 @@ fn get_global_adjustments_from_json(
         green_curve_count: green_points.len() as u32,
         blue_curve_count: blue_points.len() as u32,
         pixelate: get_val("pixelate", "pixelateAmount", 1.0, None),
-        _pad_end2: 0.0,
-        _pad_end3: 0.0,
-        _pad_end4: 0.0,
+        retro_palette: get_val("pixelate", "retroPalette", 1.0, None).round(),
+        retro_cell: 1.0,
+        retro_dither: get_val("pixelate", "retroDither", 100.0, Some(100.0)).clamp(0.0, 1.0),
 
         glow_amount: get_val("creative", "glowAmount", SCALES.glow, None),
         halation_amount: get_val("creative", "halationAmount", SCALES.halation, None),

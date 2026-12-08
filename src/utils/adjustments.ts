@@ -172,6 +172,9 @@ export enum Effect {
   FogTint = 'fogTint',
   MotionBlurAmount = 'motionBlurAmount',
   PixelateAmount = 'pixelateAmount',
+  RetroPalette = 'retroPalette',
+  RetroResolution = 'retroResolution',
+  RetroDither = 'retroDither',
   MotionBlurAngle = 'motionBlurAngle',
   MotionBlurDepth = 'motionBlurDepth',
   MotionBlurDepthEnabled = 'motionBlurDepthEnabled',
@@ -375,6 +378,9 @@ export interface Adjustments {
   motionBlurDepthEnabled: boolean;
   motionBlurDepthMap: string | null;
   pixelateAmount: number;
+  retroPalette: number;
+  retroResolution: number;
+  retroDither: number;
   motionBlurFootage: boolean;
   motionBlurHighlights: number;
   motionBlurLayer: MotionBlurLayer;
@@ -1082,7 +1088,10 @@ export const ADJUSTMENT_GROUPS: Record<string, AdjustmentGroup[]> = {
         Effect.MotionBlurDepth,
       ],
     },
-    { label: 'modals.copyPaste.groups.pixelate', keys: [Effect.PixelateAmount] },
+    {
+      label: 'modals.copyPaste.groups.pixelate',
+      keys: [Effect.PixelateAmount, Effect.RetroPalette, Effect.RetroResolution, Effect.RetroDither],
+    },
     {
       label: 'modals.copyPaste.groups.relight',
       keys: [
@@ -1319,6 +1328,9 @@ export const ADJUSTMENT_SECTIONS: Sections = {
     Effect.MotionBlurShutter,
     Effect.MotionBlurType,
     Effect.PixelateAmount,
+    Effect.RetroPalette,
+    Effect.RetroResolution,
+    Effect.RetroDither,
   ],
 };
 

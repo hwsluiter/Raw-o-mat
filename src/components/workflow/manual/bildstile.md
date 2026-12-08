@@ -9,7 +9,7 @@ Ein Bildstil ist eine Vorgabe, die mit einem Klick mehrere Regler auf einmal set
 3. Auf einen Bildstil klicken. Bleibst du mit der Maus darüber, siehst du vorher eine Vorschau.
 4. Mit dem Regler **Stärke** an der Vorgabe dosierst du die Wirkung.
 
-Ein Bildstil setzt nur Kontrast, Lichter, Schatten, Sättigung, Schärfe, Körnung und Schwarzweiß mit Filter. Ein neuer Bildstil ersetzt damit den vorigen vollständig. Belichtung, Weißabgleich, Zuschnitt und alle anderen Regler bleiben, wie sie sind.
+Ein Bildstil setzt nur Kontrast, Lichter, Schatten, Sättigung, Schärfe, Körnung und Schwarzweiß mit Filter. Ein neuer Bildstil ersetzt damit den vorigen vollständig. Belichtung, Weißabgleich, Zuschnitt und alle anderen Regler bleiben, wie sie sind. Das gilt auch für einen [Effekt-Stil](#effekte), den du darübergelegt hast.
 
 ## Was nicht im Bildstil steckt
 

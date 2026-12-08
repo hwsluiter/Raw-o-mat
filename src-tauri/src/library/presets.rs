@@ -500,8 +500,53 @@ pub fn load_presets(app_handle: AppHandle) -> Result<Vec<PresetItem>, String> {
     } else {
         Vec::new()
     };
-    seed_builtin_presets(&path, &mut presets);
+    let luts_dir = effect_luts_dir(&app_handle);
+    if let Some(dir) = &luts_dir
+        && let Err(e) = crate::library::effect_luts::ensure_effect_luts(dir)
+    {
+        log::warn!("Failed to write effect LUTs: {}", e);
+    }
+    seed_builtin_presets(&path, &mut presets, luts_dir.as_deref());
     Ok(presets)
+}
+
+/// The user's LUT folder, where the generated effect LUTs live.
+fn effect_luts_dir(app_handle: &AppHandle) -> Option<std::path::PathBuf> {
+    let data_dir = app_handle.path().app_data_dir().ok()?;
+    let dir = crate::adjustments::lut_processing::get_luts_dir(&data_dir).ok()?;
+    let text = dir.to_string_lossy();
+    Some(std::path::PathBuf::from(
+        text.strip_prefix(r"\\?\").unwrap_or(&text).to_string(),
+    ))
+}
+
+/// Built-in presets name an effect LUT as `effect-lut:<file>`; the real path
+/// depends on the computer. Presets whose LUT cannot be placed are left out,
+/// so they are offered again once the folder is available.
+fn resolve_effect_luts(builtin: &mut Vec<PresetItem>, luts_dir: Option<&Path>) {
+    use crate::library::effect_luts::EFFECT_LUT_PREFIX;
+    for item in builtin.iter_mut() {
+        let PresetItem::Folder(folder) = item else {
+            continue;
+        };
+        folder.children.retain_mut(|child| {
+            let Some(file) = child
+                .adjustments
+                .get("lutPath")
+                .and_then(|v| v.as_str())
+                .and_then(|p| p.strip_prefix(EFFECT_LUT_PREFIX))
+                .map(str::to_string)
+            else {
+                return true;
+            };
+            let Some(dir) = luts_dir else {
+                return false;
+            };
+            child.adjustments["lutPath"] =
+                Value::String(dir.join(&file).to_string_lossy().into_owned());
+            true
+        });
+    }
 }
 
 // Raw-o-mat: looks that ship with the app (same format as an exported
@@ -548,7 +593,11 @@ fn merge_builtin_presets(
     changed
 }
 
-fn seed_builtin_presets(presets_path: &Path, presets: &mut Vec<PresetItem>) {
+fn seed_builtin_presets(
+    presets_path: &Path,
+    presets: &mut Vec<PresetItem>,
+    luts_dir: Option<&Path>,
+) {
     let Some(dir) = presets_path.parent() else {
         return;
     };
@@ -557,13 +606,15 @@ fn seed_builtin_presets(presets_path: &Path, presets: &mut Vec<PresetItem>) {
         .ok()
         .and_then(|content| serde_json::from_str(&content).ok())
         .unwrap_or_default();
-    let builtin = match serde_json::from_str::<PresetFile>(BUILTIN_PRESETS_JSON) {
+    let mut builtin = match serde_json::from_str::<PresetFile>(BUILTIN_PRESETS_JSON) {
         Ok(file) => file.presets,
         Err(e) => {
             log::warn!("Failed to parse built-in presets: {}", e);
             return;
         }
     };
+
+    resolve_effect_luts(&mut builtin, luts_dir);
 
     let mut next = presets.clone();
     if !merge_builtin_presets(&mut next, &mut seeded, builtin) {
@@ -607,13 +658,13 @@ mod builtin_preset_tests {
         };
         assert_eq!(folder.name, "Lumix S5D");
         assert_eq!(folder.children.len(), 7);
-        assert_eq!(presets.len(), 4);
+        assert_eq!(presets.len(), 5);
 
         // A look added by an update joins its folder; nothing else comes back.
         seeded.retain(|id| id != "raw-o-mat-1100d-velvia-50");
         presets.remove(3);
         assert!(merge_builtin_presets(&mut presets, &mut seeded, builtin()));
-        let PresetItem::Folder(canon) = &presets[3] else {
+        let PresetItem::Folder(canon) = presets.last().unwrap() else {
             panic!("expected folder");
         };
         assert_eq!(canon.children.len(), 1);
@@ -622,6 +673,65 @@ mod builtin_preset_tests {
         presets.clear();
         assert!(!merge_builtin_presets(&mut presets, &mut seeded, builtin()));
         assert!(presets.is_empty());
+    }
+
+    #[test]
+    fn effect_presets_point_at_generated_luts() {
+        use crate::library::effect_luts::{EFFECT_LUT_PREFIX, EFFECT_LUTS};
+
+        // Every effect LUT has a preset and every preset names a real file.
+        let mut named = Vec::new();
+        for item in builtin() {
+            let PresetItem::Folder(folder) = item else {
+                continue;
+            };
+            for child in folder.children {
+                if let Some(path) = child.adjustments.get("lutPath").and_then(|v| v.as_str()) {
+                    let file = path
+                        .strip_prefix(EFFECT_LUT_PREFIX)
+                        .expect("effect-lut prefix");
+                    assert!(EFFECT_LUTS.iter().any(|l| l.file == file), "{file}");
+                    assert_eq!(child.adjustments["lutIsSceneReferred"], false);
+                    named.push(file.to_string());
+                }
+            }
+        }
+        for lut in EFFECT_LUTS {
+            assert!(
+                named.iter().any(|n| n == lut.file),
+                "{} has no preset",
+                lut.file
+            );
+        }
+
+        let mut resolved = builtin();
+        resolve_effect_luts(&mut resolved, Some(Path::new("luts")));
+        let PresetItem::Folder(folder) = resolved.last().unwrap() else {
+            panic!("expected folder");
+        };
+        assert_eq!(folder.name, "Effekte");
+        let path = folder.children[0].adjustments["lutPath"].as_str().unwrap();
+        assert!(path.starts_with("luts") && path.ends_with(".cube"));
+
+        // Without a LUT folder the LUT presets wait; the retro palettes (no LUT)
+        // and the camera looks stay.
+        let mut waiting = builtin();
+        resolve_effect_luts(&mut waiting, None);
+        let PresetItem::Folder(folder) = waiting.last().unwrap() else {
+            panic!("expected folder");
+        };
+        assert_eq!(folder.children.len(), 20);
+        let mut palettes: Vec<i64> = folder
+            .children
+            .iter()
+            .map(|child| child.adjustments["retroPalette"].as_i64().unwrap())
+            .collect();
+        palettes.sort();
+        assert_eq!(palettes, (1..=20).collect::<Vec<i64>>());
+        let PresetItem::Folder(first) = &waiting[0] else {
+            panic!("expected folder");
+        };
+        assert_eq!(first.children.len(), 7);
     }
 }
 
