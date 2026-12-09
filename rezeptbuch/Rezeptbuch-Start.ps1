@@ -123,6 +123,8 @@ Write-Host ""
 
 $aufruf = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $skript, "-Ordner", $ordner, "-Film", $film)
 if ($jahr) { $aufruf += @("-Jahrzehnt", $jahr) }
+# Zwischenkopien auf die externe SSD legen, wenn sie angesteckt ist. Sonst bleibt es bei %TEMP%.
+if (Test-Path -LiteralPath "S:\Bau") { $aufruf += @("-Zwischenordner", "S:\Bau\rezeptbuch-temp") }
 & powershell.exe @aufruf
 $code = $LASTEXITCODE
 
