@@ -1,0 +1,115 @@
+# Raw-o-mat: baut die Android-App (APK für arm64, z. B. Galaxy A54) in der Cloud.
+# Start: bei jedem Push auf den Handy-Zweig oder von Hand unter
+# Actions > "Raw-o-mat Android-Bau" > "Run workflow".
+# Ergebnis: Vorab-Release "android-test" mit Raw-o-mat-android.apk zum direkten
+# Herunterladen am Handy, dazu das Artefakt "Raw-o-mat-android-<Commit>".
+# Signiert wird mit einem Wegwerf-Schlüssel je Bau: vor dem Einspielen einer
+# neueren Test-Version muss die alte am Handy deinstalliert werden.
+name: Raw-o-mat Android-Bau
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'claude/project-thread-dlqk20'
+      - 'bau/handy-**'
+
+concurrency:
+  group: raw-o-mat-android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rustflags: ''
+          cache: false
+          target: aarch64-linux-android
+
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          shared-key: raw-o-mat-android
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r26d
+          link-to-sdk: true
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Wegwerf-Schlüssel zum Signieren erzeugen
+        run: |
+          pw="$(openssl rand -hex 16)"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/keystore.jks" -storetype JKS \
+            -alias rawomat -keyalg RSA -keysize 2048 -validity 3650 \
+            -storepass "$pw" -keypass "$pw" -dname "CN=Raw-o-mat Test"
+          cd src-tauri/gen/android
+          {
+            echo "keyAlias=rawomat"
+            echo "password=$pw"
+            echo "storeFile=$RUNNER_TEMP/keystore.jks"
+          } > keystore.properties
+
+      - name: Build Android
+        env:
+          NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+          ORT_SKIP_DOWNLOAD: '1'
+          ORT_LIB_PATH: ${{ format('{0}/src-tauri/libs/arm64-v8a', github.workspace) }}
+        run: npx tauri android build --verbose --apk --target aarch64
+
+      - name: APK einsammeln
+        run: |
+          apk="$(find src-tauri/gen/android/app/build/outputs -name '*.apk' | head -n 1)"
+          test -n "$apk"
+          cp "$apk" "$RUNNER_TEMP/Raw-o-mat-android.apk"
+          ls -la "$RUNNER_TEMP/Raw-o-mat-android.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: Raw-o-mat-android-${{ github.sha }}
+          path: ${{ runner.temp }}/Raw-o-mat-android.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Vorab-Release android-test aktualisieren
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view android-test >/dev/null 2>&1 || \
+            gh release create android-test --prerelease --target "$GITHUB_SHA" \
+              --title "Raw-o-mat Android (Test)" \
+              --notes "Test-Bau der Android-App, nur zum Ausprobieren. Vor einem Update die alte Version deinstallieren."
+          gh release upload android-test "$RUNNER_TEMP/Raw-o-mat-android.apk" --clobber
