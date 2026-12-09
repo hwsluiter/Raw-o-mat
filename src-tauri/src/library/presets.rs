@@ -57,6 +57,18 @@ pub async fn generate_preset_preview(
     js_adjustments: serde_json::Value,
     app_handle: tauri::AppHandle,
 ) -> Result<Response, String> {
+    render_style_preview(js_adjustments, app_handle, PRESET_PREVIEW_DIM, 80).await
+}
+
+const PRESET_PREVIEW_DIM: u32 = 400;
+
+/// Renders the loaded image with the given adjustments, longest side `max_dim`.
+pub async fn render_style_preview(
+    js_adjustments: serde_json::Value,
+    app_handle: tauri::AppHandle,
+    max_dim: u32,
+    jpeg_quality: u8,
+) -> Result<Response, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let state = app_handle.state::<AppState>();
         let context = get_or_init_gpu_context(&state, &app_handle)?;
@@ -84,14 +96,12 @@ pub async fn generate_preset_preview(
             }
         }
 
-        const PRESET_PREVIEW_DIM: u32 = 400;
-
         let preview = prepare_preview_source(
             &state,
             &context,
             &loaded_image,
             &js_adjustments,
-            PRESET_PREVIEW_DIM,
+            max_dim,
             None,
         )?;
         let source = preview.render_source(&js_adjustments);
@@ -154,7 +164,7 @@ pub async fn generate_preset_preview(
         let mut buf = Cursor::new(Vec::new());
         processed_image
             .to_rgb8()
-            .write_with_encoder(JpegEncoder::new_with_quality(&mut buf, 80))
+            .write_with_encoder(JpegEncoder::new_with_quality(&mut buf, jpeg_quality))
             .map_err(|e| e.to_string())?;
 
         Ok(Response::new(buf.into_inner()))

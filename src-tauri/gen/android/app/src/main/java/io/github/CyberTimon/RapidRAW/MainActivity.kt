@@ -52,7 +52,15 @@ class MainActivity : TauriActivity() {
 
     onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
       override fun handleOnBackPressed() {
-        this@MainActivity.webView?.evaluateJavascript("window.__handleAndroidBack()", null)
+        // The page decides what "back" means. The Stil-App answers "leave" when
+        // nothing is left to close; then the app steps into the background.
+        this@MainActivity.webView?.evaluateJavascript(
+          "(window.__handleAndroidBack ? window.__handleAndroidBack() : 'leave')"
+        ) { answer ->
+          if (answer != null && answer.contains("leave")) {
+            moveTaskToBack(true)
+          }
+        }
       }
     })
   }

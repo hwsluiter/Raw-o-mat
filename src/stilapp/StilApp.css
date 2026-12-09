@@ -1,0 +1,446 @@
+.stil-root {
+  --stil-bg: #121314;
+  --stil-panel: #1c1e20;
+  --stil-surface: #2a2d30;
+  --stil-line: #3a3e42;
+  --stil-text: #f2f2f0;
+  --stil-dim: #b4b8bc;
+  --stil-accent: #f0a63a;
+  --stil-accent-text: #1a1206;
+  --stil-ok: #7fd08a;
+  --stil-warn: #f0c060;
+  --stil-bad: #ff8d7a;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--stil-bg);
+  color: var(--stil-text);
+  font-family:
+    Poppins,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+.stil-root button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.stil-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 4px 12px;
+}
+
+.stil-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stil-title small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--stil-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stil-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--stil-surface) !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.stil-btn:active {
+  background: var(--stil-line) !important;
+}
+
+.stil-btn:disabled {
+  opacity: 0.45;
+}
+
+.stil-btn-main {
+  background: var(--stil-accent) !important;
+  color: var(--stil-accent-text) !important;
+  font-weight: 600;
+  min-height: 52px;
+  font-size: 16px;
+}
+
+.stil-btn-main:active {
+  filter: brightness(0.9);
+}
+
+.stil-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 12px;
+  border-radius: 12px;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stil-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.stil-badge {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 14px;
+}
+
+.stil-busy {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 14px;
+}
+
+.stil-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--stil-accent);
+  animation: stil-spin 0.8s linear infinite;
+}
+
+@keyframes stil-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stil-compare {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65) !important;
+  font-size: 14px;
+  touch-action: none;
+}
+
+.stil-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  color: var(--stil-dim);
+}
+
+.stil-empty strong {
+  color: var(--stil-text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.stil-controls {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0 12px;
+}
+
+.stil-groups,
+.stil-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 12px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.stil-groups::-webkit-scrollbar,
+.stil-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.stil-chip {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--stil-surface) !important;
+  color: var(--stil-dim) !important;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.stil-chip[aria-pressed='true'] {
+  background: var(--stil-text) !important;
+  color: #111 !important;
+  font-weight: 600;
+}
+
+.stil-tile {
+  flex: none;
+  width: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.stil-thumb {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 10px;
+  background: var(--stil-surface);
+  overflow: hidden;
+  outline: 3px solid transparent;
+  outline-offset: -3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stil-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stil-tile[aria-pressed='true'] .stil-thumb {
+  outline-color: var(--stil-accent);
+}
+
+.stil-tile span {
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--stil-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 34px;
+  overflow-wrap: anywhere;
+}
+
+.stil-tile[aria-pressed='true'] span {
+  color: var(--stil-text);
+  font-weight: 600;
+}
+
+.stil-amount {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  min-height: 44px;
+}
+
+.stil-amount label {
+  flex: none;
+  width: 56px;
+}
+
+.stil-amount output {
+  flex: none;
+  width: 52px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stil-range {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-y;
+}
+
+.stil-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--stil-accent) 0 var(--stil-fill, 100%),
+    var(--stil-line) var(--stil-fill, 100%) 100%
+  );
+}
+
+.stil-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: var(--stil-text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.stil-range::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--stil-line);
+}
+
+.stil-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--stil-accent);
+}
+
+.stil-range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--stil-text);
+}
+
+.stil-range:disabled {
+  opacity: 0.4;
+}
+
+.stil-save {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.stil-note {
+  margin: 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--stil-panel);
+  font-size: 14px;
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-wrap: anywhere;
+}
+
+.stil-note[data-kind='ok'] {
+  border-left: 4px solid var(--stil-ok);
+}
+
+.stil-note[data-kind='warn'] {
+  border-left: 4px solid var(--stil-warn);
+}
+
+.stil-note[data-kind='bad'] {
+  border-left: 4px solid var(--stil-bad);
+}
+
+.stil-note-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.stil-crash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 16px;
+  background: var(--stil-bg);
+  overflow: auto;
+}
+
+.stil-crash pre {
+  flex: 1;
+  min-height: 120px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--stil-panel);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .stil-root {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .stil-head {
+    width: 100%;
+    min-height: 44px;
+  }
+  .stil-stage {
+    height: calc(100% - 56px);
+    margin-right: 0;
+  }
+  .stil-controls {
+    width: 46%;
+    height: calc(100% - 56px);
+    justify-content: center;
+    overflow-y: auto;
+  }
+  .stil-thumb,
+  .stil-tile {
+    width: 84px;
+  }
+  .stil-thumb {
+    height: 84px;
+  }
+}

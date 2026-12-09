@@ -37,12 +37,12 @@ pub struct Entry {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct Bundle {
-    camera: String,
-    camera_name: String,
-    films: Vec<Entry>,
-    decades: Vec<Entry>,
-    recipes: HashMap<String, Value>,
+pub(crate) struct Bundle {
+    pub(crate) camera: String,
+    pub(crate) camera_name: String,
+    pub(crate) films: Vec<Entry>,
+    pub(crate) decades: Vec<Entry>,
+    pub(crate) recipes: HashMap<String, Value>,
 }
 
 #[derive(Serialize)]
@@ -85,12 +85,12 @@ struct Work {
     jpegs: Vec<PathBuf>,
 }
 
-fn bundle() -> Result<Bundle, String> {
+pub(crate) fn bundle() -> Result<Bundle, String> {
     serde_json::from_str(BUNDLE)
         .map_err(|e| format!("Rezeptbuch: built-in recipes are broken: {e}"))
 }
 
-fn recipe_name(camera: &str, film: &str, decade: Option<&str>) -> String {
+pub(crate) fn recipe_name(camera: &str, film: &str, decade: Option<&str>) -> String {
     match decade.filter(|d| !d.is_empty()) {
         Some(decade) => format!("{camera}_{film}_{decade}"),
         None => format!("{camera}_{film}"),
@@ -100,7 +100,7 @@ fn recipe_name(camera: &str, film: &str, decade: Option<&str>) -> String {
 /// Turns a stored recipe into the adjustments for one kind of source file.
 /// RAW files take the recipe as it is. Finished camera JPEGs get their own exposure
 /// (no RAW lift) and the plain tone mapping the app uses for non-RAW images.
-fn adjustments_for(
+pub(crate) fn adjustments_for(
     recipe: &Value,
     kind: Kind,
     lut_dir: Option<&Path>,

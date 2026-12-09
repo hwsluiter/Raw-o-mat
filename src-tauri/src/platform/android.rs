@@ -464,6 +464,136 @@ pub fn save_bytes_to_android_media_store(
     collection_class: &str,
     bytes: &[u8],
 ) -> Result<(), String> {
+    save_bytes_to_android_media_store_on(
+        None,
+        file_name,
+        mime_type,
+        relative_path,
+        collection_class,
+        bytes,
+    )
+}
+
+/// Looks for the microSD card inside the phone and returns its MediaStore
+/// volume name. A card in a USB reader does not count: that is the camera's
+/// card and is never written to. Needs Android 11; older systems give `None`.
+#[cfg(target_os = "android")]
+pub fn find_android_phone_sd_volume() -> Option<String> {
+    let vm = unsafe { JavaVM::from_raw(android_context().vm().cast()) }.ok()?;
+    let mut env = vm.attach_current_thread().ok()?;
+    let result = (|| -> Result<Option<String>, jni::errors::Error> {
+        let context =
+            env.new_local_ref(unsafe { JObject::from_raw(android_context().context().cast()) })?;
+        let media_names = env
+            .call_static_method(
+                "android/provider/MediaStore",
+                "getExternalVolumeNames",
+                "(Landroid/content/Context;)Ljava/util/Set;",
+                &[(&context).into()],
+            )?
+            .l()?;
+        let service_name = env.new_string("storage")?;
+        let storage = env
+            .call_method(
+                &context,
+                "getSystemService",
+                "(Ljava/lang/String;)Ljava/lang/Object;",
+                &[(&service_name).into()],
+            )?
+            .l()?;
+        if storage.is_null() || media_names.is_null() {
+            return Ok(None);
+        }
+        let volumes = env
+            .call_method(&storage, "getStorageVolumes", "()Ljava/util/List;", &[])?
+            .l()?;
+        let count = env.call_method(&volumes, "size", "()I", &[])?.i()?;
+        for index in 0..count {
+            let volume = env
+                .call_method(
+                    &volumes,
+                    "get",
+                    "(I)Ljava/lang/Object;",
+                    &[JValue::Int(index)],
+                )?
+                .l()?;
+            if !env.call_method(&volume, "isRemovable", "()Z", &[])?.z()? {
+                continue;
+            }
+            let state_obj = env
+                .call_method(&volume, "getState", "()Ljava/lang/String;", &[])?
+                .l()?;
+            if state_obj.is_null() {
+                continue;
+            }
+            let state: String = env.get_string(&JString::from(state_obj))?.into();
+            if state != "mounted" {
+                continue;
+            }
+            let description_obj = env
+                .call_method(
+                    &volume,
+                    "getDescription",
+                    "(Landroid/content/Context;)Ljava/lang/String;",
+                    &[(&context).into()],
+                )?
+                .l()?;
+            if !description_obj.is_null() {
+                let description: String = env.get_string(&JString::from(description_obj))?.into();
+                if description.to_lowercase().contains("usb") {
+                    continue;
+                }
+            }
+            let name_obj = env
+                .call_method(
+                    &volume,
+                    "getMediaStoreVolumeName",
+                    "()Ljava/lang/String;",
+                    &[],
+                )?
+                .l()?;
+            if name_obj.is_null() {
+                continue;
+            }
+            let known = env
+                .call_method(
+                    &media_names,
+                    "contains",
+                    "(Ljava/lang/Object;)Z",
+                    &[(&name_obj).into()],
+                )?
+                .z()?;
+            if !known {
+                continue;
+            }
+            let name: String = env.get_string(&JString::from(name_obj))?.into();
+            if name != "external_primary" {
+                return Ok(Some(name));
+            }
+        }
+        Ok(None)
+    })();
+    match result {
+        Ok(volume) => volume,
+        Err(err) => {
+            clear_pending_android_exception(&mut env);
+            log::warn!("Looking for the SD card failed: {}", err);
+            None
+        }
+    }
+}
+
+/// Like [`save_bytes_to_android_media_store`], on a named storage volume
+/// (`None` = the phone's internal shared storage).
+#[cfg(target_os = "android")]
+pub fn save_bytes_to_android_media_store_on(
+    volume: Option<&str>,
+    file_name: &str,
+    mime_type: &str,
+    relative_path: &str,
+    collection_class: &str,
+    bytes: &[u8],
+) -> Result<(), String> {
     let vm = unsafe { JavaVM::from_raw(android_context().vm().cast()) }
         .map_err(|e| format!("Failed to access Android JVM: {}", e))?;
     let mut env = vm
@@ -479,14 +609,29 @@ pub fn save_bytes_to_android_media_store(
     put_android_content_value_string(&mut env, &content_values, "relative_path", relative_path)?;
     put_android_content_value_int(&mut env, &content_values, "is_pending", 1)?;
 
-    let collection_uri = env
-        .get_static_field(
-            collection_class,
-            "EXTERNAL_CONTENT_URI",
-            "Landroid/net/Uri;",
-        )
-        .and_then(|value| value.l())
-        .map_err(|e| map_android_jni_error(&mut env, e))?;
+    let collection_uri = match volume {
+        Some(volume) => {
+            let volume_java = env
+                .new_string(volume)
+                .map_err(|e| map_android_jni_error(&mut env, e))?;
+            env.call_static_method(
+                collection_class,
+                "getContentUri",
+                "(Ljava/lang/String;)Landroid/net/Uri;",
+                &[(&volume_java).into()],
+            )
+            .and_then(|value| value.l())
+            .map_err(|e| map_android_jni_error(&mut env, e))?
+        }
+        None => env
+            .get_static_field(
+                collection_class,
+                "EXTERNAL_CONTENT_URI",
+                "Landroid/net/Uri;",
+            )
+            .and_then(|value| value.l())
+            .map_err(|e| map_android_jni_error(&mut env, e))?,
+    };
     let item_uri = env
         .call_method(
             &resolver,
@@ -569,13 +714,30 @@ pub fn save_image_bytes_to_android_gallery(
     mime_type: &str,
     bytes: &[u8],
 ) -> Result<(), String> {
-    save_bytes_to_android_media_store(
-        file_name,
-        mime_type,
-        "Pictures/RapidRaw",
-        "android/provider/MediaStore$Images$Media",
-        bytes,
-    )
+    // Finished pictures go to the camera folder on the microSD card inside the
+    // phone. Without a card, or if the card refuses, they go to the camera
+    // folder of the internal storage; the app tells the user which it was.
+    const CAMERA_FOLDER: &str = "DCIM/Camera";
+    const IMAGES: &str = "android/provider/MediaStore$Images$Media";
+    if let Some(volume) = find_android_phone_sd_volume() {
+        match save_bytes_to_android_media_store_on(
+            Some(&volume),
+            file_name,
+            mime_type,
+            CAMERA_FOLDER,
+            IMAGES,
+            bytes,
+        ) {
+            Ok(()) => {
+                crate::workflow::stilapp::set_save_location("sd");
+                return Ok(());
+            }
+            Err(err) => log::warn!("Saving to the SD card failed, using internal: {}", err),
+        }
+    }
+    save_bytes_to_android_media_store_on(None, file_name, mime_type, CAMERA_FOLDER, IMAGES, bytes)?;
+    crate::workflow::stilapp::set_save_location("internal");
+    Ok(())
 }
 
 #[cfg(target_os = "android")]

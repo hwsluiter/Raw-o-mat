@@ -9,6 +9,7 @@ pub mod import;
 pub mod inventory;
 pub mod relocate;
 pub mod rezeptbuch;
+pub mod stilapp;
 pub mod trash;
 
 use std::fs;
