@@ -553,6 +553,17 @@ fn resolve_effect_luts(builtin: &mut [PresetItem], luts_dir: Option<&Path>) {
 // .rrpreset, so the file can also be imported by hand).
 const BUILTIN_PRESETS_JSON: &str = include_str!("builtin_presets.rrpreset");
 const BUILTIN_SEEDED_FILE: &str = "builtin_seeded.json";
+/// Raise when the values of shipped looks change. On the next start every built-in
+/// look the user still has is updated once; looks the user deleted stay deleted.
+const BUILTIN_REVISION: &str = "@revision:2";
+
+fn find_preset_mut<'a>(items: &'a mut [PresetItem], id: &str) -> Option<&'a mut Preset> {
+    items.iter_mut().find_map(|item| match item {
+        PresetItem::Preset(p) if p.id == id => Some(p),
+        PresetItem::Folder(f) => f.children.iter_mut().find(|p| p.id == id),
+        _ => None,
+    })
+}
 
 /// Adds every built-in preset that was never offered before and returns true
 /// when `presets` changed. Ids already listed in `seeded` are skipped, so a
@@ -563,6 +574,20 @@ fn merge_builtin_presets(
     builtin: Vec<PresetItem>,
 ) -> bool {
     let mut changed = false;
+    if !seeded.iter().any(|s| s == BUILTIN_REVISION) {
+        for item in &builtin {
+            let PresetItem::Folder(folder) = item else {
+                continue;
+            };
+            for child in folder.children.iter().filter(|c| seeded.contains(&c.id)) {
+                if let Some(existing) = find_preset_mut(presets, &child.id) {
+                    existing.adjustments = child.adjustments.clone();
+                }
+            }
+        }
+        seeded.push(BUILTIN_REVISION.to_string());
+        changed = true;
+    }
     for item in builtin {
         let PresetItem::Folder(builtin_folder) = item else {
             continue;
@@ -673,6 +698,49 @@ mod builtin_preset_tests {
         presets.clear();
         assert!(!merge_builtin_presets(&mut presets, &mut seeded, builtin()));
         assert!(presets.is_empty());
+    }
+
+    #[test]
+    fn a_new_revision_updates_kept_looks_once() {
+        let mut presets = Vec::new();
+        let mut seeded = Vec::new();
+        merge_builtin_presets(&mut presets, &mut seeded, builtin());
+        // An installation from before the revision: old values, no marker.
+        seeded.retain(|s| s != BUILTIN_REVISION);
+        let vivid = find_preset_mut(&mut presets, "raw-o-mat-s5d-pentax-vivid").unwrap();
+        vivid.adjustments = serde_json::json!({ "contrast": 1 });
+        let PresetItem::Folder(s5d) = &mut presets[0] else {
+            panic!("expected folder");
+        };
+        s5d.children.retain(|p| p.id != "raw-o-mat-s5d-leica-mono");
+
+        assert!(merge_builtin_presets(&mut presets, &mut seeded, builtin()));
+        let vivid = find_preset_mut(&mut presets, "raw-o-mat-s5d-pentax-vivid").unwrap();
+        assert!(vivid.adjustments.get("retroPalette").is_some());
+        assert!(find_preset_mut(&mut presets, "raw-o-mat-s5d-leica-mono").is_none());
+        assert!(!merge_builtin_presets(&mut presets, &mut seeded, builtin()));
+    }
+
+    #[test]
+    fn styles_and_effects_clear_each_other() {
+        for item in builtin() {
+            let PresetItem::Folder(folder) = item else {
+                continue;
+            };
+            for child in folder.children {
+                let a = &child.adjustments;
+                assert!(
+                    a.get("lutPath").is_some() && a.get("retroPalette").is_some(),
+                    "{}",
+                    child.name
+                );
+                if folder.id == "raw-o-mat-builtin-effekte" {
+                    for key in ["vignetteAmount", "grainAmount", "monochromeEnabled"] {
+                        assert!(a.get(key).is_some(), "{} {key}", child.name);
+                    }
+                }
+            }
+        }
     }
 
     #[test]

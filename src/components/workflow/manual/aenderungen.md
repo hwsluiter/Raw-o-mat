@@ -4,6 +4,8 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 
 ## 09.12.2026, Rezeptbuch im Programm
 
+- **Bildstile und Effekte**: Ein Bildstil entfernt jetzt Effekt-Farbtabelle und Retro-Palette, ein Effekt entfernt Vignette, Korn und Schwarzweiß des vorherigen Effekts. Die mitgelieferten Vorgaben werden beim ersten Start einmal auf diesen Stand gebracht; gelöschte bleiben gelöscht.
+- **Farbe**: „Zurücksetzen“ setzt auch die Velvia-Regler zurück. Velvia wird jetzt auch beim Kopieren und in eigenen Vorgaben mitgenommen.
 - **Effekte**: Der Regler „Stärke“ einer Vorgabe ändert bei Retro-Paletten, Halbton und Raster nicht mehr die Art des Effekts. „Aerochrome-Look“ färbt jetzt auch gelbgrünes Laub rot, „Solarisation“ kehrt schon ab hellem Mittelgrau um.
 - **Rezeptbuch**: Ergebnisse aus Kamera-JPEGs liegen jetzt in einem eigenen Ordner `<Rezept>_aus-jpeg`. „Abbrechen“ meldet sich als abgebrochen statt als Fehler. Nach einem Lauf verschwindet die Fertig-Meldung, sobald du etwas anderes wählst.
 - **Rezeptbuch**: Eigener Abschnitt im Culling-Menü mit Fenster für Ordner, Film, Jahrzehnt, Quelle und Belichtung. Zeigt vorher, wie viele Bilder zu entwickeln sind, und rechnet ohne Skript.

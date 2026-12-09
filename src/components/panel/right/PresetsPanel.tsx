@@ -218,9 +218,9 @@ const applyPresetAdjustments = (adjustments: Adjustments, preset: Preset): Adjus
   ...presetPatch(preset),
 });
 
-// Numbers that pick a kind (palette, dither pattern) rather than a strength. Blending them
+// Numbers that pick a kind (the retro palette) rather than a strength. Blending them
 // would jump to a different kind, so they always take the preset's value.
-const DISCRETE_KEYS = new Set(['retroPalette', 'retroDither']);
+const DISCRETE_KEYS = new Set(['retroPalette']);
 
 const mixAdjustments = (presetObj: any, intensity: number, initialObj: any = INITIAL_ADJUSTMENTS): any => {
   const fraction = intensity / 100;
