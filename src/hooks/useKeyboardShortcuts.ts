@@ -719,7 +719,8 @@ export const useKeyboardShortcuts = ({
         },
       },
       {
-        match: (e: KeyboardEvent) => e.code === 'Escape',
+        // A menu or field that already handled Esc keeps it for itself.
+        match: (e: KeyboardEvent) => e.code === 'Escape' && !e.defaultPrevented,
         execute: (e: KeyboardEvent, s: any) => {
           e.preventDefault();
           if (cancelCanvasTool()) return;

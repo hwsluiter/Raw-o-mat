@@ -1,0 +1,132 @@
+{
+ "exposure": 1.0,
+ "baselineExposure": true,
+ "toneMapper": "agx",
+ "contrast": 6,
+ "saturation": -2,
+ "temperature": 6,
+ "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
+ "lutName": "K-Gold 200",
+ "lutSize": 25,
+ "lutIntensity": 100,
+ "lutIsSceneReferred": true,
+ "curves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 4
+   },
+   {
+    "x": 255,
+    "y": 250
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 10
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 247
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 2
+   },
+   {
+    "x": 255,
+    "y": 242
+   }
+  ]
+ },
+ "colorGrading": {
+  "balance": 0,
+  "blending": 50,
+  "global": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "shadows": {
+   "hue": 340,
+   "saturation": 12,
+   "luminance": 0
+  },
+  "midtones": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "highlights": {
+   "hue": 25,
+   "saturation": 8,
+   "luminance": 0
+  }
+ },
+ "grainAmount": 14,
+ "vignetteAmount": -22,
+ "monochromeToning": {
+  "balance": 0,
+  "highlightHue": 30,
+  "highlightSaturation": 8,
+  "shadowHue": 350,
+  "shadowSaturation": 6
+ },
+ "rezeptbuchJpegBelichtung": 0.25,
+ "pointCurves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 4
+   },
+   {
+    "x": 255,
+    "y": 250
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 10
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 247
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 2
+   },
+   {
+    "x": 255,
+    "y": 242
+   }
+  ]
+ },
+ "curveMode": "point"
+}

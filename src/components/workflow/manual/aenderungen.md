@@ -2,6 +2,23 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 09.12.2026, Rezeptbuch im Programm
+
+- **Rückgängig**: Schnelle Änderungen an einem Regler werden weiter zu einem Schritt zusammengefasst. Ein anderer Regler beginnt jetzt aber immer einen neuen Schritt.
+- **Bibliothek**: Esc im Menü der Ansichtsoptionen schließt nur das Menü und springt nicht mehr zum Startbildschirm.
+- **Bildstile und Effekte**: Ein Bildstil entfernt jetzt Effekt-Farbtabelle und Retro-Palette, ein Effekt entfernt Vignette, Korn und Schwarzweiß des vorherigen Effekts. Die mitgelieferten Vorgaben werden beim ersten Start einmal auf diesen Stand gebracht; gelöschte bleiben gelöscht.
+- **Farbe**: „Zurücksetzen“ setzt auch die Velvia-Regler zurück. Velvia wird jetzt auch beim Kopieren und in eigenen Vorgaben mitgenommen.
+- **Effekte**: Der Regler „Stärke“ einer Vorgabe ändert bei Retro-Paletten, Halbton und Raster nicht mehr die Art des Effekts. „Aerochrome-Look“ färbt jetzt auch gelbgrünes Laub rot, „Solarisation“ kehrt schon ab hellem Mittelgrau um.
+- **Rezeptbuch**: Ergebnisse aus Kamera-JPEGs liegen jetzt in einem eigenen Ordner `<Rezept>_aus-jpeg`. „Abbrechen“ meldet sich als abgebrochen statt als Fehler. Nach einem Lauf verschwindet die Fertig-Meldung, sobald du etwas anderes wählst.
+- **Rezeptbuch**: Eigener Abschnitt im Culling-Menü mit Fenster für Ordner, Film, Jahrzehnt, Quelle und Belichtung. Zeigt vorher, wie viele Bilder zu entwickeln sind, und rechnet ohne Skript.
+- **Rezeptbuch**: Neues Startfenster (Doppelklick auf `Rezeptbuch starten.cmd`) für Ordner, Film und Jahrzehnt. Die drei Farbnegativ-Filme unterscheiden sich deutlicher, die Jahrzehnte 1960er, 1970er, 1980er und 1990er sind nachgestellt.
+
+## 08.12.2026, Rezeptbuch
+
+- Neuer Ordner `rezeptbuch` im Quellordner: fünf Film-Rezepte und sechs Jahrzehnt-Looks für die Pentax K20D, dazu das Skript `Rezeptbuch.ps1`. Es rechnet einen ganzen Ordner und legt die Ergebnisse in **GRADED** ab.
+- Am Programm selbst ändert sich nichts.
+- Neues Kapitel: [Rezeptbuch](#rezeptbuch).
+
 ## 08.12.2026, Retro-Paletten
 
 - 20 neue Vorgaben im Ordner **Effekte**: Pop-Art-Raster, Glitch, Ölfarbe, Light Leak sowie Game Boy grün und grau, alle sechs CGA-Paletten, EGA mit 16 Farben, Hercules in grün, bernstein und weiß, 1 Bit schwarzweiß, Halbton schwarzweiß und farbig, Röhrenmonitor.

@@ -23,7 +23,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -44,7 +49,12 @@
               "monochromeEnabled": true,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 55,
-              "monochromeFilterStrength": 60
+              "monochromeFilterStrength": 60,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -65,7 +75,12 @@
               "monochromeEnabled": true,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 55,
-              "monochromeFilterStrength": 60
+              "monochromeFilterStrength": 60,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -86,7 +101,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -107,7 +127,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -128,7 +153,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -149,7 +179,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           }
         ]
@@ -178,7 +213,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -199,7 +239,12 @@
               "monochromeEnabled": true,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           }
         ]
@@ -228,7 +273,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           }
         ]
@@ -257,7 +307,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -278,7 +333,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -299,7 +359,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -320,7 +385,12 @@
               "monochromeEnabled": true,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 100
+              "monochromeFilterStrength": 100,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -341,7 +411,12 @@
               "monochromeEnabled": true,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 120,
-              "monochromeFilterStrength": 70
+              "monochromeFilterStrength": 70,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -362,7 +437,12 @@
               "monochromeEnabled": true,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 55,
-              "monochromeFilterStrength": 60
+              "monochromeFilterStrength": 60,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           },
           {
@@ -383,7 +463,12 @@
               "monochromeEnabled": false,
               "monochromeFilm": "neutral",
               "monochromeFilterHue": 0,
-              "monochromeFilterStrength": 0
+              "monochromeFilterStrength": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0,
+              "retroPalette": 0
             }
           }
         ]
@@ -406,7 +491,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -421,7 +509,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -436,7 +527,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -451,7 +545,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -466,7 +563,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -485,7 +585,9 @@
               "vignetteMidpoint": 35,
               "vignetteFeather": 60,
               "vignetteRoundness": 0,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -500,7 +602,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -518,7 +623,9 @@
               "grainAmount": 35,
               "grainSize": 30,
               "grainRoughness": 55,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -533,7 +640,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -548,7 +658,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -563,7 +676,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -578,7 +694,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -593,7 +712,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -608,7 +730,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -623,7 +748,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -638,7 +766,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -653,7 +784,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -668,7 +802,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -683,7 +820,10 @@
               "lutSize": 33,
               "lutIntensity": 100,
               "lutIsSceneReferred": false,
-              "retroPalette": 0
+              "retroPalette": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -701,7 +841,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -719,7 +861,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -737,7 +881,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -755,7 +901,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -773,7 +921,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -791,7 +941,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -809,7 +961,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -827,7 +981,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -845,7 +1001,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -863,7 +1021,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -881,7 +1041,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -899,7 +1061,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -917,7 +1081,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -935,7 +1101,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -953,7 +1121,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -971,7 +1141,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -988,7 +1160,9 @@
               "lutPath": null,
               "lutName": null,
               "lutData": null,
-              "lutSize": 0
+              "lutSize": 0,
+              "vignetteAmount": 0,
+              "monochromeEnabled": false
             }
           },
           {
@@ -1000,7 +1174,14 @@
             "adjustments": {
               "retroPalette": 18,
               "retroDither": 60,
-              "pixelateAmount": 0
+              "pixelateAmount": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
             }
           },
           {
@@ -1012,7 +1193,14 @@
             "adjustments": {
               "retroPalette": 19,
               "retroDither": 60,
-              "pixelateAmount": 0
+              "pixelateAmount": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
             }
           },
           {
@@ -1024,7 +1212,14 @@
             "adjustments": {
               "retroPalette": 20,
               "retroDither": 60,
-              "pixelateAmount": 0
+              "pixelateAmount": 0,
+              "vignetteAmount": 0,
+              "grainAmount": 0,
+              "monochromeEnabled": false,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
             }
           }
         ]

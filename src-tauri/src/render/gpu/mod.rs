@@ -6,6 +6,8 @@ pub mod output;
 pub mod pipelines;
 pub mod processor;
 #[cfg(test)]
+mod recipe_check;
+#[cfg(test)]
 mod retro_check;
 #[cfg(test)]
 mod shader_check;

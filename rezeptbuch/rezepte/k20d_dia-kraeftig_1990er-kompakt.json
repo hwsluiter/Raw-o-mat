@@ -1,0 +1,130 @@
+{
+ "exposure": 0.5,
+ "baselineExposure": true,
+ "toneMapper": "agx",
+ "velviaStrength": 70,
+ "velviaBias": 100,
+ "contrast": 26,
+ "saturation": 16,
+ "blacks": -8,
+ "curves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 8
+   },
+   {
+    "x": 255,
+    "y": 250
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 9
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 6
+   },
+   {
+    "x": 255,
+    "y": 246
+   }
+  ]
+ },
+ "colorGrading": {
+  "balance": 0,
+  "blending": 50,
+  "global": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "shadows": {
+   "hue": 160,
+   "saturation": 32,
+   "luminance": 0
+  },
+  "midtones": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "highlights": {
+   "hue": 45,
+   "saturation": 14,
+   "luminance": 0
+  }
+ },
+ "grainAmount": 10,
+ "grainSize": 20,
+ "vignetteAmount": -8,
+ "monochromeToning": {
+  "balance": 0,
+  "highlightHue": 45,
+  "highlightSaturation": 3,
+  "shadowHue": 160,
+  "shadowSaturation": 5
+ },
+ "rezeptbuchJpegBelichtung": 0,
+ "pointCurves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 8
+   },
+   {
+    "x": 255,
+    "y": 250
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 9
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 6
+   },
+   {
+    "x": 255,
+    "y": 246
+   }
+  ]
+ },
+ "curveMode": "point"
+}

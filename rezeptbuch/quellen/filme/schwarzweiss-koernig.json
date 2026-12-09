@@ -1,0 +1,20 @@
+{
+  "name": "Schwarzweiß körnig",
+  "beschreibung": "Kontrastreiches Schwarzweiß mit Korn.",
+  "k20d": "Variante B: Monochrom, Filter Gelb oder Orange, Kontrast +1",
+  "lut": null,
+  "urheber": "Raw-o-mat",
+  "lizenz": "AGPL-3.0, wie Raw-o-mat",
+  "quelle": "eigene Reglerwerte, keine LUT",
+  "regler": {
+    "monochromeEnabled": true,
+    "monochromeFilm": "panchromatic",
+    "monochromeFilterHue": 40,
+    "monochromeFilterStrength": 40,
+    "contrast": 22,
+    "blacks": -6,
+    "grainAmount": 35,
+    "grainSize": 35,
+    "grainRoughness": 55
+  }
+}

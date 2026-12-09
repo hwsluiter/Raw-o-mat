@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Download, FolderInput, LayoutGrid, Loader2, ScanEye, Trash2 } from 'lucide-react';
+import { BookOpen, Download, Film, FolderInput, LayoutGrid, Loader2, ScanEye, Trash2 } from 'lucide-react';
 import clsx from 'clsx';
 import Button from '../ui/Button';
 import { useLibraryStore } from '../../store/useLibraryStore';
@@ -8,6 +8,7 @@ import { LibraryDisplayMode, ThumbnailSize } from '../../types/settings';
 import WfModal, { HelpButton, useWT } from './WfModal';
 import ImportModal from './ImportModal';
 import MoveModal from './MoveModal';
+import RezeptbuchModal from './RezeptbuchModal';
 import { filingTargets, openFiling } from './FilingMenu';
 import { activeProfile, Filing, formatBytes, TrashInfo, useWorkflowStore, wf } from './workflowStore';
 
@@ -239,6 +240,17 @@ export default function WorkflowPanel({ onLibraryRefresh, onOpenFolder }: Props)
       </section>
 
       <section className="space-y-2">
+        <div className="flex items-center">
+          <h4 className="text-sm font-semibold flex-1">{wt('panel.rezeptbuch')}</h4>
+          <HelpButton chapter="rezeptbuch" />
+        </div>
+        <Button className="w-full" onClick={() => setWf({ dialog: 'rezeptbuch' })}>
+          <Film size={16} />
+          {wt('panel.rezeptbuchButton')}
+        </Button>
+      </section>
+
+      <section className="space-y-2">
         <Button className="w-full bg-bg-primary text-text-primary" onClick={() => setWf({ dialog: 'trash' })}>
           <Trash2 size={16} />
           {wt('panel.emptyTrash')}
@@ -258,6 +270,12 @@ export default function WorkflowPanel({ onLibraryRefresh, onOpenFolder }: Props)
         onDone={onLibraryRefresh}
       />
       <TrashDialog isOpen={dialog === 'trash'} onClose={() => setWf({ dialog: null })} />
+      <RezeptbuchModal
+        isOpen={dialog === 'rezeptbuch'}
+        onClose={() => setWf({ dialog: null })}
+        folder={isFolderOpen ? currentFolder : null}
+        onOpenFolder={onOpenFolder}
+      />
     </div>
   );
 }

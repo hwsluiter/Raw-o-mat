@@ -1,0 +1,14 @@
+{
+ "exposure": 1.0,
+ "baselineExposure": true,
+ "toneMapper": "agx",
+ "contrast": 0,
+ "saturation": 4,
+ "temperature": 6,
+ "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
+ "lutName": "K-Gold 200",
+ "lutSize": 25,
+ "lutIntensity": 100,
+ "lutIsSceneReferred": true,
+ "rezeptbuchJpegBelichtung": 0.25
+}

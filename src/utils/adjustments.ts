@@ -957,7 +957,15 @@ export const ADJUSTMENT_GROUPS: Record<string, AdjustmentGroup[]> = {
       label: 'modals.copyPaste.groups.whiteBalance',
       keys: [ColorAdjustment.Temperature, ColorAdjustment.Tint, ColorAdjustment.WhiteBalance],
     },
-    { label: 'modals.copyPaste.groups.presence', keys: [ColorAdjustment.Saturation, ColorAdjustment.Vibrance] },
+    {
+      label: 'modals.copyPaste.groups.presence',
+      keys: [
+        ColorAdjustment.Saturation,
+        ColorAdjustment.Vibrance,
+        ColorAdjustment.VelviaStrength,
+        ColorAdjustment.VelviaBias,
+      ],
+    },
     {
       label: 'modals.copyPaste.groups.hueShift',
       keys: [ColorAdjustment.Hue],
@@ -1236,6 +1244,8 @@ export const ADJUSTMENT_SECTIONS: Sections = {
   ],
   curves: ['curves', 'pointCurves', 'parametricCurve', 'curveMode'],
   color: [
+    ColorAdjustment.VelviaStrength,
+    ColorAdjustment.VelviaBias,
     ColorAdjustment.Saturation,
     ColorAdjustment.Temperature,
     ColorAdjustment.Tint,

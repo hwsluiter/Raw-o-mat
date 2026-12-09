@@ -1,0 +1,20 @@
+{
+  "name": "Negativ pastell",
+  "beschreibung": "Helle, kühle Pastelltöne.",
+  "k20d": "Grundeinstellung: Natürlich, alles 0",
+  "lut": {
+    "datei": "F-Pro 400H.cube",
+    "profil": "fujifilm_pro_400h / fujifilm_crystal_archive_typeii",
+    "urheber": "Andrea Volpato (spektrafilm)",
+    "lizenz": "CC BY-SA 4.0",
+    "quelle": "https://github.com/andreavolpato/spektrafilm"
+  },
+  "regler": {
+    "exposure": 0.55,
+    "saturation": -22,
+    "contrast": -10,
+    "blacks": 12,
+    "temperature": -6
+  },
+  "belichtungJpeg": 0.3
+}

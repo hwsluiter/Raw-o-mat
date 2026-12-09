@@ -1,0 +1,15 @@
+{
+ "exposure": 0.5,
+ "baselineExposure": true,
+ "toneMapper": "agx",
+ "monochromeEnabled": true,
+ "monochromeFilm": "panchromatic",
+ "monochromeFilterHue": 40,
+ "monochromeFilterStrength": 40,
+ "contrast": 22,
+ "blacks": -6,
+ "grainAmount": 35,
+ "grainSize": 35,
+ "grainRoughness": 55,
+ "rezeptbuchJpegBelichtung": 0
+}

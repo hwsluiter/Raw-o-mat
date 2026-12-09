@@ -1,0 +1,16 @@
+{
+ "exposure": 1.0,
+ "baselineExposure": true,
+ "toneMapper": "agx",
+ "contrast": -16,
+ "saturation": -8,
+ "highlights": -12,
+ "shadows": 12,
+ "clarity": -8,
+ "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+ "lutName": "K-Portra 400",
+ "lutSize": 25,
+ "lutIntensity": 100,
+ "lutIsSceneReferred": true,
+ "rezeptbuchJpegBelichtung": 0.25
+}

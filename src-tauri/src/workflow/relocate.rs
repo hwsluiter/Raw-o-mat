@@ -6,7 +6,9 @@ use super::config::{Dest, Profile, load_config};
 use super::filing::filing_of;
 use super::inventory::{area_of, under};
 use super::trash::{to_trash_in, trash_dir_for};
-use super::{Group, Kind, copy_verified, files_equal, free_name, hash_file, now_ts, scan_folder, year_month};
+use super::{
+    Group, Kind, copy_verified, files_equal, free_name, hash_file, now_ts, scan_folder, year_month,
+};
 use crate::library::sidecars::parse_virtual_path;
 use crate::metadata::sidecar::{ImageFlag, load_primary_metadata, update_primary_metadata};
 use serde::{Deserialize, Serialize};
@@ -151,7 +153,11 @@ fn find_event_folders(p: &Profile, name: &str) -> Vec<String> {
         for y in years.filter_map(|e| e.ok()).filter(|e| e.path().is_dir()) {
             if let Ok(months) = fs::read_dir(y.path()) {
                 for m in months.filter_map(|e| e.ok()).filter(|e| e.path().is_dir()) {
-                    if m.file_name().to_string_lossy().to_lowercase().ends_with(&suffix) {
+                    if m.file_name()
+                        .to_string_lossy()
+                        .to_lowercase()
+                        .ends_with(&suffix)
+                    {
                         out.push(m.path().to_string_lossy().to_string());
                     }
                 }
@@ -174,7 +180,11 @@ fn build(profile: &Profile, req: &MoveRequest) -> Result<Planned, String> {
         .iter()
         .map(|p| {
             let (src, _) = parse_virtual_path(p);
-            let name = src.file_name().unwrap_or_default().to_string_lossy().to_string();
+            let name = src
+                .file_name()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .to_string();
             super::stem_of(&name).to_lowercase()
         })
         .collect();
@@ -205,8 +215,17 @@ fn build(profile: &Profile, req: &MoveRequest) -> Result<Planned, String> {
                     break;
                 }
             }
-            let ym = g.members.first().map(|m| year_month(&m.path)).unwrap_or_default();
-            Info { rating, kind, name, ym }
+            let ym = g
+                .members
+                .first()
+                .map(|m| year_month(&m.path))
+                .unwrap_or_default();
+            Info {
+                rating,
+                kind,
+                name,
+                ym,
+            }
         })
         .collect();
     let mut event_month: HashMap<String, (String, String)> = HashMap::new();
@@ -220,7 +239,11 @@ fn build(profile: &Profile, req: &MoveRequest) -> Result<Planned, String> {
     }
 
     let mut plan = MovePlan {
-        foreign: scan.foreign.iter().map(|p| p.to_string_lossy().to_string()).collect(),
+        foreign: scan
+            .foreign
+            .iter()
+            .map(|p| p.to_string_lossy().to_string())
+            .collect(),
         ..Default::default()
     };
     let mut conflicts: BTreeMap<String, EventConflict> = BTreeMap::new();
@@ -239,22 +262,36 @@ fn build(profile: &Profile, req: &MoveRequest) -> Result<Planned, String> {
         let bases = match info.kind.as_str() {
             "P" => {
                 let base = profile.project_folder(&info.name);
-                let folder_name = base.file_name().unwrap_or_default().to_string_lossy().to_string();
+                let folder_name = base
+                    .file_name()
+                    .unwrap_or_default()
+                    .to_string_lossy()
+                    .to_string();
                 Bases { base, folder_name }
             }
             "E" => {
-                let (y, m) = event_month.get(&info.name).cloned().unwrap_or(info.ym.clone());
+                let (y, m) = event_month
+                    .get(&info.name)
+                    .cloned()
+                    .unwrap_or(info.ym.clone());
                 // no date at all: keep such events together instead of building "--Name"
                 let (folder_name, planned) = if y.is_empty() {
                     let n = format!("_ohne_Datum-{}", info.name);
                     (n.clone(), PathBuf::from(&profile.archive_root).join(&n))
                 } else {
                     let n = format!("{}-{}", profile.month_folder(&y, &m), info.name);
-                    (n.clone(), PathBuf::from(&profile.archive_root).join(&y).join(&n))
+                    (
+                        n.clone(),
+                        PathBuf::from(&profile.archive_root).join(&y).join(&n),
+                    )
                 };
                 if let Some(chosen) = req.event_targets.get(&info.name).filter(|s| !s.is_empty()) {
                     let base = PathBuf::from(chosen);
-                    let folder_name = base.file_name().unwrap_or_default().to_string_lossy().to_string();
+                    let folder_name = base
+                        .file_name()
+                        .unwrap_or_default()
+                        .to_string_lossy()
+                        .to_string();
                     Bases { base, folder_name }
                 } else {
                     if !planned.exists() && !conflicts.contains_key(&info.name) {
@@ -286,7 +323,9 @@ fn build(profile: &Profile, req: &MoveRequest) -> Result<Planned, String> {
                 } else {
                     let folder_name = profile.month_folder(y, m);
                     Bases {
-                        base: PathBuf::from(&profile.archive_root).join(y).join(&folder_name),
+                        base: PathBuf::from(&profile.archive_root)
+                            .join(y)
+                            .join(&folder_name),
                         folder_name,
                     }
                 }
@@ -299,9 +338,17 @@ fn build(profile: &Profile, req: &MoveRequest) -> Result<Planned, String> {
         let mut originals = Vec::new();
         let raw_index = g.members.iter().position(|m| m.kind == Kind::Raw);
         for (idx, m) in g.members.iter().enumerate() {
-            let mut d = if m.kind == Kind::Raw { rule.raw } else { rule.jpg };
+            let mut d = if m.kind == Kind::Raw {
+                rule.raw
+            } else {
+                rule.jpg
+            };
             if profile.missing_partner_to_main && d == Dest::Trash && info.rating > 0 {
-                let partner_missing = if m.kind == Kind::Raw { !has_jpg } else { !has_raw };
+                let partner_missing = if m.kind == Kind::Raw {
+                    !has_jpg
+                } else {
+                    !has_raw
+                };
                 if partner_missing {
                     d = Dest::Main;
                 }
@@ -368,7 +415,10 @@ fn build(profile: &Profile, req: &MoveRequest) -> Result<Planned, String> {
 }
 
 #[tauri::command]
-pub async fn workflow_move_plan(request: MoveRequest, app_handle: AppHandle) -> Result<MovePlan, String> {
+pub async fn workflow_move_plan(
+    request: MoveRequest,
+    app_handle: AppHandle,
+) -> Result<MovePlan, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let profile = load_config(&app_handle).active();
         build(&profile, &request).map(|p| p.plan)
@@ -378,9 +428,21 @@ pub async fn workflow_move_plan(request: MoveRequest, app_handle: AppHandle) -> 
 }
 
 fn renamed_sidecar(sidecar: &Path, old_image: &Path, new_image: &Path, dir: &Path) -> PathBuf {
-    let sc = sidecar.file_name().unwrap_or_default().to_string_lossy().to_string();
-    let old = old_image.file_name().unwrap_or_default().to_string_lossy().to_string();
-    let new = new_image.file_name().unwrap_or_default().to_string_lossy().to_string();
+    let sc = sidecar
+        .file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .to_string();
+    let old = old_image
+        .file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .to_string();
+    let new = new_image
+        .file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .to_string();
     let old_stem = super::stem_of(&old).to_string();
     let new_stem = super::stem_of(&new).to_string();
     // `get` instead of slicing: never panic on names with umlauts
@@ -401,7 +463,11 @@ fn renamed_sidecar(sidecar: &Path, old_image: &Path, new_image: &Path, dir: &Pat
 }
 
 fn sidecars_of(image: &Path) -> Vec<PathBuf> {
-    let name = image.file_name().unwrap_or_default().to_string_lossy().to_string();
+    let name = image
+        .file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .to_string();
     [".xmp", ".XMP", ".rrdata", ".rrexif"]
         .iter()
         .map(|s| image.with_file_name(format!("{name}{s}")))
@@ -417,7 +483,10 @@ fn mtime(p: &Path) -> i64 {
 }
 
 #[tauri::command]
-pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> Result<MoveResult, String> {
+pub async fn workflow_move_run(
+    request: MoveRequest,
+    app_handle: AppHandle,
+) -> Result<MoveResult, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let profile = load_config(&app_handle).active();
         let planned = build(&profile, &request)?;
@@ -444,12 +513,20 @@ pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> R
         let source_folder = PathBuf::from(&request.folder);
 
         for (gi, g) in planned.groups.iter().enumerate() {
-            let _ = app_handle.emit("workflow-progress", serde_json::json!({"phase":"move","current":gi,"total":total}));
+            let _ = app_handle.emit(
+                "workflow-progress",
+                serde_json::json!({"phase":"move","current":gi,"total":total}),
+            );
             let mut ok = true;
             let mut new_entries: Vec<Entry> = Vec::new();
             for a in &g.actions {
                 let Some(dir) = &a.dir else { continue };
-                let name = a.src.file_name().unwrap_or_default().to_string_lossy().to_string();
+                let name = a
+                    .src
+                    .file_name()
+                    .unwrap_or_default()
+                    .to_string_lossy()
+                    .to_string();
                 let src_str = a.src.to_string_lossy().to_string();
                 let src_hash = hash_file(&a.src).unwrap_or_default();
 
@@ -476,7 +553,8 @@ pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> R
                         if existing.parent() == Some(dir.as_path()) {
                             // same place: handled as collision below
                         } else if g.rating > rating_of_file(&existing) {
-                            let dest = free_name(dir, &existing.file_name().unwrap().to_string_lossy());
+                            let dest =
+                                free_name(dir, &existing.file_name().unwrap().to_string_lossy());
                             let side = sidecars_of(&existing);
                             match super::move_file(&existing, &dest) {
                                 Ok(()) => {
@@ -486,8 +564,16 @@ pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> R
                                     }
                                     let r = g.rating.max(0) as u8;
                                     let _ = update_primary_metadata(&dest, true, |m| m.rating = r);
-                                    let _ = book.moved(&existing.to_string_lossy(), &dest.to_string_lossy(), EntryState::Active);
-                                    res.promoted.push(format!("{} -> {}", existing.display(), dest.display()));
+                                    let _ = book.moved(
+                                        &existing.to_string_lossy(),
+                                        &dest.to_string_lossy(),
+                                        EntryState::Active,
+                                    );
+                                    res.promoted.push(format!(
+                                        "{} -> {}",
+                                        existing.display(),
+                                        dest.display()
+                                    ));
                                 }
                                 Err(e) => {
                                     res.errors.push(e);
@@ -523,9 +609,13 @@ pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> R
                                 ok = false;
                                 continue;
                             }
-                            res.final_replaced.push(target.to_string_lossy().to_string());
+                            res.final_replaced
+                                .push(target.to_string_lossy().to_string());
                         } else {
-                            res.final_replaced.push(format!("{} (vorhandene Datei ist neuer, behalten)", target.display()));
+                            res.final_replaced.push(format!(
+                                "{} (vorhandene Datei ist neuer, behalten)",
+                                target.display()
+                            ));
                             continue;
                         }
                     } else {
@@ -597,13 +687,20 @@ pub async fn workflow_move_run(request: MoveRequest, app_handle: AppHandle) -> R
                 match to_trash_in(&profile, f, &trash_dir) {
                     Ok(dest) => {
                         res.trashed_files += 1;
-                        let _ = book.moved(&f.to_string_lossy(), &dest.to_string_lossy(), EntryState::Trashed);
+                        let _ = book.moved(
+                            &f.to_string_lossy(),
+                            &dest.to_string_lossy(),
+                            EntryState::Trashed,
+                        );
                     }
                     Err(e) => res.errors.push(e),
                 }
             }
         }
-        let _ = app_handle.emit("workflow-progress", serde_json::json!({"phase":"move","current":total,"total":total}));
+        let _ = app_handle.emit(
+            "workflow-progress",
+            serde_json::json!({"phase":"move","current":total,"total":total}),
+        );
         Ok(res)
     })
     .await
@@ -618,16 +715,41 @@ mod tests {
     fn sidecar_rename() {
         // file names only, so the test also runs where `\\` is no path separator
         let d = Path::new("ziel");
-        let r = renamed_sidecar(Path::new("P1.RW2.xmp"), Path::new("P1.RW2"), Path::new("P1_2.RW2"), d);
+        let r = renamed_sidecar(
+            Path::new("P1.RW2.xmp"),
+            Path::new("P1.RW2"),
+            Path::new("P1_2.RW2"),
+            d,
+        );
         assert_eq!(r, d.join("P1_2.RW2.xmp"));
-        let r = renamed_sidecar(Path::new("P1.xmp"), Path::new("P1.RW2"), Path::new("P1_2.RW2"), d);
+        let r = renamed_sidecar(
+            Path::new("P1.xmp"),
+            Path::new("P1.RW2"),
+            Path::new("P1_2.RW2"),
+            d,
+        );
         assert_eq!(r, d.join("P1_2.xmp"));
-        let r = renamed_sidecar(Path::new("P1.RW2.a1b2c3.rrdata"), Path::new("P1.RW2"), Path::new("P1_2.RW2"), d);
+        let r = renamed_sidecar(
+            Path::new("P1.RW2.a1b2c3.rrdata"),
+            Path::new("P1.RW2"),
+            Path::new("P1_2.RW2"),
+            d,
+        );
         assert_eq!(r, d.join("P1_2.RW2.a1b2c3.rrdata"));
         // umlauts and a sidecar that does not share the name must not panic
-        let r = renamed_sidecar(Path::new("Zürich.RW2.xmp"), Path::new("Zürich.RW2"), Path::new("Zürich_2.RW2"), d);
+        let r = renamed_sidecar(
+            Path::new("Zürich.RW2.xmp"),
+            Path::new("Zürich.RW2"),
+            Path::new("Zürich_2.RW2"),
+            d,
+        );
         assert_eq!(r, d.join("Zürich_2.RW2.xmp"));
-        let r = renamed_sidecar(Path::new("ä.xmp"), Path::new("Zürich.RW2"), Path::new("Zürich.RW2"), d);
+        let r = renamed_sidecar(
+            Path::new("ä.xmp"),
+            Path::new("Zürich.RW2"),
+            Path::new("Zürich.RW2"),
+            d,
+        );
         assert_eq!(r, d.join("ä.xmp"));
     }
 }
