@@ -4,6 +4,8 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 
 ## 09.12.2026, Rezeptbuch im Programm
 
+- **Rückgängig**: Schnelle Änderungen an einem Regler werden weiter zu einem Schritt zusammengefasst. Ein anderer Regler beginnt jetzt aber immer einen neuen Schritt.
+- **Bibliothek**: Esc im Menü der Ansichtsoptionen schließt nur das Menü und springt nicht mehr zum Startbildschirm.
 - **Bildstile und Effekte**: Ein Bildstil entfernt jetzt Effekt-Farbtabelle und Retro-Palette, ein Effekt entfernt Vignette, Korn und Schwarzweiß des vorherigen Effekts. Die mitgelieferten Vorgaben werden beim ersten Start einmal auf diesen Stand gebracht; gelöschte bleiben gelöscht.
 - **Farbe**: „Zurücksetzen“ setzt auch die Velvia-Regler zurück. Velvia wird jetzt auch beim Kopieren und in eigenen Vorgaben mitgenommen.
 - **Effekte**: Der Regler „Stärke“ einer Vorgabe ändert bei Retro-Paletten, Halbton und Raster nicht mehr die Art des Effekts. „Aerochrome-Look“ färbt jetzt auch gelbgrünes Laub rot, „Solarisation“ kehrt schon ab hellem Mittelgrau um.
