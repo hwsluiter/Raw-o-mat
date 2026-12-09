@@ -4,6 +4,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -20,6 +21,11 @@ const LUT_MARK: &str = "@@FILM_LUT@@";
 const JPEG_EXPOSURE_KEY: &str = "rezeptbuchJpegBelichtung";
 const OUTPUT_DIR: &str = "GRADED";
 const OUTPUT_SUFFIX: &str = "_edited";
+/// Results from finished camera JPEGs get their own folder next to the RAW results,
+/// so both versions of the same picture can exist side by side.
+const JPEG_FOLDER_SUFFIX: &str = "_aus-jpeg";
+
+static CANCELLED: AtomicBool = AtomicBool::new(false);
 const JPEG_QUALITY: u8 = 92;
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -60,12 +66,17 @@ pub enum Source {
 #[serde(rename_all = "camelCase")]
 pub struct Plan {
     pub recipe: String,
+    /// Folder for results developed from RAW files.
     pub output: String,
+    /// Folder for results developed from camera JPEGs.
+    pub output_jpeg: String,
     /// Images that still have to be developed, split by kind.
     pub raw: usize,
     pub jpeg: usize,
     /// Images whose result already exists in the output folder.
     pub done: usize,
+    /// Set when the run was stopped with "Cancel".
+    pub cancelled: bool,
 }
 
 struct Work {
@@ -170,6 +181,9 @@ fn plan_work(folder: &Path, recipe: &str, source: Source) -> Result<Work, String
         ));
     }
     let output = folder.join(OUTPUT_DIR).join(recipe);
+    let output_jpeg = folder
+        .join(OUTPUT_DIR)
+        .join(format!("{recipe}{JPEG_FOLDER_SUFFIX}"));
     let mut raws = Vec::new();
     let mut jpegs = Vec::new();
     let walker = WalkDir::new(folder)
@@ -196,14 +210,16 @@ fn plan_work(folder: &Path, recipe: &str, source: Source) -> Result<Work, String
     }
     let found = raws.len() + jpegs.len();
     raws.retain(|p| !result_exists(folder, &output, p));
-    jpegs.retain(|p| !result_exists(folder, &output, p));
+    jpegs.retain(|p| !result_exists(folder, &output_jpeg, p));
     Ok(Work {
         plan: Plan {
             recipe: recipe.to_string(),
             output: output.to_string_lossy().into_owned(),
+            output_jpeg: output_jpeg.to_string_lossy().into_owned(),
             raw: raws.len(),
             jpeg: jpegs.len(),
             done: found - raws.len() - jpegs.len(),
+            cancelled: false,
         },
         raws,
         jpegs,
@@ -295,16 +311,18 @@ pub async fn rezeptbuch_run(
             .map(|p| p.to_string_lossy().into_owned())
             .collect()
     };
-    for (paths, adjustments) in [
-        (&work.raws, raw_adjustments),
-        (&work.jpegs, jpeg_adjustments),
+    CANCELLED.store(false, Ordering::SeqCst);
+    let mut plan = work.plan.clone();
+    for (paths, output, adjustments) in [
+        (&work.raws, &work.plan.output, raw_adjustments),
+        (&work.jpegs, &work.plan.output_jpeg, jpeg_adjustments),
     ] {
         if paths.is_empty() {
             continue;
         }
-        export_images_and_wait(
+        let outcome = export_images_and_wait(
             to_strings(paths),
-            work.plan.output.clone(),
+            output.clone(),
             false,
             vec![folder.clone()],
             export_settings()?,
@@ -313,9 +331,25 @@ pub async fn rezeptbuch_run(
             state.clone(),
             app_handle.clone(),
         )
-        .await?;
+        .await;
+        // A cancelled batch reports the images it did not finish as errors.
+        if CANCELLED.load(Ordering::SeqCst) {
+            plan.cancelled = true;
+            return Ok(plan);
+        }
+        outcome?;
     }
-    Ok(work.plan)
+    Ok(plan)
+}
+
+/// Stops a running Rezeptbuch run. Images that are already written stay.
+#[tauri::command]
+pub fn rezeptbuch_cancel(
+    state: tauri::State<'_, AppState>,
+    app_handle: tauri::AppHandle,
+) -> Result<(), String> {
+    CANCELLED.store(true, Ordering::SeqCst);
+    crate::export::tasks::cancel_export(state, app_handle)
 }
 
 #[cfg(test)]
@@ -394,6 +428,10 @@ mod tests {
         fs::create_dir_all(out.join("sub")).unwrap();
         fs::write(out.join("sub").join("c_edited.jpeg"), "x").unwrap();
         fs::write(out.join("old.jpg"), "x").unwrap();
+        // a result from the camera JPEG does not count for the RAW of the same picture
+        let out_jpeg = root.join(OUTPUT_DIR).join(format!("r{JPEG_FOLDER_SUFFIX}"));
+        fs::create_dir_all(&out_jpeg).unwrap();
+        fs::write(out_jpeg.join("a_edited.jpeg"), "x").unwrap();
 
         let auto = plan_work(root, "r", Source::Auto).unwrap();
         assert_eq!((auto.plan.raw, auto.plan.jpeg, auto.plan.done), (1, 1, 1));
@@ -401,7 +439,13 @@ mod tests {
         assert!(auto.jpegs[0].ends_with("b.jpg"));
 
         let jpeg = plan_work(root, "r", Source::Jpeg).unwrap();
-        assert_eq!((jpeg.plan.raw, jpeg.plan.jpeg, jpeg.plan.done), (0, 2, 0));
+        assert_eq!((jpeg.plan.raw, jpeg.plan.jpeg, jpeg.plan.done), (0, 1, 1));
+        assert!(jpeg.jpegs[0].ends_with("b.jpg"));
+        assert!(
+            jpeg.plan
+                .output_jpeg
+                .ends_with(&format!("r{JPEG_FOLDER_SUFFIX}"))
+        );
         let raw = plan_work(root, "other", Source::Raw).unwrap();
         assert_eq!((raw.plan.raw, raw.plan.jpeg, raw.plan.done), (2, 0, 0));
     }

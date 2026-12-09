@@ -97,6 +97,9 @@ $rezeptTextJpeg = ($vorher + '"exposure": ' + $wertJpeg.ToString($kultur) + $nac
 # --- Bilder suchen --------------------------------------------------------------------
 $quellOrdner = (Resolve-Path -LiteralPath $Ordner).Path.TrimEnd('\')
 $zielOrdner = Join-Path (Join-Path $quellOrdner "GRADED") $rezeptName
+# Ergebnisse aus fertigen Kamera-JPEGs bekommen einen eigenen Ordner, damit RAW- und
+# JPEG-Fassung desselben Bildes nebeneinander liegen koennen.
+$zielOrdnerJpeg = $zielOrdner + "_aus-jpeg"
 $gradedTeil = "\GRADED\"
 
 $alle = Get-ChildItem -LiteralPath $quellOrdner -Recurse -File | Where-Object {
@@ -120,13 +123,16 @@ if ($Quelle -eq "RAW") {
 $offen = @()
 foreach ($b in $bilder) {
     $rel = $b.DirectoryName.Substring($quellOrdner.Length).TrimStart('\')
-    $fertig = Join-Path (Join-Path $zielOrdner $rel) ($b.BaseName + "_edited")
+    $ziel = $zielOrdner
+    if ($jpegEndungen -contains $b.Extension.ToLower()) { $ziel = $zielOrdnerJpeg }
+    $fertig = Join-Path (Join-Path $ziel $rel) ($b.BaseName + "_edited")
     if (-not ((Test-Path -LiteralPath ($fertig + ".jpeg")) -or (Test-Path -LiteralPath ($fertig + ".jpg")))) { $offen += $b }
 }
 
 Write-Host "Rezept:   $rezeptName"
 Write-Host "Ordner:   $quellOrdner"
 Write-Host "Ziel:     $zielOrdner"
+Write-Host "          $zielOrdnerJpeg (aus Kamera-JPEG)"
 Write-Host ("Bilder:   {0} gefunden, {1} schon fertig, {2} zu rechnen" -f $bilder.Count, ($bilder.Count - $offen.Count), $offen.Count)
 if ($offen.Count -eq 0) {
     Write-Host "Nichts zu tun."
@@ -147,15 +153,15 @@ $fehlerCode = 0
 
 # RAW und JPEG laufen getrennt, weil sie verschiedene Rezept-Fassungen brauchen
 $gruppen = @(
-    @{ Name = "raw"; Text = $rezeptText; Bilder = @($offen | Where-Object { $rawEndungen -contains $_.Extension.ToLower() }) },
-    @{ Name = "jpeg"; Text = $rezeptTextJpeg; Bilder = @($offen | Where-Object { $jpegEndungen -contains $_.Extension.ToLower() }) }
+    @{ Name = "raw"; Ziel = $zielOrdner; Text = $rezeptText; Bilder = @($offen | Where-Object { $rawEndungen -contains $_.Extension.ToLower() }) },
+    @{ Name = "jpeg"; Ziel = $zielOrdnerJpeg; Text = $rezeptTextJpeg; Bilder = @($offen | Where-Object { $jpegEndungen -contains $_.Extension.ToLower() }) }
 )
 
 try {
-    New-Item -ItemType Directory -Force -Path $zielOrdner | Out-Null
     $start = Get-Date
     foreach ($g in $gruppen) {
         if ($g.Bilder.Count -eq 0) { continue }
+        New-Item -ItemType Directory -Force -Path $g.Ziel | Out-Null
         $arbeit = Join-Path $lauf $g.Name
         $kopien = Join-Path $arbeit "bilder"
         New-Item -ItemType Directory -Force -Path $kopien | Out-Null
@@ -177,7 +183,7 @@ try {
         $fehler = Join-Path $arbeit "fehler.txt"
         $argumente = @(
             "export", "`"$kopien`"",
-            "--output", "`"$zielOrdner`"",
+            "--output", "`"$($g.Ziel)`"",
             "--format", "jpeg",
             "--quality", "$Qualitaet",
             "--keep-metadata",
@@ -193,8 +199,13 @@ try {
         if ($prozess.ExitCode -ne 0) { $fehlerCode = $prozess.ExitCode }
     }
     $dauer = (Get-Date) - $start
-    $fertig = @(Get-ChildItem -LiteralPath $zielOrdner -Recurse -File | Where-Object { $jpegEndungen -contains $_.Extension.ToLower() }).Count
-    Write-Host ("Fertig nach {0:N0} Sekunden. Im Zielordner liegen jetzt {1} JPEGs." -f $dauer.TotalSeconds, $fertig)
+    $fertig = 0
+    foreach ($z in @($zielOrdner, $zielOrdnerJpeg)) {
+        if (Test-Path -LiteralPath $z) {
+            $fertig += @(Get-ChildItem -LiteralPath $z -Recurse -File | Where-Object { $jpegEndungen -contains $_.Extension.ToLower() }).Count
+        }
+    }
+    Write-Host ("Fertig nach {0:N0} Sekunden. In den Zielordnern liegen jetzt {1} JPEGs." -f $dauer.TotalSeconds, $fertig)
 }
 finally {
     if (Test-Path -LiteralPath $lauf) { Remove-Item -LiteralPath $lauf -Recurse -Force }

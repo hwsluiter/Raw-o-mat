@@ -67,7 +67,7 @@ Wer lieber tippt, nimmt die PowerShell:
 
 Meldet Windows, dass Skripte gesperrt sind, starte so: `powershell -ExecutionPolicy Bypass -File .\Rezeptbuch.ps1 -Liste`
 
-Das Ergebnis liegt in `GRADED\<Rezept>` im gewählten Ordner. Die Dateien heißen wie das Original mit dem Zusatz `_edited` und der Endung `.jpeg`. Aufnahmedaten bleiben erhalten.
+Das Ergebnis liegt in `GRADED\<Rezept>` im gewählten Ordner. Bilder, die aus einem Kamera-JPEG entwickelt sind, liegen daneben in `GRADED\<Rezept>_aus-jpeg`. So kannst du dasselbe Bild aus RAW und aus JPEG vergleichen. Die Dateien heißen wie das Original mit dem Zusatz `_edited` und der Endung `.jpeg`. Aufnahmedaten bleiben erhalten.
 
 ## Was das Skript genau tut
 

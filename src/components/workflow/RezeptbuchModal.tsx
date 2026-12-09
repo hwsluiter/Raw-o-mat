@@ -22,9 +22,11 @@ interface Catalog {
 interface Plan {
   recipe: string;
   output: string;
+  outputJpeg: string;
   raw: number;
   jpeg: number;
   done: number;
+  cancelled: boolean;
 }
 
 type Source = 'auto' | 'raw' | 'jpeg';
@@ -40,8 +42,11 @@ export const rezeptbuch = {
     invoke<Plan>('rezeptbuch_preview', { folder, film, decade: decade || null, source }),
   run: (folder: string, film: string, decade: string, source: Source, exposure: number) =>
     invoke<Plan>('rezeptbuch_run', { folder, film, decade: decade || null, source, exposure }),
-  cancel: () => invoke<void>('cancel_export'),
+  cancel: () => invoke<void>('rezeptbuch_cancel'),
 };
+
+/** The folder to show after a run: RAW results if there are any, else the camera-JPEG results. */
+const resultFolder = (plan: Plan) => (plan.raw > 0 || plan.jpeg === 0 ? plan.output : plan.outputJpeg);
 
 interface Props {
   isOpen: boolean;
@@ -82,6 +87,11 @@ export default function RezeptbuchModal({ isOpen, onClose, folder: libraryFolder
         .catch((e) => setError(String(e)));
     }
   }, [isOpen]);
+
+  // A finished run belongs to the old choice: hide it as soon as something changes.
+  useEffect(() => {
+    if (!busy) setResult(null);
+  }, [folder, film, decade, source]);
 
   // Count what a run would do whenever the choice changes.
   useEffect(() => {
@@ -153,7 +163,7 @@ export default function RezeptbuchModal({ isOpen, onClose, folder: libraryFolder
             {result && (
               <Button
                 className="bg-bg-primary text-text-primary"
-                onClick={() => (onOpenFolder(result.output), onClose())}
+                onClick={() => (onOpenFolder(resultFolder(result)), onClose())}
               >
                 {wt('rezeptbuch.openResult')}
               </Button>
@@ -251,7 +261,14 @@ export default function RezeptbuchModal({ isOpen, onClose, folder: libraryFolder
         {plan && !busy && !result && (
           <div className="rounded-md bg-bg-primary px-3 py-2 space-y-1">
             <p>{wt('rezeptbuch.plan', { raw: plan.raw, jpeg: plan.jpeg, done: plan.done })}</p>
-            <p className="text-xs text-text-secondary break-all">{wt('rezeptbuch.target', { path: plan.output })}</p>
+            {(plan.raw > 0 || plan.jpeg === 0) && (
+              <p className="text-xs text-text-secondary break-all">{wt('rezeptbuch.target', { path: plan.output })}</p>
+            )}
+            {plan.jpeg > 0 && (
+              <p className="text-xs text-text-secondary break-all">
+                {wt('rezeptbuch.targetJpeg', { path: plan.outputJpeg })}
+              </p>
+            )}
             {todo === 0 && <p className="text-amber-400">{wt('rezeptbuch.nothing')}</p>}
           </div>
         )}
@@ -269,8 +286,12 @@ export default function RezeptbuchModal({ isOpen, onClose, folder: libraryFolder
 
         {result && (
           <div className="rounded-md bg-bg-primary px-3 py-2 space-y-1">
-            <p className="text-green-400">{wt('rezeptbuch.done', { count: result.raw + result.jpeg })}</p>
-            <p className="text-xs text-text-secondary break-all">{result.output}</p>
+            {result.cancelled ? (
+              <p className="text-amber-400">{wt('rezeptbuch.cancelled')}</p>
+            ) : (
+              <p className="text-green-400">{wt('rezeptbuch.done', { count: result.raw + result.jpeg })}</p>
+            )}
+            <p className="text-xs text-text-secondary break-all">{resultFolder(result)}</p>
           </div>
         )}
 

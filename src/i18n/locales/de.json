@@ -3901,7 +3901,9 @@
       "done": "Fertig: {{count}} Bilder entwickelt.",
       "openResult": "Ergebnis öffnen",
       "run": "Entwickeln",
-      "safe": "Die Originale werden nur gelesen. Schon entwickelte Bilder werden übersprungen, nichts wird überschrieben."
+      "safe": "Die Originale werden nur gelesen. Schon entwickelte Bilder werden übersprungen, nichts wird überschrieben.",
+      "cancelled": "Abgebrochen. Schon fertige Bilder bleiben erhalten, ein neuer Lauf rechnet nur den Rest.",
+      "targetJpeg": "Ziel für Kamera-JPEGs: {{path}}"
     }
   }
 }

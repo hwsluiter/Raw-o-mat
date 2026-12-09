@@ -667,6 +667,7 @@ pub fn run() {
             workflow::rezeptbuch::rezeptbuch_list,
             workflow::rezeptbuch::rezeptbuch_preview,
             workflow::rezeptbuch::rezeptbuch_run,
+            workflow::rezeptbuch::rezeptbuch_cancel,
             render::gpu::fallback::get_gpu_fallbacks,
             render::gpu::fallback::reset_gpu_fallback,
             render::commands::apply_adjustments,

@@ -3901,7 +3901,9 @@
       "done": "Done: {{count}} images developed.",
       "openResult": "Open result",
       "run": "Develop",
-      "safe": "The originals are only read. Images that are already developed are skipped, nothing is overwritten."
+      "safe": "The originals are only read. Images that are already developed are skipped, nothing is overwritten.",
+      "cancelled": "Cancelled. Images that are already finished stay, a new run develops only the rest.",
+      "targetJpeg": "Target for camera JPEGs: {{path}}"
     }
   }
 }
