@@ -23,6 +23,7 @@ Starte mit dem Profil **Test**. Es zeigt auf `C:\Fototest` statt auf `M:`. Lege 
 
 ## Wo du was findest
 
+- Filmrezepte auf einen ganzen Ordner anwenden: [Rezeptbuch](#rezeptbuch)
 - Tasten auf einen Blick: [Tasten](#tasten)
 - Welche Dateien Raw-o-mat anlegt und wo: [Dateien von Raw-o-mat](#dateien)
 - Wenn etwas nicht klappt: [Fragen und Fehler](#fehler)

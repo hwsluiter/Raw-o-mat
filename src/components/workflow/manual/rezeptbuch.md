@@ -1,6 +1,6 @@
 # Rezeptbuch
 
-Das Rezeptbuch gibt einem ganzen Ordner oder einer SD-Karte in einem Durchgang einen Film-Look. Die Ergebnisse landen als JPEG im Unterordner **GRADED**, die Originale werden nur gelesen. Es ist für die Pentax K20D abgestimmt und läuft vorerst als Skript außerhalb des Programmfensters.
+Das Rezeptbuch gibt einem ganzen Ordner oder einer SD-Karte in einem Durchgang einen Film-Look. Die Ergebnisse landen als JPEG im Unterordner **GRADED**, die Originale werden nur gelesen. Es ist für die Pentax K20D abgestimmt. Du startest es im Programm aus dem Culling-Menü oder ohne Programmfenster über das Startfenster `Rezeptbuch starten.cmd`.
 
 ## Aufbau eines Rezepts
 
@@ -41,6 +41,18 @@ Der Bildstil an der Kamera ändert nur das Kamera-JPEG und die Anzeige, nicht da
 
 Die Jahrzehnt-Looks sind freie Nachempfindungen. Sie beruhen auf keinem bestimmten Foto.
 
+## Im Programm
+
+1. Öffne rechts das **Culling-Menü** und klicke im Abschnitt **Rezeptbuch** auf **Filmrezept auf Ordner …**.
+2. Als Bilderordner ist der Ordner vorgeschlagen, der gerade in der Bibliothek offen ist. Mit **Ordner wählen** nimmst du einen anderen, zum Beispiel die Speicherkarte.
+3. Wähle **Film** und, wenn du magst, ein **Jahrzehnt**. Darunter steht kurz, wie der Look wirkt.
+4. **Quelle**: „RAW, sonst JPEG“ nimmt bei RAW+JPEG das RAW und rechnet ein JPEG nur, wenn es kein RAW dazu gibt. Du kannst auch nur RAW oder nur Kamera-JPEG wählen.
+5. **Belichtung** hellt alle Bilder des Laufs auf oder dunkelt sie ab. Doppelklick setzt sie auf 0.
+6. Das Fenster zeigt vorher, wie viele Bilder zu entwickeln sind und wie viele schon fertig sind. **Entwickeln** startet den Lauf, **Abbrechen** hält ihn an.
+7. Am Ende öffnet **Ergebnis öffnen** den Ordner mit den fertigen Bildern in der Bibliothek.
+
+Im Programm werden die Originale direkt gelesen, ohne Zwischenordner. Geschrieben wird nur in `GRADED`. Schon entwickelte Bilder werden übersprungen, nichts wird überschrieben.
+
 ## Einen Ordner rechnen
 
 Das Skript liegt im Quellordner von Raw-o-mat unter `rezeptbuch`. Öffne dort die PowerShell.
@@ -74,4 +86,4 @@ Die Filme `negativ-warm`, `negativ-pastell` und `portraet-weich` benutzen Farbta
 
 ## Stand
 
-Alle Werte sind Startwerte und noch nicht mit Testbildern der K20D abgestimmt. Ein eigener Bereich im Programmfenster folgt, wenn die Rezepte gefallen.
+Die Werte sind an sieben K20D-Bildern (DNG mit Kamera-JPEG) abgestimmt. Bei „Negativ warm“ rutscht Gelb noch nach Orange, und die Jahrzehnte 1960er und 1980er färben Weiß leicht rosa bzw. flieder.

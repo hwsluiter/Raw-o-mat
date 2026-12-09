@@ -87,6 +87,17 @@ def alles():
             text = json.dumps(rezept(kamera, film, jahrzehnt), ensure_ascii=True, indent=1) + "\n"
             dateien[f"rezepte/{name}.json"] = text
     dateien["CREDITS.md"] = credits(kamera, filme, jahrzehnte)
+    # Eine Datei mit allem: wird fest in Raw-o-mat eingebaut (Bereich "Rezeptbuch" in der App).
+    def eintraege(schicht):
+        return [{"id": i, "name": d["name"], "description": d["beschreibung"]} for i, d in schicht.items()]
+    paket = {
+        "camera": kamera_id,
+        "cameraName": kamera["name"],
+        "films": eintraege(filme),
+        "decades": eintraege(jahrzehnte),
+        "recipes": {n[len("rezepte/"):-len(".json")]: json.loads(t) for n, t in dateien.items() if n.startswith("rezepte/")},
+    }
+    dateien["rezeptbuch.json"] = json.dumps(paket, ensure_ascii=True, indent=1) + "\n"
     return dateien
 
 
@@ -145,14 +156,14 @@ def main():
         if alt or fremd:
             print("Nicht aktuell:", ", ".join(alt + fremd))
             sys.exit(1)
-        print(f"{len(dateien) - 1} Rezepte sind aktuell.")
+        print(f"{len(dateien) - 2} Rezepte sind aktuell.")
         return
     ZIEL.mkdir(exist_ok=True)
     for alt in ZIEL.glob("*.json"):
         alt.unlink()
     for name, text in dateien.items():
         (HIER / name).write_text(text, encoding="utf-8")
-    print(f"{len(dateien) - 1} Rezepte geschrieben.")
+    print(f"{len(dateien) - 2} Rezepte geschrieben.")
 
 
 if __name__ == "__main__":
