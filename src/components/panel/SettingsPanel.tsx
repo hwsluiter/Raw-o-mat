@@ -69,6 +69,7 @@ import ImmichSettings from '../immich/ImmichSettings';
 import DataManagementSettings from './settings/DataManagementSettings';
 import DefaultAdjustmentsSettings from './settings/DefaultAdjustmentsSettings';
 import EditInAppsSettings from './settings/EditInAppsSettings';
+import LensDatabaseSettings from './settings/LensDatabaseSettings';
 import SettingItem, { SettingsSection, settingTitle, TooltipLabel } from './settings/SettingItem';
 import { applyUiScale, clampUiScale, getDevicePixelRatio, UI_SCALE_PRESETS } from '../../utils/displayScale';
 import type { ParseKeys } from 'i18next';
@@ -874,9 +875,19 @@ export default function SettingsPanel({
     setRestartRequired(false);
   }, [appSettings]);
 
-  useEffect(() => {
+  const loadLensMakers = useCallback(() => {
     invoke<string[]>('get_lensfun_makers').then(setLensMakers).catch(console.error);
   }, []);
+
+  useEffect(loadLensMakers, [loadLensMakers]);
+
+  // Raw-o-mat: after a database update the maker and model lists are stale.
+  const handleLensDatabaseChanged = useCallback(() => {
+    loadLensMakers();
+    setTempLensMaker('');
+    setTempLensModel('');
+    setLensModels([]);
+  }, [loadLensMakers]);
 
   const handleProcessingSettingChange = async (key: string, value: any) => {
     setProcessingSettings((prev) => ({ ...prev, [key]: value }));
@@ -932,26 +943,29 @@ export default function SettingsPanel({
     }
   };
 
+  const addToMyLenses = (lens: MyLens) => {
+    const currentLenses: MyLens[] = appSettings?.myLenses || [];
+    if (currentLenses.some((l) => l.maker === lens.maker && l.model === lens.model)) return false;
+    const newLenses = [...currentLenses, { maker: lens.maker, model: lens.model }];
+
+    newLenses.sort((a, b) => {
+      const makerComp = a.maker.localeCompare(b.maker);
+      if (makerComp !== 0) return makerComp;
+      return a.model.localeCompare(b.model);
+    });
+
+    onSettingsChange({
+      ...appSettings,
+      myLenses: newLenses,
+    });
+    return true;
+  };
+
   const handleAddLens = () => {
-    if (tempLensMaker && tempLensModel) {
-      const currentLenses: MyLens[] = appSettings?.myLenses || [];
-      if (!currentLenses.some((l) => l.maker === tempLensMaker && l.model === tempLensModel)) {
-        const newLenses = [...currentLenses, { maker: tempLensMaker, model: tempLensModel }];
-
-        newLenses.sort((a, b) => {
-          const makerComp = a.maker.localeCompare(b.maker);
-          if (makerComp !== 0) return makerComp;
-          return a.model.localeCompare(b.model);
-        });
-
-        onSettingsChange({
-          ...appSettings,
-          myLenses: newLenses,
-        });
-        setTempLensMaker('');
-        setTempLensModel('');
-        setLensModels([]);
-      }
+    if (tempLensMaker && tempLensModel && addToMyLenses({ maker: tempLensMaker, model: tempLensModel })) {
+      setTempLensMaker('');
+      setTempLensModel('');
+      setLensModels([]);
     }
   };
 
@@ -1527,6 +1541,12 @@ export default function SettingsPanel({
                           </Button>
                         </div>
                       </div>
+
+                      <LensDatabaseSettings
+                        myLenses={appSettings?.myLenses || []}
+                        onAddLens={addToMyLenses}
+                        onDatabaseChanged={handleLensDatabaseChanged}
+                      />
 
                       <div>
                         <Text variant={settingTitle} className="mb-2">

@@ -5,11 +5,10 @@ use fuzzy_matcher::FuzzyMatcher;
 use include_dir::{Dir, include_dir};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::HashMap;
-#[cfg(not(target_os = "android"))]
+use std::collections::{HashMap, HashSet};
 use std::fs;
-use std::sync::{Arc, Mutex, OnceLock};
-#[cfg(not(target_os = "android"))]
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, OnceLock, RwLock};
 use tauri::Manager;
 #[cfg(not(target_os = "android"))]
 use walkdir::WalkDir;
@@ -22,7 +21,9 @@ const DEFAULT_ASPECT_RATIO: f64 = 1.5;
 const DEFAULT_DISTANCE: f32 = 1000.0;
 const TCA_FOCAL_SCALED: [bool; 6] = [false, false, true, true, true, true];
 
-static DATABASE: OnceLock<LensDatabase> = OnceLock::new();
+// The database can be swapped while the app runs (after an update), so each
+// loaded copy is leaked to keep the `'static` borrows of the rest of this file.
+static DATABASE: RwLock<Option<&'static LensDatabase>> = RwLock::new(None);
 
 #[derive(Debug, Deserialize, Clone, PartialEq)]
 pub struct Distortion {
@@ -703,7 +704,13 @@ impl LensDatabase {
 }
 
 fn database() -> Option<&'static LensDatabase> {
-    DATABASE.get()
+    *DATABASE.read().unwrap()
+}
+
+fn set_database(db: LensDatabase) {
+    *DATABASE.write().unwrap() = Some(Box::leak(Box::new(db)));
+    profile_cache().lock().unwrap().clear();
+    *lens_entry_cache().lock().unwrap() = None;
 }
 
 fn profile_cache() -> &'static Mutex<HashMap<ProfileKey, Option<Arc<ResolvedLens>>>> {
@@ -793,10 +800,31 @@ pub fn forget_lens_profiles(path: &str) {
 }
 
 pub fn init_lensfun_db(app_handle: &tauri::AppHandle) {
-    let _ = DATABASE.set(load_lensfun_db(app_handle));
+    set_database(load_lensfun_db(app_handle));
 }
 
 fn load_lensfun_db(app_handle: &tauri::AppHandle) -> LensDatabase {
+    if let Some(dir) = update_dir(app_handle)
+        && dir.is_dir()
+    {
+        let (updated, _) = parse_db_dir(&dir);
+        if updated.lenses.len() >= MIN_UPDATE_LENSES {
+            log::info!(
+                "Loaded {} lenses and {} cameras from the updated Lensfun database.",
+                updated.lenses.len(),
+                updated.cameras.len()
+            );
+            return updated;
+        }
+        log::warn!(
+            "Updated Lensfun DB at {:?} is unusable, using the bundled one",
+            dir
+        );
+    }
+    load_bundled_lensfun_db(app_handle)
+}
+
+fn load_bundled_lensfun_db(app_handle: &tauri::AppHandle) -> LensDatabase {
     let mut combined_db = LensDatabase {
         cameras: Vec::new(),
         lenses: Vec::new(),
@@ -898,4 +926,487 @@ pub fn get_lensfun_lenses_for_maker(maker: String) -> Result<Vec<String>, String
 pub fn get_lens_correction_info(path: String, selection: Value) -> Option<LensCorrectionInfo> {
     let reference = crate::video::timelapse::frame_path(&parse_virtual_path(&path).0, None);
     resolve(reference.as_deref().unwrap_or(&path), &selection).map(|r| r.info.clone())
+}
+
+// ---------------------------------------------------------------------------
+// Raw-o-mat: update the lens database from the Lensfun project and search it.
+//
+// An update downloads the XML files of lensfun/lensfun (data/db, CC BY-SA 3.0)
+// into the app data folder. That copy then replaces the bundled database until
+// it is removed again; the bundled files are never touched.
+// ---------------------------------------------------------------------------
+
+const LENSFUN_LIST_URL: &str =
+    "https://api.github.com/repos/lensfun/lensfun/contents/data/db?ref=master";
+const LENSFUN_RAW_BASE: &str = "https://raw.githubusercontent.com/lensfun/lensfun/master/data/db/";
+const UPDATE_DIR_NAME: &str = "lensfun_db_update";
+const UPDATE_STAMP_FILE: &str = "updated.txt";
+const MIN_UPDATE_LENSES: usize = 500;
+const MAX_DB_FILES: usize = 300;
+const MAX_DB_FILE_BYTES: usize = 32 << 20;
+const MAX_SEARCH_RESULTS: usize = 80;
+const MAX_REPORTED_NEW: usize = 500;
+
+#[derive(Serialize, Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct LensEntry {
+    maker: String,
+    model: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LensDbInfo {
+    lenses: usize,
+    cameras: usize,
+    /// Unix seconds of the last update; `None` while the bundled database is in use.
+    updated_at: Option<i64>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LensDbUpdateResult {
+    info: LensDbInfo,
+    new_lenses: Vec<LensEntry>,
+    new_lens_count: usize,
+    new_cameras: Vec<String>,
+    new_camera_count: usize,
+    skipped_files: Vec<String>,
+}
+
+fn update_dir(app_handle: &tauri::AppHandle) -> Option<PathBuf> {
+    app_handle
+        .path()
+        .app_data_dir()
+        .ok()
+        .map(|dir| dir.join(UPDATE_DIR_NAME))
+}
+
+fn is_xml_file(path: &Path) -> bool {
+    path.extension()
+        .and_then(|ext| ext.to_str())
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("xml"))
+}
+
+fn is_safe_db_file_name(name: &str) -> bool {
+    name.len() <= 80
+        && name.ends_with(".xml")
+        && !name.starts_with('.')
+        && name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+}
+
+/// Parses every XML file directly inside `dir`. Returns the database and the
+/// names of files that could not be read.
+fn parse_db_dir(dir: &Path) -> (LensDatabase, Vec<String>) {
+    let mut db = LensDatabase {
+        cameras: Vec::new(),
+        lenses: Vec::new(),
+    };
+    let mut failed = Vec::new();
+    let mut paths: Vec<PathBuf> = fs::read_dir(dir)
+        .map(|entries| entries.filter_map(Result::ok).map(|e| e.path()).collect())
+        .unwrap_or_default();
+    paths.retain(|p| is_xml_file(p));
+    paths.sort();
+    for path in paths {
+        let parsed = fs::read_to_string(&path)
+            .map_err(|e| e.to_string())
+            .and_then(|xml| {
+                quick_xml::de::from_str::<LensDatabase>(&xml).map_err(|e| e.to_string())
+            });
+        match parsed {
+            Ok(mut part) => {
+                db.cameras.append(&mut part.cameras);
+                db.lenses.append(&mut part.lenses);
+            }
+            Err(e) => {
+                log::error!("Failed to load Lensfun XML file {:?}: {}", path, e);
+                failed.push(
+                    path.file_name()
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default(),
+                );
+            }
+        }
+    }
+    (db, failed)
+}
+
+/// Every lens as the pair the rest of the app selects it by: maker and display name.
+fn lens_entries(db: &LensDatabase) -> Vec<LensEntry> {
+    let mut by_maker: HashMap<String, Vec<&Lens>> = HashMap::new();
+    for lens in &db.lenses {
+        by_maker.entry(lens.get_maker()).or_default().push(lens);
+    }
+    let mut entries: Vec<LensEntry> = by_maker
+        .iter()
+        .flat_map(|(maker, lenses)| {
+            lenses.iter().map(move |lens| LensEntry {
+                maker: maker.clone(),
+                model: lens.get_display_name(lenses),
+            })
+        })
+        .collect();
+    entries.sort_unstable();
+    entries.dedup();
+    entries
+}
+
+fn camera_names(db: &LensDatabase) -> Vec<String> {
+    let mut names: Vec<String> = db
+        .cameras
+        .iter()
+        .map(|c| format!("{} {}", pick_name(&c.maker, ""), pick_name(&c.model, "")))
+        .map(|name| name.trim().to_string())
+        .collect();
+    names.sort_unstable();
+    names.dedup();
+    names
+}
+
+fn lens_entry_cache() -> &'static Mutex<Option<Arc<Vec<LensEntry>>>> {
+    static CACHE: OnceLock<Mutex<Option<Arc<Vec<LensEntry>>>>> = OnceLock::new();
+    CACHE.get_or_init(|| Mutex::new(None))
+}
+
+fn cached_lens_entries() -> Option<Arc<Vec<LensEntry>>> {
+    let db = database()?;
+    let mut cache = lens_entry_cache().lock().unwrap();
+    Some(Arc::clone(
+        cache.get_or_insert_with(|| Arc::new(lens_entries(db))),
+    ))
+}
+
+/// All words of `query` must occur in "maker model", in any order, ignoring case.
+fn search_entries(entries: &[LensEntry], query: &str, limit: usize) -> Vec<LensEntry> {
+    let words: Vec<String> = query.split_whitespace().map(str::to_lowercase).collect();
+    if words.is_empty() {
+        return Vec::new();
+    }
+    entries
+        .iter()
+        .filter(|entry| {
+            let text = format!("{} {}", entry.maker, entry.model).to_lowercase();
+            words.iter().all(|word| text.contains(word.as_str()))
+        })
+        .take(limit)
+        .cloned()
+        .collect()
+}
+
+/// What is in `new` but not in `old`.
+fn added<T: Clone + Eq + std::hash::Hash>(old: &[T], new: &[T]) -> Vec<T> {
+    let known: HashSet<&T> = old.iter().collect();
+    new.iter().filter(|x| !known.contains(x)).cloned().collect()
+}
+
+fn read_update_stamp(app_handle: &tauri::AppHandle) -> Option<i64> {
+    let dir = update_dir(app_handle)?;
+    fs::read_to_string(dir.join(UPDATE_STAMP_FILE))
+        .ok()?
+        .trim()
+        .parse()
+        .ok()
+}
+
+fn db_info(app_handle: &tauri::AppHandle) -> LensDbInfo {
+    let (lenses, cameras) = database()
+        .map(|db| (db.lenses.len(), db.cameras.len()))
+        .unwrap_or((0, 0));
+    LensDbInfo {
+        lenses,
+        cameras,
+        updated_at: read_update_stamp(app_handle),
+    }
+}
+
+/// File names of the database currently on disk; the fallback list when the
+/// file listing of the Lensfun repository cannot be fetched.
+fn known_db_file_names(app_handle: &tauri::AppHandle) -> Vec<String> {
+    let mut dirs: Vec<PathBuf> = Vec::new();
+    if let Ok(dir) = app_handle
+        .path()
+        .resolve("lensfun_db", tauri::path::BaseDirectory::Resource)
+    {
+        dirs.push(dir);
+    }
+    dirs.extend(update_dir(app_handle));
+    let mut names: Vec<String> = dirs
+        .iter()
+        .filter_map(|dir| fs::read_dir(dir).ok())
+        .flat_map(|entries| entries.filter_map(Result::ok))
+        .map(|entry| entry.file_name().to_string_lossy().into_owned())
+        .collect();
+    #[cfg(target_os = "android")]
+    names.extend(
+        LENS_DB_DIR
+            .files()
+            .filter_map(|f| f.path().file_name())
+            .map(|n| n.to_string_lossy().into_owned()),
+    );
+    names.retain(|name| is_safe_db_file_name(name));
+    names.sort_unstable();
+    names.dedup();
+    names
+}
+
+#[derive(Deserialize)]
+struct RepoFile {
+    name: String,
+    #[serde(rename = "type")]
+    kind: String,
+}
+
+async fn list_remote_db_files(client: &reqwest::Client) -> Result<Vec<String>, String> {
+    let response = client
+        .get(LENSFUN_LIST_URL)
+        .header("Accept", "application/vnd.github+json")
+        .send()
+        .await
+        .map_err(|e| e.to_string())?;
+    if !response.status().is_success() {
+        return Err(format!("status {}", response.status()));
+    }
+    let files: Vec<RepoFile> = response.json().await.map_err(|e| e.to_string())?;
+    let names: Vec<String> = files
+        .into_iter()
+        .filter(|f| f.kind == "file" && is_safe_db_file_name(&f.name))
+        .map(|f| f.name)
+        .take(MAX_DB_FILES)
+        .collect();
+    if names.is_empty() {
+        return Err("no database files listed".into());
+    }
+    Ok(names)
+}
+
+/// Downloads the named files into `dir`. A file that is missing upstream is
+/// reported back; any other failure aborts the update.
+async fn download_db_files(
+    client: &reqwest::Client,
+    names: &[String],
+    dir: &Path,
+) -> Result<Vec<String>, String> {
+    let mut missing = Vec::new();
+    for name in names {
+        let response = client
+            .get(format!("{LENSFUN_RAW_BASE}{name}"))
+            .send()
+            .await
+            .map_err(|e| format!("{name}: {e}"))?;
+        if response.status() == reqwest::StatusCode::NOT_FOUND {
+            missing.push(name.clone());
+            continue;
+        }
+        if !response.status().is_success() {
+            return Err(format!("{name}: status {}", response.status()));
+        }
+        let bytes = response.bytes().await.map_err(|e| format!("{name}: {e}"))?;
+        if bytes.len() > MAX_DB_FILE_BYTES {
+            return Err(format!("{name}: file is too large"));
+        }
+        fs::write(dir.join(name), &bytes).map_err(|e| format!("{name}: {e}"))?;
+    }
+    Ok(missing)
+}
+
+#[tauri::command]
+pub fn get_lensfun_db_info(app_handle: tauri::AppHandle) -> LensDbInfo {
+    db_info(&app_handle)
+}
+
+#[tauri::command]
+pub fn search_lensfun_lenses(query: String) -> Vec<LensEntry> {
+    cached_lens_entries()
+        .map(|entries| search_entries(&entries, &query, MAX_SEARCH_RESULTS))
+        .unwrap_or_default()
+}
+
+#[tauri::command]
+pub async fn update_lensfun_db(app_handle: tauri::AppHandle) -> Result<LensDbUpdateResult, String> {
+    let target = update_dir(&app_handle).ok_or("No app data folder available")?;
+    let staging = target.with_extension("download");
+    let _ = fs::remove_dir_all(&staging);
+    fs::create_dir_all(&staging).map_err(|e| e.to_string())?;
+
+    let client = reqwest::Client::builder()
+        .user_agent("Raw-o-mat")
+        .timeout(std::time::Duration::from_secs(60))
+        .build()
+        .map_err(|e| e.to_string())?;
+
+    let names = match list_remote_db_files(&client).await {
+        Ok(names) => names,
+        Err(e) => {
+            log::warn!("Could not list the Lensfun database ({e}), using known file names");
+            known_db_file_names(&app_handle)
+        }
+    };
+
+    let downloaded = download_db_files(&client, &names, &staging).await;
+    let mut skipped = match downloaded {
+        Ok(missing) => missing,
+        Err(e) => {
+            let _ = fs::remove_dir_all(&staging);
+            return Err(format!("Download failed: {e}"));
+        }
+    };
+
+    let (new_db, mut unreadable) = parse_db_dir(&staging);
+    for name in &unreadable {
+        let _ = fs::remove_file(staging.join(name));
+    }
+    skipped.append(&mut unreadable);
+
+    let old_lens_count = database().map(|db| db.lenses.len()).unwrap_or(0);
+    if new_db.lenses.len() < MIN_UPDATE_LENSES || new_db.lenses.len() * 10 < old_lens_count * 9 {
+        let _ = fs::remove_dir_all(&staging);
+        return Err(format!(
+            "The downloaded database looks incomplete ({} lenses, {} before). Nothing was changed.",
+            new_db.lenses.len(),
+            old_lens_count
+        ));
+    }
+
+    let old_lenses = cached_lens_entries()
+        .map(|e| e.to_vec())
+        .unwrap_or_default();
+    let old_cameras = database().map(camera_names).unwrap_or_default();
+    let mut new_lenses = added(&old_lenses, &lens_entries(&new_db));
+    let mut new_cameras = added(&old_cameras, &camera_names(&new_db));
+    let (new_lens_count, new_camera_count) = (new_lenses.len(), new_cameras.len());
+    new_lenses.truncate(MAX_REPORTED_NEW);
+    new_cameras.truncate(MAX_REPORTED_NEW);
+
+    fs::write(
+        staging.join(UPDATE_STAMP_FILE),
+        chrono::Utc::now().timestamp().to_string(),
+    )
+    .map_err(|e| e.to_string())?;
+    let _ = fs::remove_dir_all(&target);
+    fs::rename(&staging, &target).map_err(|e| e.to_string())?;
+
+    set_database(new_db);
+    Ok(LensDbUpdateResult {
+        info: db_info(&app_handle),
+        new_lenses,
+        new_lens_count,
+        new_cameras,
+        new_camera_count,
+        skipped_files: skipped,
+    })
+}
+
+/// Drops the downloaded copy and goes back to the database shipped with the app.
+#[tauri::command]
+pub fn reset_lensfun_db(app_handle: tauri::AppHandle) -> Result<LensDbInfo, String> {
+    if let Some(dir) = update_dir(&app_handle)
+        && dir.exists()
+    {
+        fs::remove_dir_all(&dir).map_err(|e| e.to_string())?;
+    }
+    set_database(load_bundled_lensfun_db(&app_handle));
+    Ok(db_info(&app_handle))
+}
+
+#[cfg(test)]
+mod lens_db_update_tests {
+    use super::*;
+
+    fn entry(maker: &str, model: &str) -> LensEntry {
+        LensEntry {
+            maker: maker.into(),
+            model: model.into(),
+        }
+    }
+
+    fn bundled() -> LensDatabase {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("lensfun_db");
+        let (db, failed) = parse_db_dir(&dir);
+        assert!(failed.is_empty(), "unreadable bundled files: {failed:?}");
+        db
+    }
+
+    #[test]
+    fn bundled_database_loads_and_is_searchable() {
+        let db = bundled();
+        assert!(db.lenses.len() >= MIN_UPDATE_LENSES);
+        let entries = lens_entries(&db);
+        let hits = search_entries(&entries, "lumix 20-60", 10);
+        assert!(hits.iter().any(|e| e.maker == "Panasonic"), "{hits:?}");
+        // Every listed entry must be selectable by the existing manual lookup.
+        for hit in &hits {
+            assert!(db.lens_by_name(&hit.maker, &hit.model).is_some(), "{hit:?}");
+        }
+        assert!(camera_names(&db).iter().any(|c| c.contains("K20D")));
+    }
+
+    #[test]
+    fn search_needs_every_word_in_any_order() {
+        let entries = vec![
+            entry("Sigma", "24-70mm F2.8 DG DN | Art 019"),
+            entry("Pentax", "smc Pentax-DA 18-55mm f/3.5-5.6 AL"),
+        ];
+        assert_eq!(search_entries(&entries, "art SIGMA 24-70", 10).len(), 1);
+        assert_eq!(search_entries(&entries, "sigma 18-55", 10).len(), 0);
+        assert_eq!(search_entries(&entries, "   ", 10).len(), 0);
+        assert_eq!(search_entries(&entries, "mm", 1).len(), 1);
+    }
+
+    #[test]
+    fn added_reports_only_new_items() {
+        let old = vec![entry("A", "1"), entry("A", "2")];
+        let new = vec![entry("A", "2"), entry("B", "1"), entry("A", "1")];
+        assert_eq!(added(&old, &new), vec![entry("B", "1")]);
+    }
+
+    #[test]
+    fn only_plain_xml_names_are_accepted() {
+        assert!(is_safe_db_file_name("mil-panasonic.xml"));
+        assert!(is_safe_db_file_name("6x6.xml"));
+        assert!(!is_safe_db_file_name("../evil.xml"));
+        assert!(!is_safe_db_file_name("a/b.xml"));
+        assert!(!is_safe_db_file_name(".hidden.xml"));
+        assert!(!is_safe_db_file_name("timestamp.txt"));
+    }
+
+    /// Talks to the real servers: `cargo test --lib lens_db_update -- --ignored`.
+    #[tokio::test]
+    #[ignore]
+    async fn downloads_the_current_database() {
+        let dir = std::env::temp_dir().join("raw-o-mat-lensfun-test");
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let client = reqwest::Client::builder()
+            .user_agent("Raw-o-mat")
+            .build()
+            .unwrap();
+        let names = match list_remote_db_files(&client).await {
+            Ok(names) => names,
+            Err(e) => {
+                println!("listing failed ({e}), using bundled names");
+                fs::read_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("lensfun_db"))
+                    .unwrap()
+                    .filter_map(Result::ok)
+                    .map(|e| e.file_name().to_string_lossy().into_owned())
+                    .filter(|n| is_safe_db_file_name(n))
+                    .collect()
+            }
+        };
+        let missing = download_db_files(&client, &names, &dir).await.unwrap();
+        let (db, failed) = parse_db_dir(&dir);
+        println!(
+            "{} files, {} missing, {} unreadable, {} lenses, {} cameras",
+            names.len(),
+            missing.len(),
+            failed.len(),
+            db.lenses.len(),
+            db.cameras.len()
+        );
+        let new = added(&lens_entries(&bundled()), &lens_entries(&db));
+        println!("new compared to the bundled database: {new:?}");
+        assert!(failed.is_empty(), "{failed:?}");
+        assert!(db.lenses.len() >= MIN_UPDATE_LENSES);
+    }
 }

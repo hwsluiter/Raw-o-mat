@@ -21,6 +21,7 @@ const ORDER = [
   'profile',
   'bildstile',
   'velvia',
+  'objektivkorrektur',
   'xtouch',
   'tasten',
   'dateien',
