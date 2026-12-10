@@ -816,7 +816,10 @@ fn load_lensfun_db(app_handle: &tauri::AppHandle) -> LensDatabase {
             );
             return updated;
         }
-        log::warn!("Updated Lensfun DB at {:?} is unusable, using the bundled one", dir);
+        log::warn!(
+            "Updated Lensfun DB at {:?} is unusable, using the bundled one",
+            dir
+        );
     }
     load_bundled_lensfun_db(app_handle)
 }
@@ -1266,7 +1269,9 @@ pub async fn update_lensfun_db(app_handle: tauri::AppHandle) -> Result<LensDbUpd
         ));
     }
 
-    let old_lenses = cached_lens_entries().map(|e| e.to_vec()).unwrap_or_default();
+    let old_lenses = cached_lens_entries()
+        .map(|e| e.to_vec())
+        .unwrap_or_default();
     let old_cameras = database().map(camera_names).unwrap_or_default();
     let mut new_lenses = added(&old_lenses, &lens_entries(&new_db));
     let mut new_cameras = added(&old_cameras, &camera_names(&new_db));
@@ -1373,7 +1378,10 @@ mod lens_db_update_tests {
         let dir = std::env::temp_dir().join("raw-o-mat-lensfun-test");
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
-        let client = reqwest::Client::builder().user_agent("Raw-o-mat").build().unwrap();
+        let client = reqwest::Client::builder()
+            .user_agent("Raw-o-mat")
+            .build()
+            .unwrap();
         let names = match list_remote_db_files(&client).await {
             Ok(names) => names,
             Err(e) => {
