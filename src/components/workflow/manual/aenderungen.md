@@ -2,6 +2,12 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 10.12.2026, Objektivdatenbank
+
+- **Alle Objektive durchsuchen**: Textsuche über die ganze Objektivdatenbank in den Einstellungen unter „Meine Objektive“, Treffer lassen sich mit einem Klick übernehmen.
+- **Objektivdatenbank aktualisieren**: holt den aktuellen Stand von Lensfun und zeigt die neuen Objektive und Kameras. Ohne Neustart.
+- Neues Kapitel: [Objektivkorrektur](#objektivkorrektur).
+
 ## 07.12.2026, Korrekturen nach der Code-Prüfung
 
 - **Papierkorb leeren** löscht nur noch Dateien, deren Frist nachweislich abgelaufen ist. Dateien, die Raw-o-mat nicht selbst in den Papierkorb gelegt hat, bekommen ihre Frist ab dem ersten Sehen.
