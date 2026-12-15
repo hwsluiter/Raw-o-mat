@@ -179,7 +179,7 @@ export const wf = {
 };
 
 export type FilingMenu = { kind: 'E' | 'P'; page: number } | null;
-export type WorkflowDialog = 'import' | 'move' | 'trash' | null;
+export type WorkflowDialog = 'import' | 'move' | 'trash' | 'rezeptbuch' | null;
 
 interface WorkflowState {
   config: WorkflowConfig | null;

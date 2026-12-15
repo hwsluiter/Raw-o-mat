@@ -1,0 +1,134 @@
+{
+ "exposure": 1.0,
+ "baselineExposure": true,
+ "toneMapper": "agx",
+ "contrast": -2,
+ "saturation": 8,
+ "highlights": -12,
+ "shadows": 12,
+ "clarity": -8,
+ "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+ "lutName": "K-Portra 400",
+ "lutSize": 25,
+ "lutIntensity": 100,
+ "lutIsSceneReferred": true,
+ "curves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 6
+   },
+   {
+    "x": 255,
+    "y": 252
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 243
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ]
+ },
+ "colorGrading": {
+  "balance": 0,
+  "blending": 50,
+  "global": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "shadows": {
+   "hue": 260,
+   "saturation": 16,
+   "luminance": 0
+  },
+  "midtones": {
+   "hue": 0,
+   "saturation": 0,
+   "luminance": 0
+  },
+  "highlights": {
+   "hue": 330,
+   "saturation": 6,
+   "luminance": 0
+  }
+ },
+ "grainAmount": 16,
+ "vignetteAmount": -10,
+ "monochromeToning": {
+  "balance": 0,
+  "highlightHue": 40,
+  "highlightSaturation": 4,
+  "shadowHue": 260,
+  "shadowSaturation": 4
+ },
+ "rezeptbuchJpegBelichtung": 0.25,
+ "pointCurves": {
+  "luma": [
+   {
+    "x": 0,
+    "y": 6
+   },
+   {
+    "x": 255,
+    "y": 252
+   }
+  ],
+  "red": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ],
+  "green": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 243
+   }
+  ],
+  "blue": [
+   {
+    "x": 0,
+    "y": 0
+   },
+   {
+    "x": 255,
+    "y": 255
+   }
+  ]
+ },
+ "curveMode": "point"
+}

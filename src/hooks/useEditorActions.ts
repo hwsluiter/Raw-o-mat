@@ -214,6 +214,9 @@ export const adjustmentsCopySource = () => {
   return editingPath || libraryActivePath || multiSelectedPaths[0] || selectedImage?.path;
 };
 
+/** Adjustment keys changed by the history step that is still waiting to be written. */
+let pendingHistoryKeys: Set<string> | null = null;
+
 export function useEditorActions() {
   const { t } = useTranslation();
   const setEditor = useEditorStore((s) => s.setEditor);
@@ -222,17 +225,30 @@ export function useEditorActions() {
     (value: Partial<Adjustments> | ((prev: Adjustments) => Adjustments), label?: string) => {
       // A labelled action gets its own history step instead of merging with pending slider edits.
       if (label) debouncedSetHistory.flush();
+      const prev = useEditorStore.getState().adjustments;
+      const newAdjustments = typeof value === 'function' ? value(prev) : { ...prev, ...value };
+      if (newAdjustments === prev) return;
+      // Quick edits of one slider merge into one step; a different slider starts a new
+      // step, so undo never lands on a mix of two half-finished edits.
+      const before = prev as unknown as Record<string, unknown>;
+      const after = newAdjustments as unknown as Record<string, unknown>;
+      const changed = Object.keys(after).filter((key) => after[key] !== before[key]);
+      if (pendingHistoryKeys && changed.some((key) => !pendingHistoryKeys?.has(key))) {
+        debouncedSetHistory.flush();
+        pendingHistoryKeys = null;
+      }
+      pendingHistoryKeys = new Set([...(pendingHistoryKeys ?? []), ...changed]);
+      debouncedSetHistory(newAdjustments, label);
       setEditor((state) => {
-        const prev = state.adjustments;
-        const newAdjustments = typeof value === 'function' ? value(prev) : { ...prev, ...value };
-        if (newAdjustments === prev) return state;
-        debouncedSetHistory(newAdjustments, label);
         return {
           adjustments: newAdjustments,
           ...(state.showOriginal ? { showOriginal: false, previewOverride: null } : {}),
         };
       });
-      if (label) debouncedSetHistory.flush();
+      if (label) {
+        debouncedSetHistory.flush();
+        pendingHistoryKeys = null;
+      }
     },
     [setEditor],
   );

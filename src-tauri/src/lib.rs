@@ -277,6 +277,7 @@ pub fn run() {
             if let Ok(cache_dir) = app_handle.path().app_cache_dir() {
                 crate::ai::denoise::initialize_cache_dir(&cache_dir);
                 crate::ai::upscale::initialize_cache_dir(&cache_dir);
+                crate::ai::paint_style::initialize_cache_dir(&cache_dir);
                 crate::effects::maps::initialize_cache_dir(cache_dir.clone());
                 crate::metadata::exif_cache::initialize_cache_dir(cache_dir.clone());
                 crate::app::storage::initialize_caches(cache_dir);
@@ -664,6 +665,10 @@ pub fn run() {
             workflow::inventory::workflow_inventory_cancel,
             workflow::inventory::workflow_duplicates,
             workflow::inventory::workflow_duplicates_apply,
+            workflow::rezeptbuch::rezeptbuch_list,
+            workflow::rezeptbuch::rezeptbuch_preview,
+            workflow::rezeptbuch::rezeptbuch_run,
+            workflow::rezeptbuch::rezeptbuch_cancel,
             render::gpu::fallback::get_gpu_fallbacks,
             render::gpu::fallback::reset_gpu_fallback,
             render::commands::apply_adjustments,
@@ -722,6 +727,8 @@ pub fn run() {
             ai::commands::get_depth_preview,
             ai::denoise::clear_ai_denoise_cache,
             ai::upscale::clear_ai_upscale_cache,
+            ai::paint_style::clear_paint_style_cache,
+            ai::paint_style::paint_style_template_preview,
             ai::jobs::get_ai_jobs_status,
             ai::jobs::get_pending_ai_paths,
             ai::jobs::pause_ai_jobs,

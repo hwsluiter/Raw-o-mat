@@ -1,0 +1,10 @@
+{
+  "name": "Pentax K20D",
+  "beschreibung": "Kamera-Basis für RAW (DNG/PEF): Grundbelichtung der Kamera, AgX und +0,5 Blenden. Abgestimmt am 08.12.2026 auf die mittlere Helligkeit von sechs Kamera-JPGs.",
+  "aufnahme": "RAW+JPEG, Bildstil Natürlich, alle Regler 0, auf USER gespeichert",
+  "regler": {
+    "baselineExposure": true,
+    "toneMapper": "agx",
+    "exposure": 0.5
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "exposure": 1.05,
+ "baselineExposure": true,
+ "toneMapper": "agx",
+ "saturation": -22,
+ "contrast": -10,
+ "blacks": 12,
+ "temperature": -6,
+ "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+ "lutName": "F-Pro 400H",
+ "lutSize": 25,
+ "lutIntensity": 100,
+ "lutIsSceneReferred": true,
+ "rezeptbuchJpegBelichtung": 0.3
+}
