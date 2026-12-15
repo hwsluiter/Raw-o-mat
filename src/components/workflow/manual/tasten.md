@@ -36,4 +36,4 @@ Die Tasten wirken auf alle markierten Bilder, ohne Markierung auf das aktive Bil
 
 ## In der Bearbeitung
 
-Dort behalten S, E und P ihre alte Bedeutung aus RapidRAW: S = Zuschneiden, E = Export, P = Presets. Die Ablageart setzt du deshalb immer in der Bibliothek.
+Dort behalten S, E und P ihre alte Bedeutung aus RapidRAW: S = Zuschneiden, E = Export, P = Presets. Die Ablageart setzt du deshalb immer in der Bibliothek. Die übrigen Tasten der Bearbeitung stehen im Kapitel [Bearbeiten](#bearbeiten).

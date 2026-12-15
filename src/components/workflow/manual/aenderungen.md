@@ -2,6 +2,13 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 15.12.2026, Kapitel Bearbeiten, Export und X-Touch Mini
+
+- Neues Kapitel **Bearbeiten**: rechte Leiste, Abschnitte und Module, Module aus- und einschalten, Regler bedienen, Rückgängig, Vergleichen, Einstellungen übertragen.
+- Neues Kapitel **Export**: Formate, Zielort, Dateibenennung mit Platzhaltern, Bildgröße, Metadaten, Wasserzeichen, Export-Vorgaben.
+- Kapitel **X-Touch Mini** vervollständigt: Anschließen, alle Tasten von Layer A, Drehregler je Modul mit Schrittweiten, Layer B zum Sichten und Bewerten.
+- Am Programm selbst hat sich dabei nichts geändert.
+
 ## 07.12.2026, Korrekturen nach der Code-Prüfung
 
 - **Papierkorb leeren** löscht nur noch Dateien, deren Frist nachweislich abgelaufen ist. Dateien, die Raw-o-mat nicht selbst in den Papierkorb gelegt hat, bekommen ihre Frist ab dem ersten Sehen.
