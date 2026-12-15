@@ -41,6 +41,16 @@ Der Bildstil an der Kamera ändert nur das Kamera-JPEG und die Anzeige, nicht da
 
 Die Jahrzehnt-Looks sind freie Nachempfindungen. Sie beruhen auf keinem bestimmten Foto.
 
+## Fertige Kamera-JPEGs
+
+Hast du nur das JPEG aus der Kamera, geht das Rezeptbuch auch damit. Für die drei Filme mit Farbtabelle (`negativ-warm`, `negativ-pastell`, `portraet-weich`) gibt es dafür je eine eigene Farbtabelle für JPEGs.
+
+Der Grund: Die Farbtabellen der Filme erwarten Helligkeiten, wie sie im RAW stehen. Ein Kamera-JPEG hat aber schon die Kontrastkurve der Kamera: dunkle Töne sind abgesenkt, helle gestaucht. Legt man den Film direkt darüber, wird der Kontrast doppelt angewendet. Das Bild wirkt zu kräftig, und große dunkle Flächen laufen in das bläuliche Schwarz des Films.
+
+Die JPEG-Farbtabelle nimmt deshalb zuerst die Kontrastkurve der K20D zurück und wendet dann denselben Film an. Zusätzlich nimmt sie in den tiefsten Schatten einen Teil des Blaustichs heraus. Das Ergebnis aus dem JPEG liegt damit nah am Ergebnis aus dem RAW. Du musst nichts einstellen: Das Rezeptbuch nimmt für JPEGs von selbst die passende Tabelle.
+
+Das RAW bleibt die bessere Quelle. Im JPEG sind ausgebrannte Lichter und zugelaufene Schatten verloren, und der Bildstil der Kamera steckt schon im Bild. `dia-kraeftig` und `schwarzweiss-koernig` haben keine Farbtabelle und arbeiten bei RAW und JPEG mit denselben Reglerwerten.
+
 ## Im Programm
 
 1. Öffne rechts das **Culling-Menü** und klicke im Abschnitt **Rezeptbuch** auf **Filmrezept auf Ordner …**.
@@ -76,14 +86,16 @@ Das Ergebnis liegt in `GRADED\<Rezept>` im gewählten Ordner. Bilder, die aus ei
 - Es kopiert die Bilder in einen Zwischenordner und rechnet nur auf den Kopien. Danach leert es den Zwischenordner.
 - Bilder, die für dieses Rezept schon gerechnet sind, lässt es aus. Ein zweiter Lauf rechnet nur Neues.
 - Reicht der Platz im Zwischenordner nicht, bricht es vorher ab. Mit `-Zwischenordner "S:\Temp"` wählst du einen anderen Ort.
-- RAW-Dateien und fertige JPEGs rechnet es in zwei getrennten Durchgängen. Die Farbtabellen der Filme sind für RAW gedacht. Auf einem Kamera-JPEG wirken sie kräftiger und weniger genau.
+- RAW-Dateien und fertige JPEGs rechnet es in zwei getrennten Durchgängen. Kamera-JPEGs bekommen ihre eigene Farbtabelle aus dem Ordner `luts-jpeg`, siehe „Fertige Kamera-JPEGs“.
 - Mit `-Belichtung 0.5` hellst du alle Bilder des Laufs um eine halbe Blende auf, mit `-Belichtung -0.5` dunkelst du sie ab.
 - Liegt das Programm nicht unter `C:\rapidraw\app\RapidRAW.exe`, gib es mit `-Programm` an.
 
 ## Herkunft und Lizenzen
 
-Die Filme `negativ-warm`, `negativ-pastell` und `portraet-weich` benutzen Farbtabellen aus spektrafilm von Andrea Volpato (CC BY-SA 4.0), die RapidRAW mitliefert. Die übrigen Rezepte und alle Jahrzehnte sind eigene Reglerwerte. Die genaue Liste steht in `rezeptbuch\CREDITS.md`.
+Die Filme `negativ-warm`, `negativ-pastell` und `portraet-weich` benutzen Farbtabellen aus spektrafilm von Andrea Volpato (CC BY-SA 4.0), die RapidRAW mitliefert. Die JPEG-Farbtabellen im Ordner `rezeptbuch\luts-jpeg` sind daraus abgeleitet (Kontrastkurve der Kamera zurückgenommen, tiefste Schatten teilweise entfärbt) und stehen ebenfalls unter CC BY-SA 4.0. Die übrigen Rezepte und alle Jahrzehnte sind eigene Reglerwerte. Die genaue Liste steht in `rezeptbuch\CREDITS.md`.
 
 ## Stand
+
+Die JPEG-Farbtabellen sind am 15.12.2026 an vier Bildpaaren der K20D (Kamera-JPEG gegen RAW-Ergebnis) abgestimmt und mit dem Rechenkern von Raw-o-mat geprüft. Im Programm unter Windows sind sie noch nicht ausprobiert. Sie gelten für JPEGs im Bildstil der Testbilder; ein sehr kräftiger Bildstil an der Kamera bleibt im Ergebnis sichtbar.
 
 Die Werte sind an sieben K20D-Bildern (DNG mit Kamera-JPEG) abgestimmt. Bei „Negativ warm“ rutscht Gelb noch nach Orange, und die Jahrzehnte 1960er und 1980er färben Weiß leicht rosa bzw. flieder.

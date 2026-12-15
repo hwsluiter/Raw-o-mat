@@ -2,6 +2,10 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 15.12.2026, Rezeptbuch: eigene Farbtabellen für Kamera-JPEGs
+
+- **Rezeptbuch**: Die drei Filme mit Farbtabelle wirkten auf fertigen Kamera-JPEGs zu kräftig und machten bläuliche Schatten. Für JPEGs gibt es jetzt je Film eine eigene Farbtabelle, die zuerst die Kontrastkurve der K20D zurücknimmt. Das Ergebnis aus dem JPEG liegt damit nah am Ergebnis aus dem RAW. Näheres im Kapitel [Rezeptbuch](#rezeptbuch), Abschnitt „Fertige Kamera-JPEGs“.
+
 ## 15.12.2026, Malstil nach Vorlage
 
 - Neuer Abschnitt **Malstil nach Vorlage** im Bereich **Effekte**: Ein KI-Modell auf deinem Rechner malt das Foto mit den Pinselstrichen eines Vorlagenbildes. Regler: Stärke, Farben Gemälde ↔ Foto, Strichgröße, Ausschnittgröße, Motivtreue.

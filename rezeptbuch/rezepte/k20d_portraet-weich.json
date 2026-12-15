@@ -12,5 +12,6 @@
  "lutSize": 25,
  "lutIntensity": 100,
  "lutIsSceneReferred": true,
- "rezeptbuchJpegBelichtung": 0.25
+ "rezeptbuchJpegBelichtung": 0.0,
+ "rezeptbuchJpegLut": "k20d_portraet-weich.cube"
 }

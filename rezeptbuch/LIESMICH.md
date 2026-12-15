@@ -20,10 +20,11 @@ Oder in der PowerShell:
 | `Rezeptbuch starten.cmd`, `Rezeptbuch-Start.ps1` | Fenster zur Auswahl von Ordner, Film und Jahrzehnt, startet den Stapellauf |
 | `Rezeptbuch.ps1` | Stapellauf: Ordner einlesen, Rezept anwenden, Ergebnis nach `GRADED` |
 | `rezepte/` | fertige Rezeptdateien, erzeugt von `bauen.py` |
+| `luts-jpeg/` | Farbtabellen für fertige Kamera-JPEGs, erzeugt von `bauen.py` aus den Film-LUTs von RapidRAW und der `jpegKurve` der Kamera-Datei |
 | `quellen/kameras/` | Kamera-Basis, eine Datei je Kamera |
 | `quellen/filme/` | Film-Schicht |
 | `quellen/jahrzehnte/` | Jahrzehnt-Schicht |
-| `bauen.py` | mischt die Schichten zu `rezepte/` und schreibt `CREDITS.md` |
+| `bauen.py` | mischt die Schichten zu `rezepte/`, baut `luts-jpeg/` und schreibt `CREDITS.md` |
 | `CREDITS.md` | Herkunft und Lizenzen |
 
 ## Ein Rezept ändern oder hinzufügen

@@ -68,7 +68,8 @@
  "vignetteAmount": -35,
  "glowAmount": 12,
  "sharpness": -10,
- "rezeptbuchJpegBelichtung": 0.3,
+ "rezeptbuchJpegBelichtung": 0.05,
+ "rezeptbuchJpegLut": "k20d_negativ-pastell.cube",
  "pointCurves": {
   "luma": [
    {

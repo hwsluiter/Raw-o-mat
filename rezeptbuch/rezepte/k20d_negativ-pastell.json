@@ -11,5 +11,6 @@
  "lutSize": 25,
  "lutIntensity": 100,
  "lutIsSceneReferred": true,
- "rezeptbuchJpegBelichtung": 0.3
+ "rezeptbuchJpegBelichtung": 0.05,
+ "rezeptbuchJpegLut": "k20d_negativ-pastell.cube"
 }

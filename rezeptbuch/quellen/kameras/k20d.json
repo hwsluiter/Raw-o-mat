@@ -6,5 +6,15 @@
     "baselineExposure": true,
     "toneMapper": "agx",
     "exposure": 0.5
+  },
+  "jpegKurve": {
+    "hinweis": "Nimmt die Kontrastkurve des K20D-JPEGs zurueck, bevor die Film-LUT wirkt. Abgestimmt am 15.12.2026 an vier Bildpaaren (Kamera-JPEG gegen RAW-Ergebnis).",
+    "gamma": 0.57,
+    "uebergang": 0.61,
+    "faktor": 0.547,
+    "lichter": 2.2,
+    "lichterHaerte": 8,
+    "schattenNeutral": 0.6,
+    "schattenBis": 0.05
   }
 }
