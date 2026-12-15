@@ -1,5 +1,6 @@
 pub mod albums;
 pub mod culling;
+pub mod effect_luts;
 pub mod file_ops;
 pub mod folders;
 pub mod listing;

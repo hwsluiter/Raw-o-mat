@@ -106,6 +106,7 @@ interface EditorState {
   isGeneratingAi: boolean;
   aiDenoiseProgress: Record<string, number>;
   aiUpscaleProgress: Record<string, number>;
+  paintStyleProgress: Record<string, number>;
   isAIConnectorConnected: boolean;
   wgpuPhase: WgpuPhase;
   patchesSentToBackend: Set<string>;
@@ -259,6 +260,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   isGeneratingAi: false,
   aiDenoiseProgress: {},
   aiUpscaleProgress: {},
+  paintStyleProgress: {},
   isMaskControlHovered: false,
   wgpuPhase: 'hidden',
   patchesSentToBackend: new Set<string>(),

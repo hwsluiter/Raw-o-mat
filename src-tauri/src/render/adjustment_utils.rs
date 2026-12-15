@@ -329,6 +329,7 @@ const LEGACY_SECTION_TOOLS: &[(&str, &[&str])] = &[
             "creative",
             "motionBlur",
             "pixelate",
+            "paintStyle",
             "lensBlur",
             "relight",
             "fog",
