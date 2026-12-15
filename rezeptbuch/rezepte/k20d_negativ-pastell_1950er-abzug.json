@@ -87,7 +87,8 @@
   "shadowHue": 40,
   "shadowSaturation": 6
  },
- "rezeptbuchJpegBelichtung": 0.3,
+ "rezeptbuchJpegBelichtung": 0.05,
+ "rezeptbuchJpegLut": "k20d_negativ-pastell.cube",
  "pointCurves": {
   "luma": [
    {

@@ -93,6 +93,16 @@ $nachher = $rezeptText.Substring($stelle.Index + $stelle.Length)
 $rezeptText = $vorher + '"exposure": ' + $wertRaw.ToString($kultur) + $nachher
 # Fertige JPEGs sind kein RAW: einfache Tonwert-Abbildung der App, kein RAW-Aufschlag
 $rezeptTextJpeg = ($vorher + '"exposure": ' + $wertJpeg.ToString($kultur) + $nachher).Replace('"toneMapper": "agx"', '"toneMapper": "basic"')
+# Fertige JPEGs bekommen eine eigene Farbtabelle (Ordner luts-jpeg): Sie nimmt zuerst die
+# Kontrastkurve der Kamera zurueck. Ohne sie wirkt die Film-LUT zu kraeftig, mit blaeulichen Schatten.
+$stelleJpegLut = [regex]::Match($rezeptText, '"rezeptbuchJpegLut":\s*"([^"]+)"')
+if ($stelleJpegLut.Success -and $treffer.Success) {
+    $jpegLutPfad = Join-Path (Join-Path $hier "luts-jpeg") $stelleJpegLut.Groups[1].Value
+    if (-not (Test-Path -LiteralPath $jpegLutPfad -PathType Leaf)) {
+        Abbruch "Farbtabelle fuer Kamera-JPEGs nicht gefunden: $jpegLutPfad"
+    }
+    $rezeptTextJpeg = $rezeptTextJpeg.Replace('"' + $lutJson + '"', '"' + $jpegLutPfad.Replace('\', '\\') + '"')
+}
 
 # --- Bilder suchen --------------------------------------------------------------------
 $quellOrdner = (Resolve-Path -LiteralPath $Ordner).Path.TrimEnd('\')

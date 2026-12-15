@@ -21,6 +21,14 @@ Die LUT-Dateien selbst liegen nicht in diesem Ordner. Das Rezeptbuch benutzt die
 Dateien, die RapidRAW im Ordner resources/film_luts mitliefert, zusammen mit der
 dortigen Lizenzdatei SPEKTRAFILM_LICENSE.txt.
 
+## Farbtabellen für Kamera-JPEGs
+
+Die Dateien im Ordner luts-jpeg sind von Raw-o-mat aus den oben genannten LUTs
+abgeleitet (spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm)
+und stehen wie diese unter CC BY-SA 4.0. Änderung: Vor der unveränderten Film-LUT wird
+die Kontrastkurve des Kamera-JPEGs zurückgenommen, und die tiefsten Schatten werden
+teilweise entfärbt. Die Werte dazu stehen in der Kamera-Datei unter jpegKurve.
+
 ## Jahrzehnt-Looks
 
 | Look | Herkunft | Lizenz |

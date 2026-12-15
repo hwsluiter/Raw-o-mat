@@ -2,6 +2,7 @@
 // recipes of the folder "rezeptbuch" can be looked at without the app. Does nothing
 // unless RECIPE_CHECK_DIR (merged adjustment files, *.json) and RECIPE_CHECK_IMAGE are set.
 // One <name>.png is written next to every <name>.json. Skipped without a GPU adapter.
+// The picture is treated like a finished camera JPEG (not RAW).
 use crate::adjustments::lut_processing::parse_lut_file;
 use crate::app::state::GpuImageEntry;
 use crate::decode::as_shot::AsShot;
@@ -63,15 +64,6 @@ fn context() -> Option<GpuContext> {
     })
 }
 
-fn to_linear(value: u8) -> f32 {
-    let v = value as f32 / 255.0;
-    if v <= 0.04045 {
-        v / 12.92
-    } else {
-        ((v + 0.055) / 1.055).powf(2.4)
-    }
-}
-
 fn render(
     context: &GpuContext,
     picture: &image::RgbImage,
@@ -81,7 +73,9 @@ fn render(
     let mut data = Vec::with_capacity((width * height * 4) as usize);
     for pixel in picture.pixels() {
         for channel in pixel.0 {
-            data.push(f16::from_f32(to_linear(channel)));
+            // Non-RAW sources stay sRGB encoded: the shader linearises them itself
+            // (is_raw == 0). Linearising here as well would render everything too dark.
+            data.push(f16::from_f32(channel as f32 / 255.0));
         }
         data.push(f16::from_f32(1.0));
     }
