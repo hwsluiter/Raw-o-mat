@@ -5,6 +5,7 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 ## 15.12.2026, Bearbeitung zieht zur Archivkopie, Doppel-Import-Schutz nachgeprüft
 
 - **Umzug**: Ist ein Bild im Eingang bearbeitet und liegt schon im Archiv, wandert die Bearbeitung zur Archivkopie. Bisher ging sie mit der Eingangsdatei in den Papierkorb. Sind beide bearbeitet, fragt Raw-o-mat nach dem Umzug, welche Bearbeitung gelten soll. Siehe [Umzug](#umzug).
+- **darktable**: Mit eingeschaltetem XMP-Sync liest Raw-o-mat jetzt auch die Farbmarkierungen aus darktable-XMPs. Siehe [Dateien von Raw-o-mat](#dateien).
 - **Umzug**: Steigt eine Archivkopie auf, ziehen jetzt auch die Bearbeitungen ihrer virtuellen Kopien mit.
 
 - **Import**: Ein Bild, dessen Inhalt das Importbuch schon kennt, wird gar nicht erst kopiert. Bisher wurde es kopiert und gleich wieder entfernt. Das spart Zeit, vor allem bei Karten mit vielen alten Bildern.

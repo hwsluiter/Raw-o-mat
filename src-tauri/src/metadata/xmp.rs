@@ -150,7 +150,9 @@ pub fn sync_metadata_from_xmp(
             changed = true;
         }
 
-        let xmp_label = extract_xmp_label(&content);
+        // Raw-o-mat: darktable keeps its colour labels in a field of its own
+        let xmp_label = extract_xmp_label(&content)
+            .or_else(|| crate::metadata::darktable_xmp::color_label(&content).map(str::to_string));
         let xmp_tags = extract_xmp_tags(&content);
 
         let mut current_tags = metadata.tags.clone().unwrap_or_default();
