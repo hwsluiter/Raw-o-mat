@@ -106,6 +106,8 @@ export interface MoveResult {
   finalReplaced: string[];
   promoted: string[];
   alreadyArchived: number;
+  editsTaken: string[];
+  editConflicts: string[];
   errors: string[];
   trashedFiles: number;
   unrated: number;
@@ -115,6 +117,8 @@ export interface MoveRequest {
   folder: string;
   paths: string[];
   eventTargets: Record<string, string>;
+  /** both copies edited: 'take' = edit of the source wins, 'keep' = archive edit stays, '' = ask */
+  editChoice?: string;
 }
 export interface TrashInfo {
   root: string;

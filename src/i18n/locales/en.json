@@ -3781,7 +3781,12 @@
       "finalReplaced": "Final replaced",
       "errors": "Copy errors",
       "errorsKept": "Groups with copy errors stay in the inbox.",
-      "foreign": "Other files in the folder"
+      "foreign": "Other files in the folder",
+      "editsTaken": "Edit carried over to the archive copy",
+      "editConflicts": "Edited in the inbox and in the archive",
+      "editConflictsHint": "These images are already in the archive and edited there as well. They stay in the inbox until you decide. The other edit goes to the trash.",
+      "editTake": "Take the edit from the inbox",
+      "editKeep": "Keep the edit in the archive"
     },
     "trash": {
       "title": "Empty trash",

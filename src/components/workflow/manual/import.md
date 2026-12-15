@@ -26,7 +26,7 @@ Willst du ein bekanntes Bild doch noch einmal holen, setzt du das Häkchen von H
 
 Raw-o-mat führt dauerhaft eine Liste aller importierten Dateien mit Prüfsumme, Aufnahmezeit, Kamera, Seriennummer und Originalname. Der Abgleich läuft gegen diese Liste, nicht gegen den Zielordner. So gilt ein Bild auch dann als importiert, wenn es längst im Archiv liegt. Jedes Profil hat sein eigenes Importbuch.
 
-Zusätzlich vergleicht Raw-o-mat den Inhalt: Liegt ein als neu angezeigtes Bild mit gleicher Prüfsumme schon im Eingang, im Archiv oder (bei eingeschalteter Einstellung) im Papierkorb, wird es nicht noch einmal abgelegt. Der Prüfbericht nennt die Anzahl.
+Zusätzlich vergleicht Raw-o-mat den Inhalt: Liegt ein als neu angezeigtes Bild mit gleicher Prüfsumme schon im Eingang, im Archiv oder (bei eingeschalteter Einstellung) im Papierkorb, wird es weder kopiert noch abgelegt. Das gilt auch, wenn die Datei auf der Karte inzwischen anders heißt oder zweimal auf der Karte liegt. Der Prüfbericht nennt die Anzahl.
 
 ## Prüfbericht
 

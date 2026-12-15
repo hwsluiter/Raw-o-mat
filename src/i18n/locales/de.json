@@ -3781,7 +3781,12 @@
       "finalReplaced": "Final ersetzt",
       "errors": "Kopierfehler",
       "errorsKept": "Gruppen mit Kopierfehlern bleiben im Eingang.",
-      "foreign": "Fremde Dateien im Ordner"
+      "foreign": "Fremde Dateien im Ordner",
+      "editsTaken": "Bearbeitung zur Archivkopie übernommen",
+      "editConflicts": "In Eingang und Archiv bearbeitet",
+      "editConflictsHint": "Diese Bilder liegen schon im Archiv und sind dort ebenfalls bearbeitet. Sie bleiben im Eingang, bis du entschieden hast. Die jeweils andere Bearbeitung kommt in den Papierkorb.",
+      "editTake": "Bearbeitung aus dem Eingang übernehmen",
+      "editKeep": "Bearbeitung im Archiv behalten"
     },
     "trash": {
       "title": "Papierkorb leeren",
