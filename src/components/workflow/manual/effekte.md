@@ -90,4 +90,4 @@ Raw-o-mat erzeugt die Farbtabellen beim Start selbst und legt sie als `.cube`-Da
 
 ## Was noch kommt
 
-Noch nicht eingebaut sind: Datumsstempel, Atkinson-Dithering und Pixel Sorting. Die Maler-Stile per KI sind zurückgestellt.
+Noch nicht eingebaut sind: Datumsstempel, Atkinson-Dithering und Pixel Sorting. Die Maler-Stile gibt es jetzt als eigenen Abschnitt, siehe [Malstil nach Vorlage](#malstil).
