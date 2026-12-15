@@ -136,6 +136,9 @@ fn runtime_libraries(
             "libonnxruntime.so",
             "7f2f5c400f70a70bc4dce907752c48e2691de5e70d4c08cff45639e0e98f480e",
         )],
+        // The Android emulator used for automated tests. The AI runtime is
+        // loaded on demand and the test never asks for it, so none is shipped.
+        ("android", "x86_64") => vec![],
         _ => panic!("Unsupported target: {}-{}", target_os, target_arch),
     }
 }
@@ -345,8 +348,13 @@ fn main() {
 
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
 
+    let android_abi = if target_arch == "x86_64" {
+        "x86_64"
+    } else {
+        "arm64-v8a"
+    };
     let dest_dir = if target_os == "android" {
-        manifest_dir.join("libs").join("arm64-v8a")
+        manifest_dir.join("libs").join(android_abi)
     } else {
         manifest_dir.join("resources")
     };
@@ -363,7 +371,9 @@ fn main() {
     ensure_ffmpeg(&target_os, &target_arch, &dest_dir);
 
     if target_os == "android" {
-        let jni_libs_dir = manifest_dir.join("gen/android/app/src/main/jniLibs/arm64-v8a");
+        let jni_libs_dir = manifest_dir
+            .join("gen/android/app/src/main/jniLibs")
+            .join(android_abi);
         fs::create_dir_all(&jni_libs_dir).unwrap();
         for lib_path in &lib_paths {
             fs::copy(lib_path, jni_libs_dir.join(lib_path.file_name().unwrap())).unwrap();

@@ -1,10 +1,12 @@
-# Raw-o-mat: baut die Android-App (APK für arm64, z. B. Galaxy A54) in der Cloud.
+# Raw-o-mat: baut die Android-App „Raw-o-mat Stile“ in der Cloud und probiert
+# sie im Android-Emulator aus.
 # Start: bei jedem Push auf den Handy-Zweig oder von Hand unter
 # Actions > "Raw-o-mat Android-Bau" > "Run workflow".
-# Ergebnis: Vorab-Release "android-test" mit Raw-o-mat-android.apk zum direkten
-# Herunterladen am Handy, dazu das Artefakt "Raw-o-mat-android-<Commit>".
-# Signiert wird mit einem Wegwerf-Schlüssel je Bau: vor dem Einspielen einer
-# neueren Test-Version muss die alte am Handy deinstalliert werden.
+# Ergebnis im Vorab-Release "android-test":
+#   Raw-o-mat-Stile.apk      die App fürs Handy (arm64, z. B. Galaxy A54)
+#   emulator-test.tar.gz     Bildschirmfotos und Protokoll des Emulator-Tests
+# Signiert wird mit dem festen Schlüssel aus src-tauri/gen/android/signing,
+# damit sich jede neue APK über die alte installieren lässt.
 name: Raw-o-mat Android-Bau
 
 on:
@@ -22,9 +24,20 @@ permissions:
   contents: write
 
 jobs:
-  android:
+  build:
+    name: APK (${{ matrix.abi }})
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Fürs Handy.
+          - abi: aarch64
+            rust-target: aarch64-linux-android
+          # Nur für den Emulator-Test.
+          - abi: x86_64
+            rust-target: x86_64-linux-android
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -34,13 +47,13 @@ jobs:
         with:
           rustflags: ''
           cache: false
-          target: aarch64-linux-android
+          target: ${{ matrix.rust-target }}
 
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
-          shared-key: raw-o-mat-android
+          shared-key: raw-o-mat-android-${{ matrix.abi }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -69,47 +82,99 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Wegwerf-Schlüssel zum Signieren erzeugen
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Signatur einrichten
         run: |
-          pw="$(openssl rand -hex 16)"
-          keytool -genkeypair -keystore "$RUNNER_TEMP/keystore.jks" -storetype JKS \
-            -alias rawomat -keyalg RSA -keysize 2048 -validity 3650 \
-            -storepass "$pw" -keypass "$pw" -dname "CN=Raw-o-mat Test"
           cd src-tauri/gen/android
           {
             echo "keyAlias=rawomat"
-            echo "password=$pw"
-            echo "storeFile=$RUNNER_TEMP/keystore.jks"
+            echo "password=raw-o-mat-stile"
+            echo "storeFile=$PWD/signing/raw-o-mat-stile.jks"
           } > keystore.properties
 
       - name: Build Android
         env:
           NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
           ORT_SKIP_DOWNLOAD: '1'
-          ORT_LIB_PATH: ${{ format('{0}/src-tauri/libs/arm64-v8a', github.workspace) }}
-        run: npx tauri android build --verbose --apk --target aarch64
+          ORT_LIB_PATH: ${{ format('{0}/src-tauri/libs/{1}', github.workspace, matrix.abi == 'x86_64' && 'x86_64' || 'arm64-v8a') }}
+        run: npx tauri android build --verbose --apk --target ${{ matrix.abi }}
 
       - name: APK einsammeln
         run: |
+          find src-tauri/gen/android/app/build/outputs -name '*.apk' -exec ls -la {} \;
           apk="$(find src-tauri/gen/android/app/build/outputs -name '*.apk' | head -n 1)"
           test -n "$apk"
-          cp "$apk" "$RUNNER_TEMP/Raw-o-mat-android.apk"
-          ls -la "$RUNNER_TEMP/Raw-o-mat-android.apk"
+          cp "$apk" "$RUNNER_TEMP/Raw-o-mat-Stile-${{ matrix.abi }}.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
-          name: Raw-o-mat-android-${{ github.sha }}
-          path: ${{ runner.temp }}/Raw-o-mat-android.apk
+          name: apk-${{ matrix.abi }}
+          path: ${{ runner.temp }}/Raw-o-mat-Stile-${{ matrix.abi }}.apk
           if-no-files-found: error
           retention-days: 14
 
-      - name: Vorab-Release android-test aktualisieren
+  emulator:
+    name: Emulator-Test
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: APKs holen
+        uses: actions/download-artifact@v7
+        with:
+          path: apks
+          merge-multiple: true
+
+      - name: Python-Pakete für das Testbild
+        run: pip install numpy tifffile pillow
+
+      - name: KVM freischalten
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: App im Emulator ausprobieren
+        id: test
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 4096M
+          heap-size: 1024M
+          disk-size: 8000M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tests/stilapp/emulator-test.sh apks/Raw-o-mat-Stile-x86_64.apk emu-out
+
+      - name: Ergebnisse veröffentlichen
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          echo "Emulator-Test: ${{ steps.test.outcome }} (Commit $GITHUB_SHA)" > emu-out-status.txt
+          mkdir -p emu-out && cp emu-out-status.txt emu-out/status.txt
+          tar czf emulator-test.tar.gz emu-out
+          cp apks/Raw-o-mat-Stile-aarch64.apk Raw-o-mat-Stile.apk
           gh release view android-test >/dev/null 2>&1 || \
             gh release create android-test --prerelease --target "$GITHUB_SHA" \
-              --title "Raw-o-mat Android (Test)" \
-              --notes "Test-Bau der Android-App, nur zum Ausprobieren. Vor einem Update die alte Version deinstallieren."
-          gh release upload android-test "$RUNNER_TEMP/Raw-o-mat-android.apk" --clobber
+              --title "Raw-o-mat Stile für Android (Test)" \
+              --notes "Bau der Handy-App „Raw-o-mat Stile“. Raw-o-mat-Stile.apk am Handy herunterladen und antippen."
+          gh release upload android-test Raw-o-mat-Stile.apk emulator-test.tar.gz --clobber
+          gh release delete-asset android-test Raw-o-mat-android.apk --yes 2>/dev/null || true
+
+      - name: Upload Emulator-Ergebnisse
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: emulator-test
+          path: emu-out
+          retention-days: 14

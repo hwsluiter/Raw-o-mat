@@ -35,6 +35,15 @@ interface Saved {
   name: string;
 }
 
+// VITE_STIL_TEST_GROESSE=412x892 pins the screen to a phone's size for
+// automated tests on a computer. It is never set in a normal build.
+const TEST_FRAME: CSSProperties | undefined = (() => {
+  const [width, height] = String(import.meta.env.VITE_STIL_TEST_GROESSE ?? '')
+    .split('x')
+    .map(Number);
+  return width > 0 && height > 0 ? { right: 'auto', bottom: 'auto', width, height } : undefined;
+})();
+
 const NO_STYLE = '';
 const THUMB_ADJUSTMENT_DROP = ['masks', 'aiPatches'] as const;
 
@@ -201,6 +210,7 @@ function StilScreen() {
           } catch (error) {
             setNote({ kind: 'bad', text: 'Speichern hat nicht geklappt.', detail: errorText(error) });
           }
+          setBusy('');
           continue;
         }
 
@@ -229,6 +239,7 @@ function StilScreen() {
               setNote({ kind: 'bad', text: 'Die Vorschau konnte nicht berechnet werden.', detail: errorText(error) });
             }
           }
+          if (!queue.previewWanted && !queue.saveWanted) setBusy('');
           continue;
         }
 
@@ -268,6 +279,8 @@ function StilScreen() {
   );
 
   useEffect(() => {
+    // The program waits for this before it shows its window on a computer.
+    invoke('frontend_ready').catch(() => undefined);
     invoke<Group[]>('stil_catalog')
       .then((list) => {
         setGroups(list);
@@ -281,7 +294,9 @@ function StilScreen() {
   const openPicture = useCallback(async () => {
     let picked: unknown;
     try {
-      picked = await open({ multiple: false, title: 'RAW-Bild wählen' });
+      // VITE_STIL_TEST_BILD names a file for automated tests, where no one can
+      // operate the system's file dialog. It is never set in a normal build.
+      picked = import.meta.env.VITE_STIL_TEST_BILD || (await open({ multiple: false, title: 'RAW-Bild wählen' }));
     } catch (error) {
       setNote({ kind: 'bad', text: 'Die Dateiauswahl ließ sich nicht öffnen.', detail: errorText(error) });
       return;
@@ -383,7 +398,7 @@ function StilScreen() {
   const rangeStyle = { '--stil-fill': `${amount}%` } as CSSProperties;
 
   return (
-    <div className="stil-root">
+    <div className="stil-root" style={TEST_FRAME}>
       <header className="stil-head">
         <div className="stil-title">
           Raw-o-mat Stile
