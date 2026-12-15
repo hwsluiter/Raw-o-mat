@@ -115,11 +115,17 @@ pub fn prepare_base_image<'a>(
             }
         }
     };
-    crate::adjustments::negative_conversion::apply_negative_conversion(
+    let prepared = crate::adjustments::negative_conversion::apply_negative_conversion(
         staged,
         is_raw_file(path),
         adjustments,
-    )
+    );
+    // Raw-o-mat: paint style runs last on the prepared base image
+    if is_video_file(path) {
+        prepared
+    } else {
+        crate::ai::paint_style::apply(prepared, path, adjustments)
+    }
 }
 
 fn apply_ai_bases<'a>(

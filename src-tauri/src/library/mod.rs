@@ -1,6 +1,7 @@
 pub mod albums;
 pub mod builtin_presets; // Raw-o-mat
 pub mod culling;
+pub mod effect_luts;
 pub mod file_ops;
 pub mod folders;
 pub mod history;

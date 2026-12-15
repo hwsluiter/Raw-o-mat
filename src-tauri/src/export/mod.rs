@@ -279,8 +279,13 @@ fn wait_for_ai_bases(
         {
             return Ok(false);
         }
-        Ok(!crate::ai::upscale::is_enabled(adjustments)
-            || crate::ai::upscale::generate_for_base(app_handle, path, base, adjustments)?)
+        if crate::ai::upscale::is_enabled(adjustments)
+            && !crate::ai::upscale::generate_for_base(app_handle, path, base, adjustments)?
+        {
+            return Ok(false);
+        }
+        Ok(!crate::ai::paint_style::is_enabled(adjustments)
+            || crate::ai::paint_style::generate_for_base(app_handle, path, base, adjustments)?)
     };
     loop {
         ensure_export_not_cancelled(cancellation_token)?;

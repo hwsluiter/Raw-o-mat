@@ -53,6 +53,11 @@ pub struct Book {
 impl Book {
     pub fn open(app: &AppHandle, profile: &Profile) -> Result<Book, String> {
         let file = workflow_dir(app)?.join(format!("importbuch_{}.jsonl", profile.slug()));
+        Ok(Book::open_file(file))
+    }
+
+    /// Opens the book stored in `file` (missing file = empty book).
+    pub fn open_file(file: PathBuf) -> Book {
         let mut entries = HashMap::new();
         let mut lines = 0;
         if let Ok(content) = fs::read_to_string(&file) {
@@ -74,7 +79,7 @@ impl Book {
         if book.lines > 1000 && book.lines > book.entries.len() * 2 {
             let _ = book.compact();
         }
-        Ok(book)
+        book
     }
 
     pub fn put(&mut self, entries: &[Entry]) -> Result<(), String> {

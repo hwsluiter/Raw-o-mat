@@ -19,6 +19,7 @@ export enum Invokes {
   ClearAiDenoiseCache = 'clear_ai_denoise_cache',
   ClearAiUpscaleCache = 'clear_ai_upscale_cache',
   ClearAiShakeReductionCache = 'clear_ai_shake_reduction_cache',
+  PaintStyleTemplatePreview = 'paint_style_template_preview',
   ClearThumbnailCache = 'clear_thumbnail_cache',
   CopyFiles = 'copy_files',
   CopyFolder = 'copy_folder',

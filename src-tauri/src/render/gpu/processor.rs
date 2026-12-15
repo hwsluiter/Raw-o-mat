@@ -1726,6 +1726,8 @@ impl GpuProcessor {
             request.adjustments.global.has_lut = 0;
         }
         request.adjustments.global.texel_scale = input.scale;
+        request.adjustments.global.retro_cell =
+            crate::effects::pixelate::retro_cell(&request.adjustments, (input.width, input.height));
         let input_texture_view = &input.texture_view;
         let gf_coeffs_view = &input.gf_coeffs_view;
         let tone_base_view = &input.tone_base_view;

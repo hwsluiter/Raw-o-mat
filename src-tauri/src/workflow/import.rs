@@ -154,6 +154,111 @@ pub fn dest_dir_for(profile: &Profile, captured: &str) -> PathBuf {
     PathBuf::from(&profile.inbox).join(profile.month_folder(year, month))
 }
 
+/// Builds the preview list: every image of the source with its new name and
+/// whether the import book already knows it.
+pub fn preview_list(
+    profile: &Profile,
+    book: &Book,
+    source: &str,
+    progress: &(dyn Fn(usize, usize) + Sync),
+) -> Result<ImportPreview, String> {
+    let root = PathBuf::from(&source);
+    if !root.exists() {
+        return Err(format!("Quelle nicht gefunden: {source}"));
+    }
+    let files: Vec<PathBuf> = walkdir::WalkDir::new(&root)
+        .into_iter()
+        .filter_map(|e| e.ok())
+        .filter(|e| e.file_type().is_file())
+        .map(|e| e.into_path())
+        .filter(|p| image_kind(p).is_some())
+        .filter(|p| {
+            !profile.import.filter_enabled
+                || profile.import.filter.trim().is_empty()
+                || wildcard_match(
+                    profile.import.filter.trim(),
+                    &p.file_name().unwrap_or_default().to_string_lossy(),
+                )
+        })
+        .collect();
+    let total = files.len();
+    progress(0, total);
+    let counter = std::sync::atomic::AtomicUsize::new(0);
+    let mut items: Vec<ImportItem> = files
+        .par_iter()
+        .map(|p| {
+            let (captured, camera, serial) = read_facts(p);
+            let captured = captured_or_mtime(p, captured);
+            let n = counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            if n.is_multiple_of(25) {
+                progress(n, total);
+            }
+            ImportItem {
+                src: p.to_string_lossy().to_string(),
+                old_name: p
+                    .file_name()
+                    .unwrap_or_default()
+                    .to_string_lossy()
+                    .to_string(),
+                size: fs::metadata(p).map(|m| m.len()).unwrap_or(0),
+                camera_exif: camera,
+                serial,
+                captured,
+                selected: true,
+                status: "new".into(),
+                ..Default::default()
+            }
+        })
+        .collect();
+
+    if profile.import.date_range_enabled {
+        let from = profile.import.date_from.trim().to_string();
+        let to = profile.import.date_to.trim().to_string();
+        items.retain(|i| {
+            let d = i.captured.get(0..10).unwrap_or("");
+            (from.is_empty() || d >= from.as_str()) && (to.is_empty() || d <= to.as_str())
+        });
+    }
+
+    let quick = book.quick_index();
+    let mut unknown = std::collections::BTreeSet::new();
+    for item in items.iter_mut() {
+        item.camera_short = short_for(profile, &item.camera_exif);
+        if item.camera_short.is_empty() && !item.camera_exif.is_empty() {
+            unknown.insert(item.camera_exif.clone());
+        }
+        item.new_name = build_name(
+            &profile.import.template,
+            &item.captured,
+            &item.camera_short,
+            Path::new(&item.src),
+        );
+        item.dest_dir = dest_dir_for(profile, &item.captured)
+            .to_string_lossy()
+            .to_string();
+        if let Some(e) = quick.get(&quick_key(&item.old_name, item.size, &item.captured)) {
+            let trashed = e.state != EntryState::Active;
+            item.imported_at = e.imported_at;
+            if trashed {
+                item.status = "trashed".into();
+                item.selected = !profile.import.skip_trashed;
+            } else {
+                item.status = "imported".into();
+                item.selected = false;
+            }
+        }
+    }
+    items.sort_by(|a, b| {
+        a.captured
+            .cmp(&b.captured)
+            .then(a.old_name.cmp(&b.old_name))
+    });
+    Ok(ImportPreview {
+        items,
+        unknown_cameras: unknown.into_iter().collect(),
+    })
+}
+
 #[tauri::command]
 pub async fn workflow_import_preview(
     source: Option<String>,
@@ -162,111 +267,111 @@ pub async fn workflow_import_preview(
     tauri::async_runtime::spawn_blocking(move || {
         let profile = load_config(&app_handle).active();
         let source = source.unwrap_or_else(|| profile.import.source.clone());
-        let root = PathBuf::from(&source);
-        if !root.exists() {
-            return Err(format!("Quelle nicht gefunden: {source}"));
-        }
-        let files: Vec<PathBuf> = walkdir::WalkDir::new(&root)
-            .into_iter()
-            .filter_map(|e| e.ok())
-            .filter(|e| e.file_type().is_file())
-            .map(|e| e.into_path())
-            .filter(|p| image_kind(p).is_some())
-            .filter(|p| {
-                !profile.import.filter_enabled
-                    || profile.import.filter.trim().is_empty()
-                    || wildcard_match(
-                        profile.import.filter.trim(),
-                        &p.file_name().unwrap_or_default().to_string_lossy(),
-                    )
-            })
-            .collect();
-        let total = files.len();
-        let _ = app_handle.emit(
-            "workflow-progress",
-            serde_json::json!({"phase":"preview","current":0,"total":total}),
-        );
-        let counter = std::sync::atomic::AtomicUsize::new(0);
-        let mut items: Vec<ImportItem> = files
-            .par_iter()
-            .map(|p| {
-                let (captured, camera, serial) = read_facts(p);
-                let captured = captured_or_mtime(p, captured);
-                let n = counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                if n.is_multiple_of(25) {
-                    let _ = app_handle.emit(
-                        "workflow-progress",
-                        serde_json::json!({"phase":"preview","current":n,"total":total}),
-                    );
-                }
-                ImportItem {
-                    src: p.to_string_lossy().to_string(),
-                    old_name: p
-                        .file_name()
-                        .unwrap_or_default()
-                        .to_string_lossy()
-                        .to_string(),
-                    size: fs::metadata(p).map(|m| m.len()).unwrap_or(0),
-                    camera_exif: camera,
-                    serial,
-                    captured,
-                    selected: true,
-                    status: "new".into(),
-                    ..Default::default()
-                }
-            })
-            .collect();
-
-        if profile.import.date_range_enabled {
-            let from = profile.import.date_from.trim().to_string();
-            let to = profile.import.date_to.trim().to_string();
-            items.retain(|i| {
-                let d = i.captured.get(0..10).unwrap_or("");
-                (from.is_empty() || d >= from.as_str()) && (to.is_empty() || d <= to.as_str())
-            });
-        }
-
         let book = Book::open(&app_handle, &profile)?;
-        let quick = book.quick_index();
-        let mut unknown = std::collections::BTreeSet::new();
-        for item in items.iter_mut() {
-            item.camera_short = short_for(&profile, &item.camera_exif);
-            if item.camera_short.is_empty() && !item.camera_exif.is_empty() {
-                unknown.insert(item.camera_exif.clone());
-            }
-            item.new_name = build_name(
-                &profile.import.template,
-                &item.captured,
-                &item.camera_short,
-                Path::new(&item.src),
+        preview_list(&profile, &book, &source, &|current, total| {
+            let _ = app_handle.emit(
+                "workflow-progress",
+                serde_json::json!({"phase":"preview","current":current,"total":total}),
             );
-            item.dest_dir = dest_dir_for(&profile, &item.captured)
-                .to_string_lossy()
-                .to_string();
-            if let Some(e) = quick.get(&quick_key(&item.old_name, item.size, &item.captured)) {
-                let trashed = e.state != EntryState::Active;
-                item.imported_at = e.imported_at;
-                if trashed {
-                    item.status = "trashed".into();
-                    item.selected = !profile.import.skip_trashed;
-                } else {
-                    item.status = "imported".into();
-                    item.selected = false;
-                }
-            }
-        }
-        items.sort_by(|a, b| {
-            a.captured
-                .cmp(&b.captured)
-                .then(a.old_name.cmp(&b.old_name))
-        });
-        Ok(ImportPreview {
-            items,
-            unknown_cameras: unknown.into_iter().collect(),
         })
     })
     .await
     .map_err(|e| e.to_string())?
+}
+
+/// Copies the ticked items into the inbox and records them in the import book.
+/// Content the book already knows is never stored a second time.
+pub fn run_import(
+    profile: &Profile,
+    book: &mut Book,
+    items: &[ImportItem],
+    progress: &dyn Fn(usize, usize, &str),
+) -> Result<ImportReport, String> {
+    // Contents the book knows and that still count: active files that exist, and
+    // trashed ones while "skip trashed" is on. Deleted ("gone") images may come back.
+    let mut known_hashes: std::collections::HashSet<String> = book
+        .entries
+        .values()
+        .filter(|e| !e.hash.is_empty())
+        .filter(|e| {
+            blocks_reimport(&e.state, profile.import.skip_trashed) && Path::new(&e.path).exists()
+        })
+        .map(|e| e.hash.clone())
+        .collect();
+    let total = items.len();
+    let mut report = ImportReport {
+        total,
+        verified: profile.import.verify,
+        ..Default::default()
+    };
+    let mut folders = std::collections::BTreeSet::new();
+    let mut pending: Vec<Entry> = Vec::new();
+    for (i, item) in items.iter().enumerate() {
+        progress(i, total, &item.old_name);
+        let src = PathBuf::from(&item.src);
+        let dir = PathBuf::from(&item.dest_dir);
+        // Same content already in the book: nothing is imported twice, and nothing is
+        // copied for it either. Only for items the list showed as new (ticking a known
+        // image is a decision). Two items of one run with the same content count too.
+        let src_hash = hash_file(&src).unwrap_or_default();
+        if item.status == "new" && !src_hash.is_empty() && known_hashes.contains(&src_hash) {
+            report.duplicates += 1;
+            continue;
+        }
+        // (file in the inbox, true = compared byte for byte with the source)
+        let result: Result<(PathBuf, bool), String> = (|| {
+            let wanted = dir.join(&item.new_name);
+            if wanted.exists() && files_equal(&src, &wanted).unwrap_or(false) {
+                return Ok((wanted, true));
+            }
+            let dest = free_name(&dir, &item.new_name);
+            if profile.import.verify {
+                copy_verified(&src, &dest)?;
+            } else {
+                fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+                fs::copy(&src, &dest).map_err(|e| e.to_string())?;
+            }
+            Ok((dest, profile.import.verify))
+        })();
+        match result {
+            Ok((dest, same_as_source)) => {
+                let hash = if same_as_source && !src_hash.is_empty() {
+                    src_hash
+                } else {
+                    hash_file(&dest).unwrap_or_default()
+                };
+                if !hash.is_empty() {
+                    known_hashes.insert(hash.clone());
+                }
+                folders.insert(dir.to_string_lossy().to_string());
+                report.copied += 1;
+                pending.push(Entry {
+                    path: dest.to_string_lossy().to_string(),
+                    hash,
+                    size: item.size,
+                    captured: item.captured.clone(),
+                    camera: item.camera_exif.clone(),
+                    serial: item.serial.clone(),
+                    orig_name: item.old_name.clone(),
+                    imported_at: now_ts(),
+                    mtime: 0,
+                    state: EntryState::Active,
+                });
+                if pending.len() >= 50 {
+                    book.put(&pending)?;
+                    pending.clear();
+                }
+            }
+            Err(error) => report.failed.push(ImportFailure {
+                src: item.src.clone(),
+                error,
+            }),
+        }
+    }
+    book.put(&pending)?;
+    report.folders = folders.into_iter().collect();
+    progress(total, total, "");
+    Ok(report)
 }
 
 #[tauri::command]
@@ -277,89 +382,12 @@ pub async fn workflow_import_run(
     tauri::async_runtime::spawn_blocking(move || {
         let profile = load_config(&app_handle).active();
         let mut book = Book::open(&app_handle, &profile)?;
-        // Contents the book knows and that still count: active files that exist, and
-        // trashed ones while "skip trashed" is on. Deleted ("gone") images may come back.
-        let mut known_hashes: std::collections::HashSet<String> = book
-            .entries
-            .values()
-            .filter(|e| !e.hash.is_empty())
-            .filter(|e| blocks_reimport(&e.state, profile.import.skip_trashed) && Path::new(&e.path).exists())
-            .map(|e| e.hash.clone())
-            .collect();
-        let total = items.len();
-        let mut report = ImportReport {
-            total,
-            verified: profile.import.verify,
-            ..Default::default()
-        };
-        let mut folders = std::collections::BTreeSet::new();
-        let mut pending: Vec<Entry> = Vec::new();
-        for (i, item) in items.iter().enumerate() {
+        run_import(&profile, &mut book, &items, &|current, total, name| {
             let _ = app_handle.emit(
                 "workflow-progress",
-                serde_json::json!({"phase":"import","current":i,"total":total,"name":item.old_name}),
+                serde_json::json!({"phase":"import","current":current,"total":total,"name":name}),
             );
-            let src = PathBuf::from(&item.src);
-            let dir = PathBuf::from(&item.dest_dir);
-            // (file in the inbox, true = this run created it)
-            let result: Result<Option<(PathBuf, bool)>, String> = (|| {
-                let wanted = dir.join(&item.new_name);
-                if wanted.exists() && files_equal(&src, &wanted).unwrap_or(false) {
-                    return Ok(Some((wanted, false)));
-                }
-                let dest = free_name(&dir, &item.new_name);
-                if profile.import.verify {
-                    copy_verified(&src, &dest)?;
-                } else {
-                    fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-                    fs::copy(&src, &dest).map_err(|e| e.to_string())?;
-                }
-                Ok(Some((dest, true)))
-            })();
-            match result {
-                Ok(Some((dest, created))) => {
-                    let hash = hash_file(&dest).unwrap_or_default();
-                    // Same content already in the book: nothing is imported twice. Only for
-                    // items the list showed as new (ticking a known image is a decision),
-                    // and only a copy made right now is removed, never an older file.
-                    if created && item.status == "new" && !hash.is_empty() && known_hashes.contains(&hash) {
-                        let _ = fs::remove_file(&dest);
-                        report.duplicates += 1;
-                        continue;
-                    }
-                    if !hash.is_empty() {
-                        known_hashes.insert(hash.clone());
-                    }
-                    folders.insert(dir.to_string_lossy().to_string());
-                    report.copied += 1;
-                    pending.push(Entry {
-                        path: dest.to_string_lossy().to_string(),
-                        hash,
-                        size: item.size,
-                        captured: item.captured.clone(),
-                        camera: item.camera_exif.clone(),
-                        serial: item.serial.clone(),
-                        orig_name: item.old_name.clone(),
-                        imported_at: now_ts(),
-                        mtime: 0,
-                        state: EntryState::Active,
-                    });
-                    if pending.len() >= 50 {
-                        book.put(&pending)?;
-                        pending.clear();
-                    }
-                }
-                Ok(None) => {}
-                Err(error) => report.failed.push(ImportFailure {
-                    src: item.src.clone(),
-                    error,
-                }),
-            }
-        }
-        book.put(&pending)?;
-        report.folders = folders.into_iter().collect();
-        let _ = app_handle.emit("workflow-progress", serde_json::json!({"phase":"import","current":total,"total":total}));
-        Ok(report)
+        })
     })
     .await
     .map_err(|e| e.to_string())?
@@ -393,6 +421,202 @@ mod tests {
         assert!(blocks_reimport(&EntryState::Trashed, true));
         assert!(!blocks_reimport(&EntryState::Trashed, false));
         assert!(!blocks_reimport(&EntryState::Gone, true));
+    }
+
+    /// A card folder, an inbox and an import book in a temporary folder.
+    struct Bench {
+        _tmp: tempfile::TempDir,
+        card: PathBuf,
+        profile: Profile,
+        book_file: PathBuf,
+    }
+
+    impl Bench {
+        fn new() -> Bench {
+            let tmp = tempfile::tempdir().unwrap();
+            let card = tmp.path().join("karte").join("DCIM");
+            fs::create_dir_all(&card).unwrap();
+            let profile = Profile {
+                inbox: tmp.path().join("eingang").to_string_lossy().to_string(),
+                ..Default::default()
+            };
+            let book_file = tmp.path().join("importbuch.jsonl");
+            Bench {
+                _tmp: tmp,
+                card,
+                profile,
+                book_file,
+            }
+        }
+
+        fn shoot(&self, name: &str, content: &str) {
+            fs::write(self.card.join(name), content).unwrap();
+        }
+
+        /// A fresh book from disk, like after a restart of the program.
+        fn book(&self) -> Book {
+            Book::open_file(self.book_file.clone())
+        }
+
+        fn preview(&self) -> Vec<ImportItem> {
+            preview_list(
+                &self.profile,
+                &self.book(),
+                &self.card.to_string_lossy(),
+                &|_, _| {},
+            )
+            .unwrap()
+            .items
+        }
+
+        /// Imports what the list has ticked, like the second click does.
+        fn import_ticked(&self) -> ImportReport {
+            let ticked: Vec<ImportItem> =
+                self.preview().into_iter().filter(|i| i.selected).collect();
+            run_import(&self.profile, &mut self.book(), &ticked, &|_, _, _| {}).unwrap()
+        }
+
+        fn inbox_files(&self) -> Vec<String> {
+            let mut names: Vec<String> = walkdir::WalkDir::new(&self.profile.inbox)
+                .into_iter()
+                .filter_map(|e| e.ok())
+                .filter(|e| e.file_type().is_file())
+                .map(|e| e.file_name().to_string_lossy().to_string())
+                .collect();
+            names.sort();
+            names
+        }
+    }
+
+    #[test]
+    fn second_import_of_the_same_card_copies_nothing() {
+        let b = Bench::new();
+        b.shoot("P1040001.JPG", "bild eins");
+        b.shoot("P1040001.RW2", "roh eins");
+        b.shoot("P1040002.JPG", "bild zwei");
+        let first = b.import_ticked();
+        assert_eq!(
+            (first.copied, first.duplicates, first.failed.len()),
+            (3, 0, 0)
+        );
+        assert_eq!(b.inbox_files().len(), 3);
+
+        let again = b.preview();
+        assert_eq!(again.len(), 3);
+        assert!(again.iter().all(|i| i.status == "imported" && !i.selected));
+        let second = b.import_ticked();
+        assert_eq!((second.total, second.copied), (0, 0));
+        assert_eq!(b.inbox_files().len(), 3);
+    }
+
+    #[test]
+    fn only_new_shots_come_in_on_the_next_import() {
+        let b = Bench::new();
+        b.shoot("P1040001.JPG", "bild eins");
+        b.import_ticked();
+        b.shoot("P1040002.JPG", "bild zwei");
+        let list = b.preview();
+        let ticked: Vec<&str> = list
+            .iter()
+            .filter(|i| i.selected)
+            .map(|i| i.old_name.as_str())
+            .collect();
+        assert_eq!(ticked, ["P1040002.JPG"]);
+        assert_eq!(b.import_ticked().copied, 1);
+        assert_eq!(b.inbox_files().len(), 2);
+    }
+
+    #[test]
+    fn renamed_file_with_known_content_is_not_stored_again() {
+        let b = Bench::new();
+        b.shoot("P1040001.JPG", "bild eins");
+        b.import_ticked();
+        fs::rename(b.card.join("P1040001.JPG"), b.card.join("KOPIE.JPG")).unwrap();
+        // the list cannot know it by name, the content check stops it
+        assert_eq!(b.preview()[0].status, "new");
+        let r = b.import_ticked();
+        assert_eq!((r.copied, r.duplicates), (0, 1));
+        assert_eq!(b.inbox_files().len(), 1);
+    }
+
+    #[test]
+    fn two_files_with_the_same_content_in_one_run_give_one_image() {
+        let b = Bench::new();
+        b.shoot("A.JPG", "gleich");
+        b.shoot("B.JPG", "gleich");
+        let r = b.import_ticked();
+        assert_eq!((r.copied, r.duplicates), (1, 1));
+        assert_eq!(b.inbox_files().len(), 1);
+    }
+
+    #[test]
+    fn image_moved_into_the_archive_still_counts_as_imported() {
+        let b = Bench::new();
+        b.shoot("P1040001.JPG", "bild eins");
+        b.import_ticked();
+        let book = b.book();
+        let entry = book.entries.values().next().unwrap().clone();
+        let archive = Path::new(&b.profile.inbox).with_file_name("archiv");
+        fs::create_dir_all(&archive).unwrap();
+        let moved = archive.join("umbenannt.JPG");
+        fs::rename(&entry.path, &moved).unwrap();
+        b.book()
+            .moved(&entry.path, &moved.to_string_lossy(), EntryState::Active)
+            .unwrap();
+        assert!(b.inbox_files().is_empty());
+
+        let list = b.preview();
+        assert_eq!(list[0].status, "imported");
+        assert!(!list[0].selected);
+        assert_eq!(b.import_ticked().copied, 0);
+        assert!(b.inbox_files().is_empty());
+    }
+
+    #[test]
+    fn trashed_image_stays_out_unless_the_setting_allows_it() {
+        let mut b = Bench::new();
+        b.shoot("P1040001.JPG", "bild eins");
+        b.import_ticked();
+        let path = b.book().entries.values().next().unwrap().path.clone();
+        b.book().moved(&path, &path, EntryState::Trashed).unwrap();
+
+        let list = b.preview();
+        assert_eq!(list[0].status, "trashed");
+        assert!(!list[0].selected);
+
+        b.profile.import.skip_trashed = false;
+        assert!(b.preview()[0].selected);
+    }
+
+    #[test]
+    fn interrupted_import_leaves_no_second_copy() {
+        let b = Bench::new();
+        b.shoot("P1040001.JPG", "bild eins");
+        b.import_ticked();
+        // the copy is in the inbox, but the book never got its line
+        fs::remove_file(&b.book_file).unwrap();
+        let r = b.import_ticked();
+        assert_eq!((r.copied, r.failed.len()), (1, 0));
+        assert_eq!(b.inbox_files().len(), 1);
+        assert_eq!(b.book().entries.len(), 1);
+        assert!(b.preview().iter().all(|i| i.status == "imported"));
+    }
+
+    #[test]
+    fn ticking_a_known_image_by_hand_copies_it_again() {
+        let b = Bench::new();
+        b.shoot("P1040001.JPG", "bild eins");
+        b.import_ticked();
+        let path = b.book().entries.values().next().unwrap().path.clone();
+        let elsewhere = Path::new(&path).with_file_name("woanders.JPG");
+        fs::rename(&path, &elsewhere).unwrap();
+        b.book()
+            .moved(&path, &elsewhere.to_string_lossy(), EntryState::Active)
+            .unwrap();
+        let mut list = b.preview();
+        list[0].selected = true;
+        let r = run_import(&b.profile, &mut b.book(), &list, &|_, _, _| {}).unwrap();
+        assert_eq!((r.copied, r.duplicates), (1, 0));
     }
 
     #[test]

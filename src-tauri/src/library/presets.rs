@@ -531,7 +531,7 @@ pub fn load_presets(app_handle: AppHandle) -> Result<Vec<PresetItem>, String> {
     let path = get_presets_path(&app_handle)?;
     let mut presets = read_preset_catalog(&path)?;
     // Raw-o-mat: add the looks that ship with the app (see builtin_presets.rs)
-    super::builtin_presets::seed(&path, &mut presets);
+    super::builtin_presets::seed(&app_handle, &path, &mut presets);
     Ok(presets)
 }
 

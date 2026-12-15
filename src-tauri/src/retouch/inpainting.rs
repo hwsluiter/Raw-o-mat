@@ -42,6 +42,7 @@ fn adjustments_before_patch(patch_id: &str, current_adjustments: &Value) -> Valu
     }
     if let Some(obj) = adjustments.as_object_mut() {
         obj.insert("aiUpscaleEnabled".to_string(), Value::Bool(false));
+        obj.insert("paintStyleEnabled".to_string(), Value::Bool(false));
     }
     adjustments
 }

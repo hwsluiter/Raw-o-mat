@@ -23,6 +23,7 @@ type AiJobKind =
   | 'shakeReduction'
   | 'denoise'
   | 'upscale'
+  | 'paintStyle'
   | 'depthMap'
   | 'normalMap'
   | 'foregroundMask'

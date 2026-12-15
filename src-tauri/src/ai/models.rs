@@ -138,6 +138,12 @@ const SHAKE_REDUCTION_FP32_FILENAME: &str = "fftformer_realblur_j_rapidraw.onnx"
 const SHAKE_REDUCTION_FP32_SHA256: &str =
     "b005c2e595ffa4f59f4c99a2570a6d30dff5d236d57ab9a54022717d6196d5c6";
 
+const PAINT_STYLE_URL: &str = "https://raw.githubusercontent.com/hwsluiter/raw-o-mat/modelle/malstil/arbitrary-image-stylization-v1-256.onnx";
+
+const PAINT_STYLE_FILENAME: &str = "arbitrary-image-stylization-v1-256.onnx";
+
+const PAINT_STYLE_SHA256: &str = "b2865b216abab079a4c14b658626470750a3a6968187e66416ccb539da6cc874";
+
 const LAMA_URL: &str =
     "https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/main/lama_fp16.onnx?download=true";
 
@@ -300,6 +306,13 @@ const DENOISE_ASSET: ModelAsset = ModelAsset {
     url: DENOISE_URL,
     sha256: Some(DENOISE_SHA256),
     name: "NIND Denoise Model",
+};
+
+const PAINT_STYLE_ASSET: ModelAsset = ModelAsset {
+    filename: PAINT_STYLE_FILENAME,
+    url: PAINT_STYLE_URL,
+    sha256: Some(PAINT_STYLE_SHA256),
+    name: "Paint Style Model",
 };
 
 const UPSCALE_ASSET: ModelAsset = ModelAsset {
@@ -1448,6 +1461,43 @@ pub async fn load_shake_reduction_model(
     )
 }
 
+pub async fn get_or_init_paint_style_model(
+    app_handle: &tauri::AppHandle,
+    ai_state_mutex: &Mutex<Option<AiState>>,
+    ai_init_lock: &TokioMutex<()>,
+) -> Result<Arc<Mutex<Session>>> {
+    if let Some(model) = cached_ai_state(ai_state_mutex, |state| state.paint_style_model.clone()) {
+        return Ok(model);
+    }
+
+    let _guard = ai_init_lock.lock().await;
+
+    if let Some(model) = cached_ai_state(ai_state_mutex, |state| state.paint_style_model.clone()) {
+        return Ok(model);
+    }
+
+    let models_dir = get_models_dir(app_handle)?;
+    download_and_verify_model(app_handle, &models_dir, &PAINT_STYLE_ASSET).await?;
+
+    // The graph comes from TensorFlow and takes pictures of any size; it runs
+    // on the CPU, which every machine can do the same way.
+    let session = build_session(
+        &models_dir.join(PAINT_STYLE_FILENAME),
+        SessionKind::OneShot,
+        false,
+        None,
+    )?;
+    let model = Arc::new(Mutex::new(session));
+
+    ai_state_mutex
+        .lock()
+        .unwrap()
+        .get_or_insert_with(AiState::default)
+        .paint_style_model = Some(model.clone());
+
+    Ok(model)
+}
+
 pub async fn get_or_init_clip_models(
     app_handle: &tauri::AppHandle,
     ai_state_mutex: &Mutex<Option<AiState>>,
@@ -1602,6 +1652,7 @@ pub struct AiState {
     pub models: Option<Arc<AiModels>>,
     pub denoise_model: Option<Arc<Mutex<Session>>>,
     pub upscale_model: Option<Arc<Mutex<Session>>>,
+    pub paint_style_model: Option<Arc<Mutex<Session>>>,
     pub clip_models: Option<Arc<ClipModels>>,
     pub lama_model: Option<Arc<Mutex<Session>>>,
     pub embeddings: Option<ImageEmbeddings>,
@@ -1615,6 +1666,7 @@ impl AiState {
         self.models = None;
         self.denoise_model = None;
         self.upscale_model = None;
+        self.paint_style_model = None;
         self.clip_models = None;
         self.lama_model = None;
     }

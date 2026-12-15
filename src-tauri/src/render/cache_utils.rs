@@ -56,6 +56,12 @@ fn hash_ai_bases(adjustments: &serde_json::Value, hasher: &mut DefaultHasher) {
         hash_effect_keys(adjustments, &["aiUpscaleDetail"], hasher);
         crate::ai::upscale::cache_epoch().hash(hasher);
     }
+    let paint_style = crate::ai::paint_style::is_enabled(adjustments);
+    paint_style.hash(hasher);
+    if paint_style {
+        hash_effect_keys(adjustments, crate::ai::paint_style::PARAM_KEYS, hasher);
+        crate::ai::paint_style::cache_epoch().hash(hasher);
+    }
 }
 
 fn hash_negative_conversion(adjustments: &serde_json::Value, hasher: &mut DefaultHasher) {

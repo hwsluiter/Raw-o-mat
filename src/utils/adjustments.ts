@@ -174,6 +174,19 @@ export enum Effect {
   FogTint = 'fogTint',
   MotionBlurAmount = 'motionBlurAmount',
   PixelateAmount = 'pixelateAmount',
+  RetroPalette = 'retroPalette',
+  RetroResolution = 'retroResolution',
+  RetroDither = 'retroDither',
+  PaintStyleEnabled = 'paintStyleEnabled',
+  PaintStylePath = 'paintStylePath',
+  PaintStyleName = 'paintStyleName',
+  PaintStyleStrength = 'paintStyleStrength',
+  PaintStyleColor = 'paintStyleColor',
+  PaintStyleStroke = 'paintStyleStroke',
+  PaintStyleCropSize = 'paintStyleCropSize',
+  PaintStyleCropX = 'paintStyleCropX',
+  PaintStyleCropY = 'paintStyleCropY',
+  PaintStyleDetail = 'paintStyleDetail',
   MotionBlurAngle = 'motionBlurAngle',
   MotionBlurDepth = 'motionBlurDepth',
   MotionBlurDepthEnabled = 'motionBlurDepthEnabled',
@@ -378,6 +391,19 @@ export interface Adjustments {
   motionBlurDepthEnabled: boolean;
   motionBlurDepthMap: string | null;
   pixelateAmount: number;
+  retroPalette: number;
+  retroResolution: number;
+  retroDither: number;
+  paintStyleEnabled: boolean;
+  paintStylePath: string | null;
+  paintStyleName: string | null;
+  paintStyleStrength: number;
+  paintStyleColor: number;
+  paintStyleStroke: number;
+  paintStyleCropSize: number;
+  paintStyleCropX: number;
+  paintStyleCropY: number;
+  paintStyleDetail: number;
   motionBlurFootage: boolean;
   motionBlurHighlights: number;
   motionBlurLayer: MotionBlurLayer;
@@ -969,7 +995,15 @@ export const ADJUSTMENT_GROUPS: Record<string, AdjustmentGroup[]> = {
       label: 'modals.copyPaste.groups.whiteBalance',
       keys: [ColorAdjustment.Temperature, ColorAdjustment.Tint, ColorAdjustment.WhiteBalance],
     },
-    { label: 'modals.copyPaste.groups.presence', keys: [ColorAdjustment.Saturation, ColorAdjustment.Vibrance] },
+    {
+      label: 'modals.copyPaste.groups.presence',
+      keys: [
+        ColorAdjustment.Saturation,
+        ColorAdjustment.Vibrance,
+        ColorAdjustment.VelviaStrength,
+        ColorAdjustment.VelviaBias,
+      ],
+    },
     {
       label: 'modals.copyPaste.groups.hueShift',
       keys: [ColorAdjustment.Hue],
@@ -1104,7 +1138,25 @@ export const ADJUSTMENT_GROUPS: Record<string, AdjustmentGroup[]> = {
         Effect.MotionBlurDepth,
       ],
     },
-    { label: 'modals.copyPaste.groups.pixelate', keys: [Effect.PixelateAmount] },
+    {
+      label: 'modals.copyPaste.groups.pixelate',
+      keys: [Effect.PixelateAmount, Effect.RetroPalette, Effect.RetroResolution, Effect.RetroDither],
+    },
+    {
+      label: 'modals.copyPaste.groups.paintStyle',
+      keys: [
+        Effect.PaintStyleEnabled,
+        Effect.PaintStylePath,
+        Effect.PaintStyleName,
+        Effect.PaintStyleStrength,
+        Effect.PaintStyleColor,
+        Effect.PaintStyleStroke,
+        Effect.PaintStyleCropSize,
+        Effect.PaintStyleCropX,
+        Effect.PaintStyleCropY,
+        Effect.PaintStyleDetail,
+      ],
+    },
     {
       label: 'modals.copyPaste.groups.relight',
       keys: [
@@ -1249,6 +1301,8 @@ export const ADJUSTMENT_SECTIONS: Sections = {
   ],
   curves: ['curves', 'pointCurves', 'parametricCurve', 'curveMode'],
   color: [
+    ColorAdjustment.VelviaStrength,
+    ColorAdjustment.VelviaBias,
     ColorAdjustment.Saturation,
     ColorAdjustment.Temperature,
     ColorAdjustment.Tint,
@@ -1342,6 +1396,19 @@ export const ADJUSTMENT_SECTIONS: Sections = {
     Effect.MotionBlurShutter,
     Effect.MotionBlurType,
     Effect.PixelateAmount,
+    Effect.RetroPalette,
+    Effect.RetroResolution,
+    Effect.RetroDither,
+    Effect.PaintStyleEnabled,
+    Effect.PaintStylePath,
+    Effect.PaintStyleName,
+    Effect.PaintStyleStrength,
+    Effect.PaintStyleColor,
+    Effect.PaintStyleStroke,
+    Effect.PaintStyleCropSize,
+    Effect.PaintStyleCropX,
+    Effect.PaintStyleCropY,
+    Effect.PaintStyleDetail,
   ],
 };
 
@@ -1456,6 +1523,7 @@ export const ADJUSTMENT_SECTION_TOOLS: Record<string, Array<AdjustmentSectionToo
     { id: 'vignette', label: 'adjustments.effects.vignette' },
     { id: 'motionBlur', label: 'adjustments.effects.motionBlur' },
     { id: 'pixelate', label: 'adjustments.effects.pixelate' },
+    { id: 'paintStyle', label: 'adjustments.effects.paintStyle' },
     { id: 'grain', label: 'adjustments.effects.grain' },
   ],
 };

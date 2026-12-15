@@ -595,6 +595,23 @@ export function useTauriListeners({
           };
         });
       }),
+      listen<{ path: string; progress: number }>('paint-style-progress', (event) => {
+        if (!isEffectActive) return;
+        const { path, progress } = event.payload;
+        useEditorStore
+          .getState()
+          .setEditor((state) => ({ paintStyleProgress: { ...state.paintStyleProgress, [path]: progress } }));
+      }),
+      listen<string>('paint-style-ready', (event) => {
+        if (!isEffectActive) return;
+        useEditorStore.getState().setEditor((state) => {
+          const { [event.payload]: _, ...paintStyleProgress } = state.paintStyleProgress;
+          return {
+            paintStyleProgress,
+            ...(state.selectedImage?.path === event.payload ? { adjustments: { ...state.adjustments } } : {}),
+          };
+        });
+      }),
       listen<{ path: string; error: string }>('ai-shake-reduction-error', (event) => {
         if (!isEffectActive) return;
         const { path, error } = event.payload;
@@ -605,6 +622,20 @@ export function useTauriListeners({
             aiShakeReductionProgress,
             ...(state.selectedImage?.path === path
               ? { adjustments: { ...state.adjustments, shakeReductionEnabled: false } }
+              : {}),
+          };
+        });
+      }),
+      listen<{ path: string; error: string }>('paint-style-error', (event) => {
+        if (!isEffectActive) return;
+        const { path, error } = event.payload;
+        toast.error(`Malstil: ${error}`);
+        useEditorStore.getState().setEditor((state) => {
+          const { [path]: _, ...paintStyleProgress } = state.paintStyleProgress;
+          return {
+            paintStyleProgress,
+            ...(state.selectedImage?.path === path
+              ? { adjustments: { ...state.adjustments, paintStyleEnabled: false } }
               : {}),
           };
         });
