@@ -99,6 +99,7 @@ fn process_preview_job(
     if !crate::decode::formats::is_video_file(&loaded_image.path) {
         crate::ai::denoise::ensure_generated(app_handle, &loaded_image, &adjustments_clone);
         crate::ai::upscale::ensure_generated(app_handle, &loaded_image, &adjustments_clone);
+        crate::ai::paint_style::ensure_generated(app_handle, &loaded_image, &adjustments_clone);
     }
 
     let new_transform_hash = calculate_transform_hash(&adjustments_clone);

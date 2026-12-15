@@ -125,6 +125,7 @@ impl MaskKind {
 enum Job {
     Denoise(DenoiseMethod),
     Upscale,
+    PaintStyle,
     EffectMap(EffectMapKind),
     Mask {
         sub_mask_id: String,
@@ -138,6 +139,7 @@ impl Job {
         match self {
             Job::Denoise(_) => "denoise",
             Job::Upscale => "upscale",
+            Job::PaintStyle => "paintStyle",
             Job::EffectMap(EffectMapKind::Depth) => "depthMap",
             Job::EffectMap(EffectMapKind::Normal) => "normalMap",
             Job::Mask { kind, .. } => match kind {
@@ -230,6 +232,7 @@ pub fn has_ai_results(adjustments: &Value) -> bool {
     ai_sub_masks(adjustments).next().is_some()
         || adjustments["aiDenoiseEnabled"].as_bool().unwrap_or(false)
         || adjustments["aiUpscaleEnabled"].as_bool().unwrap_or(false)
+        || crate::ai::paint_style::is_enabled(adjustments)
         || EffectMapKind::ALL
             .iter()
             .flat_map(|map| map.uses())
@@ -253,6 +256,11 @@ fn plan(adjustments: &Value, path: &str, source_id: &str) -> Vec<Job> {
         && !crate::ai::upscale::has_cached_entry(path, adjustments)
     {
         jobs.push(Job::Upscale);
+    }
+    if crate::ai::paint_style::is_enabled(adjustments)
+        && !crate::ai::paint_style::has_cached_entry(path, adjustments)
+    {
+        jobs.push(Job::PaintStyle);
     }
 
     for map in EffectMapKind::ALL {
@@ -983,6 +991,20 @@ fn run_jobs(
             }
             Job::Upscale => {
                 match crate::ai::upscale::generate_for_base(app_handle, path, &base, adjustments) {
+                    Ok(false) => {
+                        outcome = Outcome::Deferred;
+                        continue;
+                    }
+                    result => result.map(|_| ()),
+                }
+            }
+            Job::PaintStyle => {
+                match crate::ai::paint_style::generate_for_base(
+                    app_handle,
+                    path,
+                    &base,
+                    adjustments,
+                ) {
                     Ok(false) => {
                         outcome = Outcome::Deferred;
                         continue;

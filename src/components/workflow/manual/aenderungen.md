@@ -6,6 +6,12 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 
 - **Rezeptbuch**: Die drei Filme mit Farbtabelle wirkten auf fertigen Kamera-JPEGs zu kräftig und machten bläuliche Schatten. Für JPEGs gibt es jetzt je Film eine eigene Farbtabelle, die zuerst die Kontrastkurve der K20D zurücknimmt. Das Ergebnis aus dem JPEG liegt damit nah am Ergebnis aus dem RAW. Näheres im Kapitel [Rezeptbuch](#rezeptbuch), Abschnitt „Fertige Kamera-JPEGs“.
 
+## 15.12.2026, Malstil nach Vorlage
+
+- Neuer Abschnitt **Malstil nach Vorlage** im Bereich **Effekte**: Ein KI-Modell auf deinem Rechner malt das Foto mit den Pinselstrichen eines Vorlagenbildes. Regler: Stärke, Farben Gemälde ↔ Foto, Strichgröße, Ausschnittgröße, Motivtreue.
+- Die Modelldatei (rund 93 MB) lädt Raw-o-mat beim ersten Benutzen herunter.
+- Neues Kapitel: [Malstil nach Vorlage](#malstil).
+
 ## 09.12.2026, Rezeptbuch im Programm
 
 - **Rückgängig**: Schnelle Änderungen an einem Regler werden weiter zu einem Schritt zusammengefasst. Ein anderer Regler beginnt jetzt aber immer einen neuen Schritt.
