@@ -154,7 +154,9 @@ pub struct GlobalAdjustments {
     pub color_grading_blending: f32,
     pub color_grading_balance: f32,
     pub retro_resolution: f32,
-    _pad3: f32,
+    /// Raw-o-mat: date to stamp into the picture as YYMMDD, 0 for none. Filled in per
+    /// picture by effects::date_stamp, never from the adjustments themselves.
+    pub date_stamp: f32,
 
     pub color_calibration: ColorCalibrationSettings,
 
@@ -842,7 +844,7 @@ fn get_global_adjustments_from_json(
             0.0
         },
         retro_resolution: get_val("pixelate", "retroResolution", 1.0, Some(160.0)),
-        _pad3: 0.0,
+        date_stamp: 0.0,
 
         color_calibration: color_cal_settings,
 

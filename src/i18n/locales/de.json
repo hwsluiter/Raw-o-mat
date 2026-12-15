@@ -204,6 +204,8 @@
       "retroPalette": "Retro-Palette oder Raster",
       "retroResolution": "Auflösung (Kästchen)",
       "retroDither": "Raster-Stärke",
+      "dateStamp": "Datumsstempel",
+      "dateStampHint": "Aufnahmedatum unten rechts in orangen Leuchtziffern, wie bei alten Kompaktkameras",
       "retroPalettes": {
         "0": "Aus",
         "1": "Game Boy grün",
@@ -225,7 +227,9 @@
         "17": "Pop-Art-Raster (4 Kacheln)",
         "18": "Glitch",
         "19": "Ölfarbe",
-        "20": "Light Leak"
+        "20": "Light Leak",
+        "21": "Atkinson-Raster schwarzweiß",
+        "22": "Pixel Sorting"
       },
       "motionBlurAngle": "Winkel",
       "motionBlurDepth": "Tiefe",

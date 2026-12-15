@@ -379,6 +379,7 @@ pub async fn generate_uncropped_preview(
         let mut uncropped_adjustments =
             get_all_adjustments_from_json(&adjustments_clone, is_raw, loaded_image.as_shot, render);
         uncropped_adjustments.global.show_clipping = 0;
+        crate::effects::date_stamp::apply(&mut uncropped_adjustments, &adjustments_clone, &path);
         let lut_path = adjustments_clone["lutPath"].as_str();
         let lut = lut_path
             .and_then(|p| crate::adjustments::lut_processing::get_or_load_lut(&state, p).ok());
@@ -490,6 +491,7 @@ pub async fn generate_preview_for_path(
             render,
         );
         all_adjustments.global.show_clipping = 0;
+        crate::effects::date_stamp::apply(&mut all_adjustments, &js_adjustments, &source_path_str);
         let lut_path = js_adjustments["lutPath"].as_str();
         let lut = lut_path
             .and_then(|p| crate::adjustments::lut_processing::get_or_load_lut(&state, p).ok());

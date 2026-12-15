@@ -204,6 +204,8 @@
       "retroPalette": "Retro palette or screen",
       "retroResolution": "Resolution (cells)",
       "retroDither": "Screen strength",
+      "dateStamp": "Date stamp",
+      "dateStampHint": "Capture date bottom right in glowing orange digits, like old compact cameras",
       "retroPalettes": {
         "0": "Off",
         "1": "Game Boy green",
@@ -225,7 +227,9 @@
         "17": "Pop art grid (4 tiles)",
         "18": "Glitch",
         "19": "Oil paint",
-        "20": "Light leak"
+        "20": "Light leak",
+        "21": "Atkinson dithering black and white",
+        "22": "Pixel sorting"
       },
       "motionBlurAngle": "Angle",
       "motionBlurDepth": "Depth",

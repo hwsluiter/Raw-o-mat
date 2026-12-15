@@ -175,6 +175,7 @@ export enum Effect {
   RetroPalette = 'retroPalette',
   RetroResolution = 'retroResolution',
   RetroDither = 'retroDither',
+  DateStamp = 'dateStamp',
   MotionBlurAngle = 'motionBlurAngle',
   MotionBlurDepth = 'motionBlurDepth',
   MotionBlurDepthEnabled = 'motionBlurDepthEnabled',
@@ -381,6 +382,7 @@ export interface Adjustments {
   retroPalette: number;
   retroResolution: number;
   retroDither: number;
+  dateStamp: boolean;
   motionBlurFootage: boolean;
   motionBlurHighlights: number;
   motionBlurLayer: MotionBlurLayer;
@@ -1090,7 +1092,7 @@ export const ADJUSTMENT_GROUPS: Record<string, AdjustmentGroup[]> = {
     },
     {
       label: 'modals.copyPaste.groups.pixelate',
-      keys: [Effect.PixelateAmount, Effect.RetroPalette, Effect.RetroResolution, Effect.RetroDither],
+      keys: [Effect.PixelateAmount, Effect.RetroPalette, Effect.RetroResolution, Effect.RetroDither, Effect.DateStamp],
     },
     {
       label: 'modals.copyPaste.groups.relight',
@@ -1331,6 +1333,7 @@ export const ADJUSTMENT_SECTIONS: Sections = {
     Effect.RetroPalette,
     Effect.RetroResolution,
     Effect.RetroDither,
+    Effect.DateStamp,
   ],
 };
 

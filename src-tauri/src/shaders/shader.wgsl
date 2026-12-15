@@ -112,7 +112,7 @@ struct GlobalAdjustments {
     color_grading_blending: f32,
     color_grading_balance: f32,
     retro_resolution: f32,
-    _pad3: f32,
+    date_stamp: f32,
 
     color_calibration: ColorCalibrationSettings,
 
@@ -2153,6 +2153,70 @@ fn apply_retro_screen(display: vec3<f32>, coord: vec2<u32>, id: u32) -> vec3<f32
     return srgb_display_to_working(mix(srgb, printed, amount));
 }
 
+// Raw-o-mat: date stamp like the data backs of compact cameras, bottom right:
+// 'YY MM DD in glowing orange seven-segment digits. date_stamp holds YYMMDD, 0 is off.
+fn stamp_stroke(p: vec2<f32>, a: vec2<f32>, b: vec2<f32>) -> f32 {
+    let ab = b - a;
+    let t = clamp(dot(p - a, ab) / dot(ab, ab), 0.0, 1.0);
+    return distance(p, a + ab * t);
+}
+
+// Distance to the lit segments of one digit; the digit box is 0.5 wide and 1 high.
+fn stamp_digit(p: vec2<f32>, digit: u32) -> f32 {
+    var lit = array<u32, 10>(0x3fu, 0x06u, 0x5bu, 0x4fu, 0x66u, 0x6du, 0x7du, 0x07u, 0x7fu, 0x6fu);
+    let bits = lit[min(digit, 9u)];
+    let g = 0.07;
+    var d = 1e9;
+    if ((bits & 1u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(g, 0.0), vec2<f32>(0.5 - g, 0.0))); }
+    if ((bits & 2u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(0.5, g), vec2<f32>(0.5, 0.5 - g))); }
+    if ((bits & 4u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(0.5, 0.5 + g), vec2<f32>(0.5, 1.0 - g))); }
+    if ((bits & 8u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(g, 1.0), vec2<f32>(0.5 - g, 1.0))); }
+    if ((bits & 16u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(0.0, 0.5 + g), vec2<f32>(0.0, 1.0 - g))); }
+    if ((bits & 32u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(0.0, g), vec2<f32>(0.0, 0.5 - g))); }
+    if ((bits & 64u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(g, 0.5), vec2<f32>(0.5 - g, 0.5))); }
+    return d;
+}
+
+fn apply_date_stamp(display: vec3<f32>, coord: vec2<u32>) -> vec3<f32> {
+    let stamp = u32(adjustments.global.date_stamp + 0.5);
+    if (stamp == 0u) { return display; }
+    let dims = vec2<f32>(textureDimensions(input_texture));
+    let short_edge = min(dims.x, dims.y);
+    let height = max(short_edge * 0.034, 5.0);
+    let margin = short_edge * 0.06;
+    // apostrophe, two digits, gap, two digits, gap, two digits
+    let advance = 0.74;
+    let gap = 0.42;
+    let lead = 0.34;
+    let total = lead + 5.0 * advance + 0.5 + 2.0 * gap;
+    let origin = vec2<f32>(dims.x - margin - total * height, dims.y - margin - height);
+    var p = (vec2<f32>(coord) + 0.5 - origin) / height;
+    if (p.x < -0.8 || p.x > total + 0.8 || p.y < -0.8 || p.y > 1.8) { return display; }
+    // digits lean a little to the right
+    p.x = p.x - (0.5 - p.y) * 0.1;
+    var pair = array<u32, 3>(stamp / 10000u % 100u, stamp / 100u % 100u, stamp % 100u);
+    var d = stamp_stroke(p, vec2<f32>(0.14, -0.02), vec2<f32>(0.08, 0.2));
+    var x = lead;
+    for (var k = 0u; k < 3u; k = k + 1u) {
+        d = min(d, stamp_digit(p - vec2<f32>(x, 0.0), pair[k] / 10u));
+        d = min(d, stamp_digit(p - vec2<f32>(x + advance, 0.0), pair[k] % 10u));
+        x = x + 2.0 * advance + gap;
+    }
+    let half_width = 0.052;
+    let core = 1.0 - smoothstep(half_width, half_width + 1.2 / height, d);
+    let glow = 0.55 * exp(-d * d / 0.018);
+    let srgb = clamp(working_display_to_srgb(display), vec3<f32>(0.0), vec3<f32>(1.0));
+    let orange = vec3<f32>(1.0, 0.5, 0.08);
+    let lit = 1.0 - (1.0 - srgb) * (1.0 - orange * glow);
+    return srgb_display_to_working(mix(lit, vec3<f32>(1.0, 0.66, 0.2), core));
+}
+
+// Atkinson dithering (21): the pixelate pass has already decided between black and white
+// for every cell and left the verdict in alpha.
+fn apply_atkinson(verdict: f32) -> vec3<f32> {
+    return srgb_display_to_working(vec3<f32>(select(0.0, 1.0, verdict > 0.5)));
+}
+
 fn apply_retro_palette(display: vec3<f32>, coord: vec2<u32>) -> vec3<f32> {
     let id = u32(adjustments.global.retro_palette + 0.5);
     if (id >= 14u && id <= 16u) { return apply_retro_screen(display, coord, id); }
@@ -2580,9 +2644,14 @@ fn main(
         final_rgb += vec3<f32>(grained - luma);
     }
 
-    if (adjustments.global.retro_palette > 0.5) {
+    var final_alpha = original_alpha;
+    if (adjustments.global.retro_palette > 20.5 && adjustments.global.retro_palette < 21.5) {
+        final_rgb = apply_atkinson(original_alpha);
+        final_alpha = 1.0;
+    } else if (adjustments.global.retro_palette > 0.5) {
         final_rgb = apply_retro_palette(final_rgb, absolute_coord);
     }
+    final_rgb = apply_date_stamp(final_rgb, absolute_coord);
 
     final_rgb = output_transform(final_rgb);
 
@@ -2603,5 +2672,5 @@ fn main(
         final_rgb += dither(id.xy) * dither_amount;
     }
 
-    store_output(id.xy, vec4<f32>(clamp(final_rgb, vec3<f32>(0.0), vec3<f32>(adjustments.global.output_peak)), original_alpha));
+    store_output(id.xy, vec4<f32>(clamp(final_rgb, vec3<f32>(0.0), vec3<f32>(adjustments.global.output_peak)), final_alpha));
 }

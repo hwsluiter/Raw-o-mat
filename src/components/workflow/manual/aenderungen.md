@@ -2,6 +2,12 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 15.12.2026, Datumsstempel, Atkinson-Raster, Pixel Sorting
+
+- Drei neue Vorgaben im Ordner **Effekte**: Atkinson-Raster, Pixel Sorting und Datumsstempel.
+- Neuer Schalter **Datumsstempel** im Bereich **Effekte**, Abschnitt **Verpixeln**. Das Datum kommt aus den Aufnahmedaten jedes Bildes.
+- Kapitel [Effekt-Stile](#effekte) um die Abschnitte Atkinson-Raster, Pixel Sorting und Datumsstempel ergänzt.
+
 ## 08.12.2026, Retro-Paletten
 
 - 20 neue Vorgaben im Ordner **Effekte**: Pop-Art-Raster, Glitch, Ölfarbe, Light Leak sowie Game Boy grün und grau, alle sechs CGA-Paletten, EGA mit 16 Farben, Hercules in grün, bernstein und weiß, 1 Bit schwarzweiß, Halbton schwarzweiß und farbig, Röhrenmonitor.

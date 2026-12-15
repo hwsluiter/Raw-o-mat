@@ -88,11 +88,22 @@ fn test_picture() -> Vec<f16> {
 }
 
 fn render(context: &GpuContext, adjustments: serde_json::Value) -> Vec<u8> {
+    render_picture(context, &test_picture(), (WIDTH, HEIGHT), adjustments, 0.0)
+}
+
+// `date_stamp` is the date as effects::date_stamp packs it, 0 for no stamp.
+fn render_picture(
+    context: &GpuContext,
+    picture: &[f16],
+    (w, h): (u32, u32),
+    adjustments: serde_json::Value,
+    date_stamp: f32,
+) -> Vec<u8> {
     let texture = context.device.create_texture(&wgpu::TextureDescriptor {
         label: Some("Retro Check Source"),
         size: wgpu::Extent3d {
-            width: WIDTH,
-            height: HEIGHT,
+            width: w,
+            height: h,
             depth_or_array_layers: 1,
         },
         mip_level_count: 1,
@@ -105,7 +116,6 @@ fn render(context: &GpuContext, adjustments: serde_json::Value) -> Vec<u8> {
             | wgpu::TextureUsages::STORAGE_BINDING,
         view_formats: &[],
     });
-    let picture = test_picture();
     context.queue.write_texture(
         wgpu::TexelCopyTextureInfo {
             texture: &texture,
@@ -113,21 +123,21 @@ fn render(context: &GpuContext, adjustments: serde_json::Value) -> Vec<u8> {
             origin: wgpu::Origin3d::ZERO,
             aspect: wgpu::TextureAspect::All,
         },
-        bytemuck::cast_slice(&picture),
+        bytemuck::cast_slice(picture),
         wgpu::TexelCopyBufferLayout {
             offset: 0,
-            bytes_per_row: Some(WIDTH * 8),
-            rows_per_image: Some(HEIGHT),
+            bytes_per_row: Some(w * 8),
+            rows_per_image: Some(h),
         },
         wgpu::Extent3d {
-            width: WIDTH,
-            height: HEIGHT,
+            width: w,
+            height: h,
             depth_or_array_layers: 1,
         },
     );
     let view = texture.create_view(&Default::default());
-    let processor = GpuProcessor::new(context.clone(), WIDTH, HEIGHT).expect("processor");
-    let guided = processor.build_guided_coeffs(&view, WIDTH, HEIGHT, 0, false, GuidedNeeds::ALL);
+    let processor = GpuProcessor::new(context.clone(), w, h).expect("processor");
+    let guided = processor.build_guided_coeffs(&view, w, h, 0, false, GuidedNeeds::ALL);
     let entry = GpuImageEntry {
         id: 1,
         texture,
@@ -139,18 +149,20 @@ fn render(context: &GpuContext, adjustments: serde_json::Value) -> Vec<u8> {
         is_raw: 0,
         footage: false,
         needs: GuidedNeeds::ALL,
-        width: WIDTH,
-        height: HEIGHT,
+        width: w,
+        height: h,
         transform_key: 1,
         source_identity: 1,
     };
+    let mut gpu_adjustments = get_all_adjustments_from_json(
+        &adjustments,
+        false,
+        AsShot::reference(),
+        RenderOptions::default(),
+    );
+    gpu_adjustments.global.date_stamp = date_stamp;
     let request = RenderRequest {
-        adjustments: get_all_adjustments_from_json(
-            &adjustments,
-            false,
-            AsShot::reference(),
-            RenderOptions::default(),
-        ),
+        adjustments: gpu_adjustments,
         mask_bitmaps: &[],
         mask_cache_key: None,
         lut: None,
@@ -158,7 +170,7 @@ fn render(context: &GpuContext, adjustments: serde_json::Value) -> Vec<u8> {
         hsl_probe: false,
         motion_blur: Default::default(),
     };
-    let mask_view = processor.mask_view(&[], WIDTH, HEIGHT, None);
+    let mask_view = processor.mask_view(&[], w, h, None);
     let pixelated = processor
         .pixelated(&entry, &request, &mask_view)
         .expect("pixelate pass");
@@ -172,7 +184,7 @@ fn render(context: &GpuContext, adjustments: serde_json::Value) -> Vec<u8> {
             RenderOutputPrecision::EightBit,
         )
         .expect("render");
-    assert_eq!((width, height), (WIDTH, HEIGHT));
+    assert_eq!((width, height), (w, h));
     match pixels {
         RenderedPixels::U8(data) => data,
         RenderedPixels::U16(_) => panic!("expected 8 bit output"),
@@ -307,4 +319,254 @@ fn retro_palettes_render_flat_cells_in_palette_colours() {
         }
     }
     assert!(colours.len() > 200, "{} colours", colours.len());
+}
+
+fn dump(name: &str, size: (u32, u32), data: &[u8]) {
+    if let Ok(dir) = std::env::var("RETRO_CHECK_DUMP") {
+        image::RgbaImage::from_raw(size.0, size.1, data.to_vec())
+            .unwrap()
+            .save(format!("{dir}/{name}.png"))
+            .unwrap();
+    }
+}
+
+fn luma(pixel: [u8; 3]) -> f32 {
+    (0.299 * pixel[0] as f32 + 0.587 * pixel[1] as f32 + 0.114 * pixel[2] as f32) / 255.0
+}
+
+#[test]
+fn atkinson_dithers_to_black_and_white_and_keeps_the_brightness() {
+    let Some(context) = context() else {
+        println!("skipped, no GPU adapter");
+        return;
+    };
+    let plain = render(&context, serde_json::json!({ "retroPalette": 0 }));
+    // 160 cells on 640 pixels: cells of 4 pixels, several dither blocks side by side.
+    let data = render(
+        &context,
+        serde_json::json!({ "retroPalette": 21, "retroResolution": 160, "retroDither": 100 }),
+    );
+    dump("retro-21", (WIDTH, HEIGHT), &data);
+    let cell = 4;
+    let (mut white, mut ragged) = (0u32, 0u32);
+    let cells = (WIDTH / cell) * (HEIGHT / cell);
+    for cy in 0..HEIGHT / cell {
+        for cx in 0..WIDTH / cell {
+            let first = pixel(&data, cx * cell, cy * cell);
+            let is_white = near(first, [255, 255, 255]);
+            assert!(
+                is_white || near(first, [0, 0, 0]),
+                "{first:?} is neither black nor white"
+            );
+            if is_white {
+                white += 1;
+            }
+            let flat = (0..cell)
+                .flat_map(|dy| (0..cell).map(move |dx| (dx, dy)))
+                .all(|(dx, dy)| near(pixel(&data, cx * cell + dx, cy * cell + dy), first));
+            if !flat {
+                ragged += 1;
+            }
+        }
+    }
+    assert_eq!(ragged, 0, "cells must be flat");
+    // Error diffusion keeps the brightness of every stretch of the picture: compare the
+    // share of white cells with the mean brightness of the plain picture, band by band
+    // from the dark top to the light bottom.
+    let bands = 5;
+    for band in 0..bands {
+        let rows = band * HEIGHT / bands..(band + 1) * HEIGHT / bands;
+        let (mut plain_sum, mut dither_sum, mut count) = (0.0, 0.0, 0.0);
+        for y in rows {
+            for x in 0..WIDTH {
+                plain_sum += luma(pixel(&plain, x, y));
+                dither_sum += luma(pixel(&data, x, y));
+                count += 1.0;
+            }
+        }
+        let (plain_mean, dither_mean) = (plain_sum / count, dither_sum / count);
+        println!("atkinson band {band}: picture {plain_mean:.3}, dithered {dither_mean:.3}");
+        assert!(
+            (plain_mean - dither_mean).abs() < 0.12,
+            "band {band}: picture {plain_mean}, dithered {dither_mean}"
+        );
+    }
+    println!("atkinson: {white} of {cells} cells white");
+
+    // Without diffusion it is a plain threshold: far fewer changes between neighbours.
+    let hard = render(
+        &context,
+        serde_json::json!({ "retroPalette": 21, "retroResolution": 160, "retroDither": 0 }),
+    );
+    let flips = |data: &[u8]| {
+        (0..HEIGHT / cell)
+            .flat_map(|cy| (1..WIDTH / cell).map(move |cx| (cx, cy)))
+            .filter(|(cx, cy)| {
+                pixel(data, cx * cell, cy * cell) != pixel(data, (cx - 1) * cell, cy * cell)
+            })
+            .count()
+    };
+    assert!(flips(&data) > flips(&hard) * 3);
+}
+
+#[test]
+fn pixel_sorting_orders_bright_runs_and_leaves_dark_pixels() {
+    let Some(context) = context() else {
+        println!("skipped, no GPU adapter");
+        return;
+    };
+    let plain = render(&context, serde_json::json!({ "retroPalette": 0 }));
+    let data = render(
+        &context,
+        serde_json::json!({ "retroPalette": 22, "retroDither": 60 }),
+    );
+    dump("retro-22", (WIDTH, HEIGHT), &data);
+    let (mut changed, mut dark, mut dark_changed) = (0, 0, 0);
+    let (mut rises, mut falls) = (0u32, 0u32);
+    for y in 0..HEIGHT {
+        for x in 0..WIDTH {
+            let before = pixel(&plain, x, y);
+            let after = pixel(&data, x, y);
+            let moved = !near(before, after);
+            if moved {
+                changed += 1;
+            }
+            if luma(before) < 0.15 {
+                dark += 1;
+                if moved {
+                    dark_changed += 1;
+                }
+            }
+            if x > 0 && moved {
+                let step = luma(after) - luma(pixel(&data, x - 1, y));
+                if step > 0.004 {
+                    rises += 1;
+                } else if step < -0.004 {
+                    falls += 1;
+                }
+            }
+        }
+    }
+    println!(
+        "pixel sorting: {changed} pixels changed, {dark_changed} of {dark} dark ones, \
+         {rises} steps up, {falls} steps down"
+    );
+    assert!(changed > (WIDTH * HEIGHT) as usize / 20);
+    assert!(dark > 1000 && dark_changed * 50 <= dark);
+    // Inside a sorted run the brightness climbs from left to right.
+    assert!(rises > falls * 4, "{rises} up, {falls} down");
+}
+
+#[test]
+fn date_stamp_draws_orange_digits_bottom_right_only() {
+    let Some(context) = context() else {
+        println!("skipped, no GPU adapter");
+        return;
+    };
+    let picture = test_picture();
+    let size = (WIDTH, HEIGHT);
+    let adjustments = serde_json::json!({ "exposure": -2.0 });
+    let plain = render_picture(&context, &picture, size, adjustments.clone(), 0.0);
+    let date = crate::effects::date_stamp::encode(1998, 12, 25);
+    let stamped = render_picture(&context, &picture, size, adjustments.clone(), date);
+    dump("stamp-981225", size, &stamped);
+    let other = render_picture(
+        &context,
+        &picture,
+        size,
+        adjustments,
+        crate::effects::date_stamp::encode(2026, 6, 3),
+    );
+    dump("stamp-260603", size, &other);
+    let (mut outside, mut orange, mut differing) = (0, 0, 0);
+    for y in 0..HEIGHT {
+        for x in 0..WIDTH {
+            let [r, g, b] = pixel(&stamped, x, y);
+            let changed = !near(pixel(&plain, x, y), [r, g, b]);
+            let corner = x > WIDTH * 6 / 10 && y > HEIGHT * 8 / 10;
+            if changed && !corner {
+                outside += 1;
+            }
+            if corner && r > 230 && (120..=200).contains(&g) && b < 110 {
+                orange += 1;
+            }
+            if pixel(&other, x, y) != [r, g, b] {
+                differing += 1;
+            }
+        }
+    }
+    println!("date stamp: {orange} orange pixels, {outside} changes outside the corner");
+    assert_eq!(outside, 0);
+    assert!(orange > 60, "{orange} orange pixels");
+    // Another date lights other segments.
+    assert!(differing > 30);
+}
+
+// Not a check: with RETRO_CHECK_PHOTO=<picture file> and RETRO_CHECK_DUMP=<folder> this
+// renders the photo with the new effects, to look at them without the app.
+#[test]
+fn effect_demo_pictures() {
+    let (Ok(photo_path), Ok(_)) = (
+        std::env::var("RETRO_CHECK_PHOTO"),
+        std::env::var("RETRO_CHECK_DUMP"),
+    ) else {
+        return;
+    };
+    let Some(context) = context() else {
+        println!("skipped, no GPU adapter");
+        return;
+    };
+    let photo = image::open(&photo_path).expect("photo").to_rgba8();
+    let size = photo.dimensions();
+    let picture: Vec<f16> = photo
+        .as_raw()
+        .iter()
+        .map(|value| f16::from_f32(*value as f32 / 255.0))
+        .collect();
+    // The stamp takes the capture date of RETRO_CHECK_DATE_FROM (the original file, if the
+    // photo is a scaled copy without metadata), else of the photo itself.
+    let dated = std::env::var("RETRO_CHECK_DATE_FROM").unwrap_or_else(|_| photo_path.clone());
+    let mut stamped = crate::render::uniforms::AllAdjustments::default();
+    crate::effects::date_stamp::apply(
+        &mut stamped,
+        &serde_json::json!({ "dateStamp": true }),
+        &dated,
+    );
+    let date = stamped.global.date_stamp;
+    println!("date stamp value: {date}");
+    let looks = [
+        ("demo-original", serde_json::json!({}), 0.0),
+        ("demo-datumsstempel", serde_json::json!({}), date),
+        (
+            "demo-atkinson-320",
+            serde_json::json!({ "retroPalette": 21, "retroResolution": 320, "retroDither": 100 }),
+            0.0,
+        ),
+        (
+            "demo-atkinson-720",
+            serde_json::json!({ "retroPalette": 21, "retroResolution": 720, "retroDither": 100 }),
+            0.0,
+        ),
+        (
+            "demo-pixel-sorting-55",
+            serde_json::json!({ "retroPalette": 22, "retroDither": 55 }),
+            0.0,
+        ),
+        (
+            "demo-pixel-sorting-85",
+            serde_json::json!({ "retroPalette": 22, "retroDither": 85 }),
+            0.0,
+        ),
+        (
+            "demo-light-leak-datumsstempel",
+            serde_json::json!({ "retroPalette": 20, "retroDither": 60 }),
+            date,
+        ),
+    ];
+    for (name, adjustments, stamp) in looks {
+        let started = std::time::Instant::now();
+        let data = render_picture(&context, &picture, size, adjustments, stamp);
+        println!("{name}: {:?}", started.elapsed());
+        dump(name, size, &data);
+    }
 }

@@ -16,15 +16,31 @@ struct Params {
     global: [f32; 4],
     cells: [[f32; 4]; CELL_GROUPS],
     phases: [[f32; 4]; PHASE_GROUPS],
+    /// Raw-o-mat: exposure gain, 1 for raw (linear) data, Atkinson cell edge, contrast.
+    extra: [f32; 4],
 }
+
+/// Atkinson dithering: one invocation works through a block of this many cells per edge.
+/// Must match AT_BLOCK in pixelate.wgsl.
+const ATKINSON_BLOCK: u32 = 32;
+const ATKINSON: u32 = 21;
+const PIXEL_SORT: u32 = 22;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Pixelation {
     global: f32,
     global_phase: [f32; 2],
-    /// Raw-o-mat: 17 pop art tiles, 18 glitch, 19 oil paint; 0 for none.
+    /// Raw-o-mat: 17 pop art tiles, 18 glitch, 19 oil paint, 21 Atkinson dithering,
+    /// 22 pixel sorting; 0 for none.
     effect: u32,
     effect_strength: f32,
+    /// Exposure as a factor and whether the data is linear, so that Atkinson and pixel
+    /// sorting can judge brightness roughly as the developed picture will show it.
+    gain: f32,
+    contrast: f32,
+    linear: bool,
+    /// Edge of one Atkinson cell in pixels.
+    dither_cell: f32,
     cells: [f32; MAX_MASKS],
     phases: [[f32; 2]; MAX_MASKS],
     count: u32,
@@ -47,7 +63,8 @@ fn phase(amount: f32) -> [f32; 2] {
 /// the raster in the develop shader land on the same grid. 1.0 means no mosaic.
 pub fn retro_cell(adjustments: &AllAdjustments, size: (u32, u32)) -> f32 {
     let global = &adjustments.global;
-    if global.retro_palette < 0.5 || global.retro_palette > 16.5 {
+    let palette = global.retro_palette.round() as u32;
+    if !(1..=16).contains(&palette) && palette != ATKINSON {
         return 1.0;
     }
     let long_edge = size.0.max(size.1) as f32;
@@ -76,12 +93,15 @@ impl Pixelation {
         let retro = retro_cell(adjustments, size);
         let palette = adjustments.global.retro_palette.round() as u32;
         let retro_active = palette >= 1;
-        let effect = if (17..=19).contains(&palette) {
+        let effect = if matches!(palette, 17..=19 | ATKINSON | PIXEL_SORT) {
             palette
         } else {
             0
         };
-        let (global, global_phase) = if retro_active {
+        let (global, global_phase) = if effect == ATKINSON {
+            // The dither pass lays out its own cells.
+            (0.0, [0.0, 0.0])
+        } else if retro_active {
             (if retro >= MIN_CELL { retro } else { 0.0 }, [0.0, 0.0])
         } else {
             (
@@ -94,6 +114,10 @@ impl Pixelation {
             global_phase,
             effect,
             effect_strength: adjustments.global.retro_dither,
+            gain: adjustments.global.exposure.clamp(-8.0, 8.0).exp2(),
+            contrast: adjustments.global.contrast.clamp(-1.0, 1.0),
+            linear: adjustments.global.is_raw_image == 1,
+            dither_cell: retro,
             cells,
             phases,
             count,
@@ -104,6 +128,10 @@ impl Pixelation {
         let mut hasher = DefaultHasher::new();
         (input_id, mask_key, self.global.to_bits(), self.count).hash(&mut hasher);
         (self.effect, self.effect_strength.to_bits()).hash(&mut hasher);
+        if matches!(self.effect, ATKINSON | PIXEL_SORT) {
+            (self.gain.to_bits(), self.contrast.to_bits(), self.linear).hash(&mut hasher);
+            self.dither_cell.to_bits().hash(&mut hasher);
+        }
         self.global_phase
             .iter()
             .for_each(|phase| phase.to_bits().hash(&mut hasher));
@@ -147,14 +175,50 @@ impl Pixelation {
             ],
             cells,
             phases,
+            extra: [
+                self.gain,
+                if self.linear { 1.0 } else { 0.0 },
+                self.dither_cell,
+                self.contrast,
+            ],
         };
+        // Atkinson: a first pass walks the cells block by block and leaves, per cell, the
+        // mean colour and the verdict black or white, which the develop shader paints.
+        let dithered = (self.effect == ATKINSON).then(|| {
+            let cell = self.dither_cell.max(1.0) as u32;
+            let cells = (size.0.div_ceil(cell), size.1.div_ceil(cell));
+            let map = enc.texture("Atkinson Cells", cells, IMAGE_FORMAT);
+            let mut dither_params = params;
+            dither_params.grid = Grid::new(cells).with_src(size);
+            dither_params.grid.eps = self.effect_strength;
+            enc.run(
+                Group::Pixelate,
+                "px_atkinson",
+                &dither_params,
+                cells,
+                &[source],
+                Out::F16(&map.view),
+                Bind {
+                    groups: Some((
+                        cells.0.div_ceil(ATKINSON_BLOCK),
+                        cells.1.div_ceil(ATKINSON_BLOCK),
+                    )),
+                    ..Default::default()
+                },
+            );
+            map
+        });
+        let mut inputs = vec![source];
+        if let Some(map) = &dithered {
+            inputs.push(&map.view);
+        }
         let output = enc.texture("Pixelate", size, IMAGE_FORMAT);
         enc.run(
             Group::Pixelate,
             "px_apply",
             &params,
             size,
-            &[source],
+            &inputs,
             Out::F16(&output.view),
             Bind {
                 layers: Some(masks),
@@ -214,5 +278,19 @@ mod tests {
         );
         let leak = Pixelation::new(&adjustments(20.0, 160.0, 0.0), (1600, 1067), 0);
         assert!(leak.is_none());
+
+        // Atkinson keeps the cell size of the resolution slider but no mosaic of its own;
+        // pixel sorting works on single pixels.
+        let atkinson = Pixelation::new(&adjustments(21.0, 160.0, 0.0), (1600, 1067), 0).unwrap();
+        assert_eq!(
+            (atkinson.global, atkinson.effect, atkinson.dither_cell),
+            (0.0, 21, 10.0)
+        );
+        let sort = Pixelation::new(&adjustments(22.0, 160.0, 0.0), (1600, 1067), 0).unwrap();
+        assert_eq!((sort.global, sort.effect, sort.dither_cell), (0.0, 22, 1.0));
+        let mut brighter = adjustments(21.0, 160.0, 0.0);
+        brighter.global.exposure = 1.0;
+        let brighter = Pixelation::new(&brighter, (1600, 1067), 0).unwrap();
+        assert_ne!(atkinson.cache_key(1, 1), brighter.cache_key(1, 1));
     }
 }

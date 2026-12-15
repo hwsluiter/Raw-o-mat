@@ -142,7 +142,10 @@ impl Group {
                     "lt_flare",
                 ],
             ),
-            Group::Pixelate => (include_str!("../../shaders/pixelate.wgsl"), &["px_apply"]),
+            Group::Pixelate => (
+                include_str!("../../shaders/pixelate.wgsl"),
+                &["px_apply", "px_atkinson"],
+            ),
             Group::Video => (
                 concat!(
                     include_str!("../../shaders/video.wgsl"),

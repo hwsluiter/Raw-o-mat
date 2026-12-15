@@ -1,3 +1,4 @@
+pub mod date_stamp;
 pub mod fog;
 pub mod lens_blur;
 pub mod light;

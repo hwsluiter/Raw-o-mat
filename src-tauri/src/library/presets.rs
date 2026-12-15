@@ -720,14 +720,18 @@ mod builtin_preset_tests {
         let PresetItem::Folder(folder) = waiting.last().unwrap() else {
             panic!("expected folder");
         };
-        assert_eq!(folder.children.len(), 20);
+        assert_eq!(folder.children.len(), 23);
         let mut palettes: Vec<i64> = folder
             .children
             .iter()
-            .map(|child| child.adjustments["retroPalette"].as_i64().unwrap())
+            .filter_map(|child| child.adjustments["retroPalette"].as_i64())
             .collect();
         palettes.sort();
-        assert_eq!(palettes, (1..=20).collect::<Vec<i64>>());
+        assert_eq!(palettes, (1..=22).collect::<Vec<i64>>());
+        // The date stamp is a switch of its own, so it combines with any other look.
+        let stamp = folder.children.last().unwrap();
+        assert_eq!(stamp.adjustments["dateStamp"].as_bool(), Some(true));
+        assert!(stamp.adjustments.get("retroPalette").is_none());
         let PresetItem::Folder(first) = &waiting[0] else {
             panic!("expected folder");
         };

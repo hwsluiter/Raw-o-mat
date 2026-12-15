@@ -115,6 +115,7 @@ fn process_image_for_export_pipeline(
             let mut all_adjustments =
                 get_all_adjustments_from_json(js_adjustments, is_raw, as_shot(path), *render);
             all_adjustments.global.show_clipping = 0;
+            crate::effects::date_stamp::apply(&mut all_adjustments, js_adjustments, path);
 
             process_and_get_dynamic_image_with_precision(
                 context,

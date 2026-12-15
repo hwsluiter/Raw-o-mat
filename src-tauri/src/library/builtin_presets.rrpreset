@@ -1026,6 +1026,41 @@
               "retroDither": 60,
               "pixelateAmount": 0
             }
+          },
+          {
+            "id": "raw-o-mat-effekt-atkinson",
+            "name": "Atkinson-Raster",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 21,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-pixel-sorting",
+            "name": "Pixel Sorting",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 22,
+              "retroDither": 55,
+              "pixelateAmount": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-datumsstempel",
+            "name": "Datumsstempel",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "dateStamp": true
+            }
           }
         ]
       }

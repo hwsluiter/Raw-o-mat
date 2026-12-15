@@ -140,6 +140,8 @@ const RETRO_PALETTES = [
   { value: 18, label: 'adjustments.effects.retroPalettes.18' },
   { value: 19, label: 'adjustments.effects.retroPalettes.19' },
   { value: 20, label: 'adjustments.effects.retroPalettes.20' },
+  { value: 21, label: 'adjustments.effects.retroPalettes.21' },
+  { value: 22, label: 'adjustments.effects.retroPalettes.22' },
 ] as const;
 
 const ProgressRing = ({ progress }: { progress: number }) => (
@@ -780,7 +782,7 @@ function EffectsPanel({
               />
               {retroPalette > 0 && (
                 <>
-                  {retroPalette <= 16 && (
+                  {(retroPalette <= 16 || retroPalette === 21) && (
                     <Slider
                       resetKey="retroResolution"
                       label={t('adjustments.effects.retroResolution')}
@@ -810,6 +812,12 @@ function EffectsPanel({
                   />
                 </>
               )}
+              <Switch
+                label={t('adjustments.effects.dateStamp')}
+                checked={!!globalAdjustments.dateStamp}
+                tooltip={t('adjustments.effects.dateStampHint')}
+                onChange={(enabled: boolean) => handleAdjustmentChange(Effect.DateStamp, enabled)}
+              />
             </div>
           )}
         </AdjustmentSubSection>

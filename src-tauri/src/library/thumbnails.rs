@@ -553,11 +553,16 @@ fn generate_thumbnail_data_with_metadata(
         )
         .bitmaps;
 
-        let gpu_adjustments = get_all_adjustments_from_json(
+        let mut gpu_adjustments = get_all_adjustments_from_json(
             &meta.adjustments,
             is_raw,
             as_shot(&source_path_str),
             resolve_render_options(settings, is_raw),
+        );
+        crate::effects::date_stamp::apply(
+            &mut gpu_adjustments,
+            &meta.adjustments,
+            &source_path_str,
         );
         let lut_path = meta.adjustments["lutPath"].as_str();
         let lut = lut_path
