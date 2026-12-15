@@ -2,6 +2,12 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 15.12.2026, Malstil nach Vorlage
+
+- Neuer Abschnitt **Malstil nach Vorlage** im Bereich **Effekte**: Ein KI-Modell auf deinem Rechner malt das Foto mit den Pinselstrichen eines Vorlagenbildes. Regler: Stärke, Farben Gemälde ↔ Foto, Strichgröße, Ausschnittgröße, Motivtreue.
+- Die Modelldatei (rund 93 MB) lädt Raw-o-mat beim ersten Benutzen herunter.
+- Neues Kapitel: [Malstil nach Vorlage](#malstil).
+
 ## 09.12.2026, Rezeptbuch im Programm
 
 - **Rückgängig**: Schnelle Änderungen an einem Regler werden weiter zu einem Schritt zusammengefasst. Ein anderer Regler beginnt jetzt aber immer einen neuen Schritt.
