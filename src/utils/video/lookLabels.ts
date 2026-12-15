@@ -87,6 +87,7 @@ const LABELS: Record<string, Array<ParseKeys>> = {
   retroPalette: ['adjustments.effects.retroPalette'],
   retroResolution: ['adjustments.effects.retroResolution'],
   retroDither: ['adjustments.effects.retroDither'],
+  dateStamp: ['adjustments.effects.dateStamp'],
   motionBlurAmount: ['adjustments.effects.motionBlur'],
   motionBlurAngle: ['adjustments.effects.motionBlur', 'adjustments.effects.motionBlurAngle'],
   motionBlurHighlights: ['adjustments.effects.motionBlur', 'adjustments.effects.motionBlurHighlights'],

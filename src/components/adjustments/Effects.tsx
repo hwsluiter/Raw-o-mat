@@ -140,6 +140,8 @@ const RETRO_PALETTES = [
   { value: 18, label: 'adjustments.effects.retroPalettes.18' },
   { value: 19, label: 'adjustments.effects.retroPalettes.19' },
   { value: 20, label: 'adjustments.effects.retroPalettes.20' },
+  { value: 21, label: 'adjustments.effects.retroPalettes.21' },
+  { value: 22, label: 'adjustments.effects.retroPalettes.22' },
 ] as const;
 
 const ProgressRing = ({ progress }: { progress: number }) => (
@@ -519,7 +521,10 @@ function EffectsPanel({
   const shutterScope = useShutterScope();
   const offersShutter = !!shutterScope && !isForMask;
   const globalAdjustments = adjustments as Partial<Adjustments>;
-  const retroPalette = globalAdjustments.retroPalette ?? 0;
+  // Palettes 1 to 13 with the Atkinson raster are stored as 101 to 113.
+  const storedRetroPalette = globalAdjustments.retroPalette ?? 0;
+  const retroAtkinson = storedRetroPalette > 100;
+  const retroPalette = retroAtkinson ? storedRetroPalette - 100 : storedRetroPalette;
   const blurUntouched =
     offersShutter &&
     (adjustments.motionBlurType ?? 'linear') === 'linear' &&
@@ -776,7 +781,12 @@ function EffectsPanel({
               <Dropdown<number>
                 options={RETRO_PALETTES.map((palette) => ({ label: t(palette.label), value: palette.value as number }))}
                 value={retroPalette}
-                onChange={(value) => handleAdjustmentChange(Effect.RetroPalette, value)}
+                onChange={(value) =>
+                  handleAdjustmentChange(
+                    Effect.RetroPalette,
+                    retroAtkinson && value >= 1 && value <= 13 ? value + 100 : value,
+                  )
+                }
               />
               {retroPalette > 0 && (
                 <>
@@ -796,6 +806,15 @@ function EffectsPanel({
                       fillOrigin="min"
                     />
                   )}
+                  {retroPalette <= 13 && (
+                    <Switch
+                      label={t('adjustments.effects.retroRaster')}
+                      checked={retroAtkinson}
+                      onChange={(on: boolean) =>
+                        handleAdjustmentChange(Effect.RetroPalette, retroPalette + (on ? 100 : 0))
+                      }
+                    />
+                  )}
                   <Slider
                     resetKey="retroDither"
                     label={t('adjustments.effects.retroDither')}
@@ -810,6 +829,11 @@ function EffectsPanel({
                   />
                 </>
               )}
+              <Switch
+                label={t('adjustments.effects.dateStamp')}
+                checked={(globalAdjustments.dateStamp ?? 0) === 1}
+                onChange={(on: boolean) => handleAdjustmentChange(Effect.DateStamp, on ? 1 : 0)}
+              />
             </div>
           )}
         </AdjustmentSubSection>

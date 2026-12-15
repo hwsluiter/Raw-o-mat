@@ -1026,6 +1026,94 @@
               "retroDither": 60,
               "pixelateAmount": 0
             }
+          },
+          {
+            "id": "raw-o-mat-effekt-atkinson-1-bit",
+            "name": "Atkinson schwarzweiß",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 113,
+              "retroResolution": 400,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-atkinson-game-boy",
+            "name": "Atkinson Game Boy",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 101,
+              "retroResolution": 160,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-atkinson-ega",
+            "name": "Atkinson EGA",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 109,
+              "retroResolution": 320,
+              "retroDither": 100,
+              "pixelateAmount": 0,
+              "grainAmount": 0,
+              "lutPath": null,
+              "lutName": null,
+              "lutData": null,
+              "lutSize": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-pixel-sorting-waagerecht",
+            "name": "Pixel Sorting waagerecht",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 21,
+              "retroDither": 70,
+              "pixelateAmount": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-pixel-sorting-senkrecht",
+            "name": "Pixel Sorting senkrecht",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "retroPalette": 22,
+              "retroDither": 70,
+              "pixelateAmount": 0
+            }
+          },
+          {
+            "id": "raw-o-mat-effekt-datumsstempel",
+            "name": "Datumsstempel",
+            "presetType": "tool",
+            "includeMasks": false,
+            "includeCropTransform": false,
+            "adjustments": {
+              "dateStamp": 1
+            }
           }
         ]
       }

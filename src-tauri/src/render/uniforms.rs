@@ -154,7 +154,9 @@ pub struct GlobalAdjustments {
     pub color_grading_blending: f32,
     pub color_grading_balance: f32,
     pub retro_resolution: f32,
-    _pad3: f32,
+    /// Raw-o-mat: date stamp. 1.0 from the settings means "wanted"; the caller that knows
+    /// the file swaps it for the capture date as year (two digits) * 10000 + month * 100 + day.
+    pub date_stamp: f32,
 
     pub color_calibration: ColorCalibrationSettings,
 
@@ -842,7 +844,11 @@ fn get_global_adjustments_from_json(
             0.0
         },
         retro_resolution: get_val("pixelate", "retroResolution", 1.0, Some(160.0)),
-        _pad3: 0.0,
+        date_stamp: if get_val("pixelate", "dateStamp", 1.0, None) > 0.5 {
+            1.0
+        } else {
+            0.0
+        },
 
         color_calibration: color_cal_settings,
 
@@ -860,6 +866,8 @@ fn get_global_adjustments_from_json(
         green_curve_count: green_points.len() as u32,
         blue_curve_count: blue_points.len() as u32,
         pixelate: get_val("pixelate", "pixelateAmount", 1.0, None),
+        // Palettes 1 to 13 with the Atkinson raster come as 101 to 113: the develop shader
+        // leaves those alone, the picture pass on the CPU picks the colours.
         retro_palette: get_val("pixelate", "retroPalette", 1.0, None).round(),
         retro_cell: 1.0,
         retro_dither: get_val("pixelate", "retroDither", 100.0, Some(100.0)).clamp(0.0, 1.0),

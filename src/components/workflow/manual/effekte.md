@@ -53,7 +53,7 @@ Diese Vorgaben stehen im selben Ordner. Sie zerlegen das Bild in grobe Kästchen
 
 Feiner einstellen kannst du das bei den Reglern im Bereich **Effekte**, Abschnitt **Verpixeln**:
 
-- **Retro-Palette oder Raster**: Auswahl der Palette oder des Rasters, **Aus** schaltet den Effekt ab.
+- **Retro-Palette oder Raster**: Auswahl der Palette, des Rasters oder des Bild-Effekts, **Aus** schaltet den Effekt ab.
 - **Auflösung (Kästchen)**: Zahl der Kästchen an der langen Bildkante, 40 bis 720. Kleine Werte geben grobe Klötze, große ein feines Raster. Das Ergebnis sieht in der Vorschau und im exportierten Bild gleich grob aus, egal wie groß du exportierst.
 - **Raster-Stärke**: Bei den Paletten die Stärke des Punktrasters, bei 0 gibt es nur harte Flächen. Bei Halbton und Röhrenmonitor mischt der Regler den Effekt mit dem verpixelten Bild.
 
@@ -63,13 +63,62 @@ Hinweise dazu:
 - Die Vorgaben schalten Körnung und eine gewählte LUT ab, weil beides das Raster stört. Schärfe und Klarheit lässt du am besten auf 0, sonst fransen die Kästchen an Kanten leicht aus.
 - Kontrast und Belichtung wirken vor der Palette. Mit ihnen steuerst du, welche Flächen welche Farbe bekommen.
 - Der Regler **Stärke** an der Vorgabe ist hier nicht sinnvoll, weil sich Paletten nicht mischen lassen. Zum Entfernen die Retro-Palette auf **Aus** stellen.
-- Bei Pop-Art-Raster, Glitch, Ölfarbe und Light Leak gibt es keine Kästchen, der Regler Auflösung ist dort ausgeblendet. **Raster-Stärke** regelt die Stärke des Effekts: bei Glitch den Versatz, bei Ölfarbe die Pinselgröße, bei Light Leak die Helligkeit.
+- Bei Pop-Art-Raster, Glitch, Ölfarbe, Light Leak und Pixel Sorting gibt es keine Kästchen, der Regler Auflösung ist dort ausgeblendet. **Raster-Stärke** regelt die Stärke des Effekts: bei Glitch den Versatz, bei Ölfarbe die Pinselgröße, bei Light Leak die Helligkeit.
 - Glitch verschiebt immer dieselben Zeilen, das Muster ist nicht zufällig. So sieht der Export genauso aus wie die Vorschau.
 - Light Leak kommt immer von links. Für eine andere Seite das Bild vorher drehen oder spiegeln.
 - Die Halbton-Punkte stehen in einem geraden Gitter, nicht im gedrehten Winkel wie im echten Druck. Der Röhrenmonitor wird im Export sehr dunkel, wenn die Kästchen kleiner als drei Bildpunkte werden. Nimm dann eine kleinere Auflösung.
 - Die echten Geräte hatten andere Seitenverhältnisse und nicht quadratische Bildpunkte (Game Boy 160 × 144, CGA 320 × 200, Hercules 720 × 348). Raw-o-mat behält dein Bildformat und nimmt quadratische Kästchen.
 - Die Farbwerte sind die üblichen Tabellenwerte für diese Geräte. Die Grüntöne des Game Boy und die Monitorfarben von Hercules sind Näherungen, echte Geräte fielen unterschiedlich aus.
 - Noch nicht auf deinem Rechner erprobt: Dieser Teil wurde bisher nur rechnerisch geprüft.
+
+## Atkinson-Raster
+
+Das Atkinson-Raster ist eine zweite Art, Zwischentöne mit wenigen Farben darzustellen. Bekannt ist es von den ersten Macintosh-Rechnern. Statt eines regelmäßigen Punktmusters verteilt es den Fehler jedes Kästchens auf seine Nachbarn. Das ergibt ein unregelmäßiges, organisches Korn mit hartem Kontrast: Sehr helle Flächen werden ganz weiß, sehr dunkle ganz schwarz.
+
+| Vorgabe | Palette | Kästchen an der langen Kante |
+|---|---|---|
+| Atkinson schwarzweiß | Reines Schwarz und Weiß | 400 |
+| Atkinson Game Boy | 4 Grüntöne des ersten Game Boy | 160 |
+| Atkinson EGA | Die 16 Standardfarben der EGA-Karte | 320 |
+
+Du kannst das Atkinson-Raster mit jeder Palette von Game Boy bis 1 Bit verbinden: Im Abschnitt **Verpixeln** die Palette wählen und den Schalter **Atkinson-Raster (Fehlerverteilung)** einschalten. Bei Halbton, Röhrenmonitor und den Bild-Effekten gibt es den Schalter nicht.
+
+- **Raster-Stärke** regelt, wie viel Fehler weitergegeben wird. Bei 0 bleiben nur harte Flächen.
+- **Auflösung (Kästchen)** wirkt wie bei den anderen Paletten.
+- Eine Vorgabe ohne Atkinson (zum Beispiel Game Boy grün) schaltet das Atkinson-Raster wieder ab.
+
+## Pixel Sorting
+
+Pixel Sorting ist ein Glitch-Effekt: In jeder Bildzeile werden zusammenhängende helle Strecken nach Helligkeit sortiert, von dunkel nach hell. Aus Himmel, Lichtern und hellen Flächen werden lange Farbstreifen, dunkle Bildteile bleiben stehen.
+
+| Vorgabe | Wirkung |
+|---|---|
+| Pixel Sorting waagerecht | Streifen laufen nach rechts, innerhalb der Zeilen |
+| Pixel Sorting senkrecht | Streifen laufen nach unten, innerhalb der Spalten |
+
+- **Raster-Stärke** legt die Helligkeitsschwelle fest. Kleine Werte sortieren nur die hellsten Stellen, große fast das ganze Bild. Die Vorgaben stehen auf 70.
+- Belichtung und Kontrast wirken vor dem Sortieren. Mit ihnen steuerst du, welche Bildteile über der Schwelle liegen.
+- Es geht kein Bildpunkt verloren, sie wechseln nur ihren Platz in der Zeile oder Spalte.
+- Für Streifen nach links oder nach oben das Bild vorher spiegeln.
+
+## Datumsstempel
+
+Der Datumsstempel setzt das Aufnahmedatum unten rechts ins Bild, in leuchtend orangen Segmentziffern wie bei alten Kompaktkameras. Die Reihenfolge ist Tag, Monat, Jahr, zum Beispiel `15 12 '26`. Eine führende Null bei Tag und Monat bleibt dunkel, wie bei den alten Kameras.
+
+- Einschalten: Vorgabe **Datumsstempel** im Ordner Effekte, oder der Schalter **Datumsstempel (Aufnahmedatum)** im Bereich **Effekte**, Abschnitt **Verpixeln**.
+- Das Datum kommt aus den Aufnahmedaten der Datei (EXIF). Hat ein Bild kein Aufnahmedatum, erscheint kein Stempel.
+- Der Stempel lässt sich mit jedem Bildstil und jedem anderen Effekt verbinden. Die Vorgabe ändert sonst nichts am Bild.
+- Wendest du die Vorgabe auf mehrere Bilder an, bekommt jedes sein eigenes Datum.
+- Größe und Platz sind fest: etwa ein Fünfundzwanzigstel der kurzen Bildkante hoch, unten rechts. Beim Beschneiden wandert der Stempel mit in die Ecke des Ausschnitts.
+- Farbe, Platz und Datumsformat lassen sich noch nicht ändern.
+- Zusammen mit Pixel Sorting wird der Stempel mitsortiert und kann verschmieren. Zusammen mit dem Atkinson-Raster wird er mit gerastert.
+
+Hinweise zu Atkinson-Raster und Pixel Sorting:
+
+- Beide rechnen auf dem Prozessor statt auf der Grafikkarte, weil jeder Bildpunkt vom Ergebnis seiner Nachbarn abhängt. Die Vorschau reagiert deshalb träger als bei den anderen Effekten, vor allem beim Hineinzoomen.
+- Das Muster kann sich zwischen Vorschau und Export im Kleinen unterscheiden, weil beide mit unterschiedlich großen Bildern rechnen. Der Gesamteindruck bleibt gleich.
+- Bei der Ausgabe für HDR-Bildschirme ist das Ergebnis ungeprüft.
+- Noch nicht auf deinem Rechner erprobt: Atkinson-Raster, Pixel Sorting und Datumsstempel wurden bisher nur in der Cloud gerechnet und geprüft, nicht im laufenden Programm unter Windows.
 
 ## Was du wissen solltest
 
@@ -90,4 +139,4 @@ Raw-o-mat erzeugt die Farbtabellen beim Start selbst und legt sie als `.cube`-Da
 
 ## Was noch kommt
 
-Noch nicht eingebaut sind: Datumsstempel, Atkinson-Dithering und Pixel Sorting. Die Maler-Stile per KI sind zurückgestellt.
+Die Maler-Stile per KI sind noch nicht eingebaut.

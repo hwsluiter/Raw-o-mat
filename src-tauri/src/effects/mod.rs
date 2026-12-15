@@ -1,7 +1,9 @@
+pub mod date_stamp;
 pub mod fog;
 pub mod lens_blur;
 pub mod light;
 pub mod maps;
 pub mod motion_blur;
+pub mod picture_post;
 pub mod pixelate;
 pub mod relight;
