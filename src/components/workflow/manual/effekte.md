@@ -139,4 +139,4 @@ Raw-o-mat erzeugt die Farbtabellen beim Start selbst und legt sie als `.cube`-Da
 
 ## Was noch kommt
 
-Die Maler-Stile per KI sind noch nicht eingebaut.
+Die Maler-Stile gibt es als eigenen Abschnitt, siehe [Malstil nach Vorlage](#malstil).

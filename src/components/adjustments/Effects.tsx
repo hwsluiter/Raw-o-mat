@@ -22,6 +22,7 @@ import {
 import Dropdown from '../ui/Dropdown';
 import SegmentedControl from '../ui/SegmentedControl';
 import LUTControl from './LUTControl';
+import PaintStyleControl from './PaintStyleControl';
 import ColorField from '../ui/ColorField';
 import { ColorSwatch } from './Color';
 import { AppSettings } from '../../types/settings';
@@ -836,6 +837,28 @@ function EffectsPanel({
               />
             </div>
           )}
+        </AdjustmentSubSection>
+      )}
+
+      {!isForMask && !hiddenTools.includes('paintStyle') && (
+        <AdjustmentSubSection
+          id="paintStyle"
+          order={toolOrder.indexOf('paintStyle')}
+          title={t('adjustments.effects.paintStyle')}
+        >
+          <SpatialEffect
+            enabled={!!adjustments.paintStyleEnabled}
+            label={t('adjustments.effects.paintStyleSwitch')}
+            onToggle={(enabled: boolean) =>
+              setAdjustments((prev: Partial<Adjustments>) => ({ ...prev, paintStyleEnabled: enabled }))
+            }
+          >
+            <PaintStyleControl
+              adjustments={adjustments}
+              setAdjustments={setAdjustments}
+              onDragStateChange={onDragStateChange}
+            />
+          </SpatialEffect>
         </AdjustmentSubSection>
       )}
 
