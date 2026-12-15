@@ -47,7 +47,8 @@ fn phase(amount: f32) -> [f32; 2] {
 /// the raster in the develop shader land on the same grid. 1.0 means no mosaic.
 pub fn retro_cell(adjustments: &AllAdjustments, size: (u32, u32)) -> f32 {
     let global = &adjustments.global;
-    if global.retro_palette < 0.5 || global.retro_palette > 16.5 {
+    let atkinson = crate::effects::picture_post::atkinson_palette(global.retro_palette).is_some();
+    if global.retro_palette < 0.5 || (global.retro_palette > 16.5 && !atkinson) {
         return 1.0;
     }
     let long_edge = size.0.max(size.1) as f32;

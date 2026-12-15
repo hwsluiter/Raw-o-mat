@@ -720,14 +720,24 @@ mod builtin_preset_tests {
         let PresetItem::Folder(folder) = waiting.last().unwrap() else {
             panic!("expected folder");
         };
-        assert_eq!(folder.children.len(), 20);
+        assert_eq!(folder.children.len(), 26);
         let mut palettes: Vec<i64> = folder
             .children
             .iter()
-            .map(|child| child.adjustments["retroPalette"].as_i64().unwrap())
+            .filter_map(|child| child.adjustments["retroPalette"].as_i64())
             .collect();
         palettes.sort();
-        assert_eq!(palettes, (1..=20).collect::<Vec<i64>>());
+        // 1 to 20, pixel sorting (21, 22) and three palettes with the Atkinson raster.
+        assert_eq!(
+            palettes,
+            (1..=22).chain([101, 109, 113]).collect::<Vec<i64>>()
+        );
+        assert!(
+            folder
+                .children
+                .iter()
+                .any(|child| child.adjustments["dateStamp"] == 1)
+        );
         let PresetItem::Folder(first) = &waiting[0] else {
             panic!("expected folder");
         };

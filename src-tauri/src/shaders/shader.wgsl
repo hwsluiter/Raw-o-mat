@@ -112,7 +112,7 @@ struct GlobalAdjustments {
     color_grading_blending: f32,
     color_grading_balance: f32,
     retro_resolution: f32,
-    _pad3: f32,
+    date_stamp: f32,
 
     color_calibration: ColorCalibrationSettings,
 
@@ -2186,6 +2186,70 @@ fn apply_retro_palette(display: vec3<f32>, coord: vec2<u32>) -> vec3<f32> {
     return srgb_display_to_working(colors[min(range.x + index, RETRO_COLOR_COUNT - 1u)]);
 }
 
+// Raw-o-mat: date stamp in the bottom right corner, glowing orange seven-segment digits
+// like the ones old compact cameras burnt into the film. date_stamp holds the capture date
+// as year (two digits) * 10000 + month * 100 + day; shown as day, month, 'year.
+const STAMP_SEGMENTS: array<u32, 10> = array<u32, 10>(0x3Fu, 0x06u, 0x5Bu, 0x4Fu, 0x66u, 0x6Du, 0x7Du, 0x07u, 0x7Fu, 0x6Fu);
+
+fn stamp_stroke(p: vec2<f32>, a: vec2<f32>, b: vec2<f32>) -> f32 {
+    let pa = p - a;
+    let ba = b - a;
+    return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0));
+}
+
+// Distance to the lit segments of one digit; the digit is 0.5 wide and 1 high.
+fn stamp_digit(p: vec2<f32>, digit: u32) -> f32 {
+    var table = STAMP_SEGMENTS;
+    let lit = table[min(digit, 9u)];
+    let l = 0.04;
+    let r = 0.46;
+    let t = 0.05;
+    let m = 0.5;
+    let b = 0.95;
+    let g = 0.055;
+    var d = 1e9;
+    if ((lit & 1u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(l + g, t), vec2<f32>(r - g, t))); }
+    if ((lit & 2u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(r, t + g), vec2<f32>(r, m - g))); }
+    if ((lit & 4u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(r, m + g), vec2<f32>(r, b - g))); }
+    if ((lit & 8u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(l + g, b), vec2<f32>(r - g, b))); }
+    if ((lit & 16u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(l, m + g), vec2<f32>(l, b - g))); }
+    if ((lit & 32u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(l, t + g), vec2<f32>(l, m - g))); }
+    if ((lit & 64u) != 0u) { d = min(d, stamp_stroke(p, vec2<f32>(l + g, m), vec2<f32>(r - g, m))); }
+    return d;
+}
+
+fn apply_date_stamp(display: vec3<f32>, coord: vec2<u32>) -> vec3<f32> {
+    let date = u32(adjustments.global.date_stamp + 0.5);
+    let dims = vec2<f32>(textureDimensions(input_texture));
+    let height = max(0.042 * min(dims.x, dims.y), 5.0);
+    let advance = 0.72;
+    let text_width = 7.0 * advance + 0.5;
+    let origin = vec2<f32>(dims.x - 0.055 * min(dims.x, dims.y) * 1.2 - text_width * height, dims.y - 0.06 * min(dims.x, dims.y) - height);
+    var p = (vec2<f32>(coord) + 0.5 - origin) / height;
+    if (p.x < -0.6 || p.x > text_width + 0.6 || p.y < -0.6 || p.y > 1.6) { return display; }
+    p.x = p.x - (0.5 - p.y) * 0.1;
+
+    let day = date % 100u;
+    let month = (date / 100u) % 100u;
+    let year = (date / 10000u) % 100u;
+    // day, gap, month, gap, apostrophe, year; a leading zero of day and month stays dark
+    var d = 1e9;
+    if (day >= 10u) { d = min(d, stamp_digit(p, day / 10u)); }
+    d = min(d, stamp_digit(p - vec2<f32>(advance, 0.0), day % 10u));
+    if (month >= 10u) { d = min(d, stamp_digit(p - vec2<f32>(2.5 * advance, 0.0), month / 10u)); }
+    d = min(d, stamp_digit(p - vec2<f32>(3.5 * advance, 0.0), month % 10u));
+    d = min(d, stamp_stroke(p, vec2<f32>(4.9 * advance + 0.14, 0.03), vec2<f32>(4.9 * advance + 0.08, 0.2)));
+    d = min(d, stamp_digit(p - vec2<f32>(5.3 * advance, 0.0), year / 10u));
+    d = min(d, stamp_digit(p - vec2<f32>(6.3 * advance, 0.0), year % 10u));
+
+    let soft = 1.0 / height;
+    let core = 1.0 - smoothstep(0.065 - soft, 0.065 + soft, d);
+    let glow = exp(-d * d / 0.03) * 0.75;
+    let srgb = clamp(working_display_to_srgb(display), vec3<f32>(0.0), vec3<f32>(1.0));
+    let lit = 1.0 - (1.0 - srgb) * (1.0 - glow * vec3<f32>(1.0, 0.33, 0.04));
+    return srgb_display_to_working(mix(lit, vec3<f32>(1.0, 0.68, 0.22), core));
+}
+
 fn sample_light(t: texture_2d<f32>, uv: vec2<f32>) -> vec4<f32> {
     let dims = vec2<f32>(textureDimensions(t));
     let p = uv * dims - 0.5;
@@ -2582,6 +2646,9 @@ fn main(
 
     if (adjustments.global.retro_palette > 0.5) {
         final_rgb = apply_retro_palette(final_rgb, absolute_coord);
+    }
+    if (adjustments.global.date_stamp > 100.5) {
+        final_rgb = apply_date_stamp(final_rgb, absolute_coord);
     }
 
     final_rgb = output_transform(final_rgb);

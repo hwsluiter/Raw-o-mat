@@ -359,13 +359,15 @@ impl EditorRender {
             adjustments,
         );
         let (full_w, full_h) = loaded_image.image.dimensions();
+        let mut all_adjustments = get_all_adjustments_from_json(
+            adjustments,
+            loaded_image.is_raw,
+            loaded_image.as_shot,
+            render,
+        );
+        crate::effects::date_stamp::resolve(&mut all_adjustments, loaded_image.lens_path());
         Self {
-            adjustments: get_all_adjustments_from_json(
-                adjustments,
-                loaded_image.is_raw,
-                loaded_image.as_shot,
-                render,
-            ),
+            adjustments: all_adjustments,
             size: (width, height),
             mask_definitions,
             mask_cache_key: masks.cache_key ^ image_generation as u64,

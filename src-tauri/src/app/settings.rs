@@ -223,6 +223,7 @@ pub fn all_available_adjustments() -> HashSet<String> {
         "retroPalette",
         "retroResolution",
         "retroDither",
+        "dateStamp",
         "paintStyleEnabled",
         "paintStylePath",
         "paintStyleName",

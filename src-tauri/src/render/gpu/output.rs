@@ -306,13 +306,55 @@ fn process_and_get_dynamic_image_inner(
     } else {
         1.0
     };
-    let (processed_pixels, out_w, out_h, out_x, out_y) = processor.run(
+    // Raw-o-mat: Atkinson dithering and pixel sorting work on the finished frame on the CPU.
+    // They need the whole picture, so the frame is read back and, for the display, written
+    // into the working texture again.
+    let picture_post = (!request.hsl_probe)
+        .then(|| {
+            crate::effects::picture_post::PicturePost::new(
+                &request.adjustments,
+                (input.width, input.height),
+            )
+        })
+        .flatten();
+    if picture_post.is_some() {
+        request.roi = None;
+    }
+    let (mut processed_pixels, out_w, out_h, out_x, out_y) = processor.run(
         input,
         &mask_view,
         request,
-        output_to_display,
+        output_to_display && picture_post.is_none(),
         output_precision,
     )?;
+    if let Some(post) = picture_post {
+        post.apply(&mut processed_pixels, out_w, out_h, output_precision);
+        if let Some(display_textures) = &display_textures {
+            let (bytes, bytes_per_pixel): (&[u8], u32) = match &processed_pixels {
+                RenderedPixels::U8(pixels) => (pixels, 4),
+                RenderedPixels::U16(pixels) => (bytemuck::cast_slice(pixels), 8),
+            };
+            queue.write_texture(
+                wgpu::TexelCopyTextureInfo {
+                    texture: &display_textures.working_texture,
+                    mip_level: 0,
+                    origin: wgpu::Origin3d::ZERO,
+                    aspect: wgpu::TextureAspect::All,
+                },
+                bytes,
+                wgpu::TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(out_w * bytes_per_pixel),
+                    rows_per_image: Some(out_h),
+                },
+                wgpu::Extent3d {
+                    width: out_w,
+                    height: out_h,
+                    depth_or_array_layers: 1,
+                },
+            );
+        }
+    }
 
     let mut final_encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
         label: Some("Final Passes Encoder"),

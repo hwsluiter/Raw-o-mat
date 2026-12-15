@@ -175,6 +175,7 @@ export enum Effect {
   RetroPalette = 'retroPalette',
   RetroResolution = 'retroResolution',
   RetroDither = 'retroDither',
+  DateStamp = 'dateStamp',
   PaintStyleEnabled = 'paintStyleEnabled',
   PaintStylePath = 'paintStylePath',
   PaintStyleName = 'paintStyleName',
@@ -391,6 +392,7 @@ export interface Adjustments {
   retroPalette: number;
   retroResolution: number;
   retroDither: number;
+  dateStamp: number;
   paintStyleEnabled: boolean;
   paintStylePath: string | null;
   paintStyleName: string | null;
@@ -1110,7 +1112,7 @@ export const ADJUSTMENT_GROUPS: Record<string, AdjustmentGroup[]> = {
     },
     {
       label: 'modals.copyPaste.groups.pixelate',
-      keys: [Effect.PixelateAmount, Effect.RetroPalette, Effect.RetroResolution, Effect.RetroDither],
+      keys: [Effect.PixelateAmount, Effect.RetroPalette, Effect.RetroResolution, Effect.RetroDither, Effect.DateStamp],
     },
     {
       label: 'modals.copyPaste.groups.paintStyle',
@@ -1366,6 +1368,7 @@ export const ADJUSTMENT_SECTIONS: Sections = {
     Effect.RetroPalette,
     Effect.RetroResolution,
     Effect.RetroDither,
+    Effect.DateStamp,
     Effect.PaintStyleEnabled,
     Effect.PaintStylePath,
     Effect.PaintStyleName,

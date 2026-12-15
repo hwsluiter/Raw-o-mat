@@ -87,6 +87,7 @@ const LABELS: Record<string, Array<ParseKeys>> = {
   retroPalette: ['adjustments.effects.retroPalette'],
   retroResolution: ['adjustments.effects.retroResolution'],
   retroDither: ['adjustments.effects.retroDither'],
+  dateStamp: ['adjustments.effects.dateStamp'],
   paintStyleStrength: ['adjustments.effects.paintStyle', 'adjustments.effects.paintStyleStrength'],
   paintStyleColor: ['adjustments.effects.paintStyle', 'adjustments.effects.paintStyleColor'],
   paintStyleStroke: ['adjustments.effects.paintStyle', 'adjustments.effects.paintStyleStroke'],

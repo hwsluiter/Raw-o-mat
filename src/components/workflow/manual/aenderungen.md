@@ -2,6 +2,12 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 15.12.2026, Datumsstempel, Atkinson-Raster, Pixel Sorting
+
+- 6 neue Vorgaben im Ordner **Effekte**: Datumsstempel, Atkinson schwarzweiß, Atkinson Game Boy, Atkinson EGA, Pixel Sorting waagerecht und senkrecht.
+- Neue Schalter im Bereich **Effekte**, Abschnitt **Verpixeln**: Atkinson-Raster (Fehlerverteilung) für die Paletten von Game Boy bis 1 Bit, Datumsstempel (Aufnahmedatum). In der Auswahl Retro-Palette oder Raster stehen neu Pixel Sorting waagerecht und senkrecht.
+- Kapitel [Effekt-Stile](#effekte) um die Abschnitte Atkinson-Raster, Pixel Sorting und Datumsstempel ergänzt.
+
 ## 15.12.2026, Malstil nach Vorlage
 
 - Neuer Abschnitt **Malstil nach Vorlage** im Bereich **Effekte**: Ein KI-Modell auf deinem Rechner malt das Foto mit den Pinselstrichen eines Vorlagenbildes. Regler: Stärke, Farben Gemälde ↔ Foto, Strichgröße, Ausschnittgröße, Motivtreue.

@@ -217,6 +217,8 @@
       "retroPalette": "Retro palette or screen",
       "retroResolution": "Resolution (cells)",
       "retroDither": "Screen strength",
+      "retroRaster": "Atkinson screen (error diffusion)",
+      "dateStamp": "Date stamp (capture date)",
       "retroPalettes": {
         "0": "Off",
         "1": "Game Boy green",
@@ -238,7 +240,9 @@
         "17": "Pop art grid (4 tiles)",
         "18": "Glitch",
         "19": "Oil paint",
-        "20": "Light leak"
+        "20": "Light leak",
+        "21": "Pixel sorting, rows",
+        "22": "Pixel sorting, columns"
       },
       "motionBlurAngle": "Angle",
       "motionBlurDepth": "Depth",
