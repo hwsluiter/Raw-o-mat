@@ -7,6 +7,7 @@ pub mod guided_filter;
 pub mod jobs;
 pub mod lama;
 pub mod models;
+pub mod paint_style;
 pub mod processing;
 pub mod speech;
 pub mod tiling;

@@ -138,7 +138,12 @@ fn prepare_reduced_base_image<'a>(
         is_raw_file(path),
         adjustments,
     );
-    composite_patches_cow(prepared, full_dims, path, adjustments)
+    let patched = composite_patches_cow(prepared, full_dims, path, adjustments)?;
+    Ok(if is_video_file(path) {
+        patched
+    } else {
+        crate::ai::paint_style::apply(patched, path, adjustments)
+    })
 }
 
 pub fn load_base_image_from_bytes(

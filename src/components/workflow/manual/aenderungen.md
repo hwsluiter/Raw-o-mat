@@ -8,6 +8,12 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 - Neuer Schalter **Datumsstempel** im Bereich **Effekte**, Abschnitt **Verpixeln**. Das Datum kommt aus den Aufnahmedaten jedes Bildes.
 - Kapitel [Effekt-Stile](#effekte) um die Abschnitte Atkinson-Raster, Pixel Sorting und Datumsstempel ergänzt.
 
+## 15.12.2026, Malstil nach Vorlage
+
+- Neuer Abschnitt **Malstil nach Vorlage** im Bereich **Effekte**: Ein KI-Modell auf deinem Rechner malt das Foto mit den Pinselstrichen eines Vorlagenbildes. Regler: Stärke, Farben Gemälde ↔ Foto, Strichgröße, Ausschnittgröße, Motivtreue.
+- Die Modelldatei (rund 93 MB) lädt Raw-o-mat beim ersten Benutzen herunter.
+- Neues Kapitel: [Malstil nach Vorlage](#malstil).
+
 ## 08.12.2026, Retro-Paletten
 
 - 20 neue Vorgaben im Ordner **Effekte**: Pop-Art-Raster, Glitch, Ölfarbe, Light Leak sowie Game Boy grün und grau, alle sechs CGA-Paletten, EGA mit 16 Farben, Hercules in grün, bernstein und weiß, 1 Bit schwarzweiß, Halbton schwarzweiß und farbig, Röhrenmonitor.
