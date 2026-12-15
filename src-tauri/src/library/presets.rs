@@ -523,7 +523,7 @@ fn effect_luts_dir(app_handle: &AppHandle) -> Option<std::path::PathBuf> {
 /// Built-in presets name an effect LUT as `effect-lut:<file>`; the real path
 /// depends on the computer. Presets whose LUT cannot be placed are left out,
 /// so they are offered again once the folder is available.
-fn resolve_effect_luts(builtin: &mut Vec<PresetItem>, luts_dir: Option<&Path>) {
+fn resolve_effect_luts(builtin: &mut [PresetItem], luts_dir: Option<&Path>) {
     use crate::library::effect_luts::EFFECT_LUT_PREFIX;
     for item in builtin.iter_mut() {
         let PresetItem::Folder(folder) = item else {

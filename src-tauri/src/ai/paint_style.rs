@@ -222,14 +222,14 @@ type Mat3 = [[f64; 3]; 3];
 fn mean_and_covariance(pixels: &[f32]) -> ([f64; 3], Mat3) {
     let n = (pixels.len() / 3).max(1) as f64;
     let mut mean = [0.0f64; 3];
-    for px in pixels.chunks_exact(3) {
+    for px in pixels.as_chunks::<3>().0.iter() {
         for c in 0..3 {
             mean[c] += px[c] as f64;
         }
     }
     mean.iter_mut().for_each(|m| *m /= n);
     let mut cov = [[0.0f64; 3]; 3];
-    for px in pixels.chunks_exact(3) {
+    for px in pixels.as_chunks::<3>().0.iter() {
         let d = [0, 1, 2].map(|c| px[c] as f64 - mean[c]);
         for i in 0..3 {
             for j in 0..3 {
@@ -304,7 +304,7 @@ pub fn match_colour(style: &mut [f32], content: &[f32], amount: f32) {
     let (style_mean, style_cov) = mean_and_covariance(style);
     let (content_mean, content_cov) = mean_and_covariance(content);
     let transform = mat_mul(&sym_pow(&content_cov, 0.5), &sym_pow(&style_cov, -0.5));
-    for px in style.chunks_exact_mut(3) {
+    for px in style.as_chunks_mut::<3>().0.iter_mut() {
         let d = [0, 1, 2].map(|c| px[c] as f64 - style_mean[c]);
         for c in 0..3 {
             let matched = (0..3).map(|k| transform[c][k] * d[k]).sum::<f64>() + content_mean[c];
@@ -328,11 +328,15 @@ fn shrink(image: &Rgb32FImage, width: u32, height: u32) -> Rgb32FImage {
         .enumerate()
         .for_each(|(y, row)| {
             let (y0, y1) = span(y, h, sh);
-            for (x, px) in row.chunks_exact_mut(3).enumerate() {
+            for (x, px) in row.as_chunks_mut::<3>().0.iter_mut().enumerate() {
                 let (x0, x1) = span(x, w, sw);
                 let mut sum = [0.0f32; 3];
                 for sy in y0..y1 {
-                    for p in raw[(sy * sw + x0) * 3..(sy * sw + x1) * 3].chunks_exact(3) {
+                    for p in raw[(sy * sw + x0) * 3..(sy * sw + x1) * 3]
+                        .as_chunks::<3>()
+                        .0
+                        .iter()
+                    {
                         for c in 0..3 {
                             sum[c] += p[c];
                         }
@@ -442,7 +446,7 @@ pub fn mix(photo: &mut Rgb32FImage, painted: &Rgb32FImage, mix: Mix) {
             if let Some(soft) = &soft {
                 sample_row(soft, sy, soft_row);
             }
-            for (x, px) in row.chunks_exact_mut(3).enumerate() {
+            for (x, px) in row.as_chunks_mut::<3>().0.iter_mut().enumerate() {
                 let sx = (x as f32 + 0.5) * scale_x - 0.5;
                 let mut out = sample(painted_row, sx);
                 if mix.strict_colour > 0.0 || soft.is_some() {
