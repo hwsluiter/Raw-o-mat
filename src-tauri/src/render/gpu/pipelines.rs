@@ -17,8 +17,7 @@ type SpecializedPipelines =
 
 pub const ALL_SHADER_FEATURES: u32 = u32::MAX;
 #[cfg(test)]
-pub const SHADER_FEATURES: [u32; 14] = [
-    F_NOISE_REDUCTION,
+pub const SHADER_FEATURES: [u32; 13] = [
     F_HSL,
     F_MASKS,
     F_SHARPEN,
@@ -33,8 +32,6 @@ pub const SHADER_FEATURES: [u32; 14] = [
     F_FRAME_VIEW,
     F_GRAIN_SHIFT,
 ];
-
-const F_NOISE_REDUCTION: u32 = 1;
 
 const F_HSL: u32 = 2;
 
@@ -89,11 +86,6 @@ pub fn shader_features(adjustments: &AllAdjustments) -> u32 {
         }
     };
     set(
-        F_NOISE_REDUCTION,
-        any(g.luma_noise_reduction, |m| m.luma_noise_reduction)
-            || any(g.color_noise_reduction, |m| m.color_noise_reduction),
-    );
-    set(
         F_HSL,
         hsl_nonzero(&g.hsl) || masks.iter().any(|m| hsl_nonzero(&m.hsl)),
     );
@@ -111,8 +103,7 @@ pub fn shader_features(adjustments: &AllAdjustments) -> u32 {
     set(F_LUT, g.has_lut == 1);
     set(
         F_CA,
-        g.chromatic_aberration_red_cyan.abs() > 0.000001
-            || g.chromatic_aberration_blue_yellow.abs() > 0.000001,
+        g.chromatic_aberration_red_cyan != 0.0 || g.chromatic_aberration_blue_yellow != 0.0,
     );
     set(F_AGX, g.tonemapper_mode == 1);
     set(F_MONOCHROME, g.monochrome.enabled == 1);
@@ -129,11 +120,12 @@ pub fn shader_features(adjustments: &AllAdjustments) -> u32 {
 
 pub fn output_shader_source(precision: RenderOutputPrecision) -> String {
     let source = with_shader_prelude(&format!(
-        "{}{}{}\n{}",
+        "{}{}{}\n{}\n{}",
         agx().shader_constants(),
         crate::render::hdr::shader_constants(),
         include_str!("../../shaders/shader.wgsl"),
-        include_str!("../../shaders/lut.wgsl")
+        include_str!("../../shaders/lut.wgsl"),
+        include_str!("../../shaders/raw_o_mat.wgsl") // Raw-o-mat
     ));
     match precision {
         RenderOutputPrecision::EightBit => source,
@@ -548,6 +540,7 @@ impl GpuPipelines {
             format: wgpu::TextureFormat::Rgba16Float,
             usage: wgpu::TextureUsages::TEXTURE_BINDING,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         };
         let dummy_blur_texture = device.create_texture(&dummy_texture_desc);
         let dummy_blur_view = dummy_blur_texture.create_view(&Default::default());

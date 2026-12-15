@@ -11,9 +11,9 @@ Raw-o-mat ändert nie eine Bilddatei. Alles, was es sich merkt, steht in eigenen
 | `P1040001.RW2.xmp` | Sterne, Farbmarkierung und Schlagworte als XMP, benannt wie bei darktable. Wird nur mit der Einstellung „XMP-Metadaten-Sync“ (Einstellungen → Allgemein) geschrieben |
 | `P1040001.RW2.rrexif` | zwischengespeicherte Aufnahmedaten |
 
-Diese Begleitdateien wandern beim Umzug mit ihrem Bild mit und werden bei einer Umbenennung (`_2`) mit umbenannt. Eine ältere XMP-Datei ohne Endung des Bildes (`P1040001.xmp`) wird weiter gelesen und zieht mit dem RAW um.
+Diese Begleitdateien wandern beim Umzug mit ihrem Bild mit und werden bei einer Umbenennung (`_2`) mit umbenannt. Eine ältere XMP-Datei ohne Endung des Bildes (`P1040001.xmp`) wird weiter gelesen und weiter benutzt, solange sie zu diesem Bild gehört, und zieht mit dem RAW um.
 
-Die Ablageart steht als Schlagwort in der `.rrdata`-Datei: `ablage:E:<Name>` für ein Event, `ablage:P:<Name>` für ein Projekt. Ohne dieses Schlagwort gilt Standard. In die XMP-Datei wird es nicht geschrieben.
+Die Ablageart steht in der `.rrdata`-Datei als eigener Eintrag `rawOMatFiling` (Art `E` für Event oder `P` für Projekt, dazu der Name). Ohne diesen Eintrag gilt Standard. Sie ist kein Schlagwort und wird nicht in die XMP-Datei geschrieben. Ältere Dateien, in denen die Ablageart noch als Schlagwort `ablage:E:<Name>` oder `ablage:P:<Name>` steht, werden weiter gelesen; beim nächsten Setzen der Ablageart wird das alte Schlagwort entfernt.
 
 Der Umzug liest Sterne aus beiden Quellen und nimmt den höheren Wert. Sterne, die du in darktable vergeben hast, zählen also auch dann, wenn der XMP-Sync aus ist.
 

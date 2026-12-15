@@ -42,8 +42,7 @@ function currentColor(): string | null {
   const { imageList, libraryActivePath } = useLibraryStore.getState();
   const path = libraryActivePath ?? useEditorStore.getState().selectedImage?.path;
   const img = imageList.find((i) => i.path === path);
-  const tag = img?.tags?.find((x) => x.startsWith('color:'));
-  return tag ? tag.slice(6) : null;
+  return img?.label ?? null;
 }
 
 /** Colour labels as clickable buttons, like the stars. They no longer steer filing. */
@@ -79,7 +78,10 @@ export function ColorLabelButtons({ disabled }: { disabled?: boolean }) {
       <button
         disabled={disabled}
         className="text-text-secondary hover:text-text-primary"
-        data-tooltip={[shortcut('color_label_none')['data-shortcut'] ? `[${shortcut('color_label_none')['data-shortcut']}]` : null, wt('rules.colorNone')]
+        data-tooltip={[
+          shortcut('color_label_none')['data-shortcut'] ? `[${shortcut('color_label_none')['data-shortcut']}]` : null,
+          wt('rules.colorNone'),
+        ]
           .filter(Boolean)
           .join(' · ')}
         onClick={() => handleSetColorLabel(null)}

@@ -10,6 +10,7 @@ import { AppSettings } from '../../../types/settings';
 import { Invokes } from '../../../types/invokes';
 import { layoutSlot, useUIStore, workspaceSettingsKey } from '../../../store/useUIStore';
 import { formatBytes } from '../../../utils/formatBytes';
+import { forgetThumbnails } from '../../../utils/thumbnails';
 import { DEFAULT_IMMICH_SETTINGS } from '../../../utils/immichApi';
 import { useImmichStore } from '../../../store/useImmichStore';
 import { VideoCachePart, restoreAfterCacheClear } from '../../../store/videoIntegration';
@@ -18,6 +19,7 @@ interface StorageUsage {
   thumbnails: number;
   aiDenoise: number;
   aiUpscale: number;
+  aiShakeReduction: number;
   aiMaps: number;
   metadata: number;
   immich: number;
@@ -89,6 +91,14 @@ const storageEntries: Array<StorageItem | StorageGroup> = [
     },
   },
   {
+    key: 'aiShakeReduction',
+    color: 'bg-[#9a9fb8]',
+    limit: {
+      get: (settings) => settings?.aiShakeReductionCacheLimitGb ?? 25,
+      set: (settings, gb) => ({ ...settings, aiShakeReductionCacheLimitGb: gb }),
+    },
+  },
+  {
     key: 'aiMaps',
     color: 'bg-[#ad94a2]',
     limit: {
@@ -124,7 +134,7 @@ const VIDEO_CACHE_PARTS: Partial<Record<StorageKey, VideoCachePart>> = {
 
 type ClearableKey = Exclude<StorageKey, 'logs'>;
 
-export interface DataConfirmRequest {
+interface DataConfirmRequest {
   confirmText: string;
   message: string;
   onConfirm(): void;
@@ -370,6 +380,11 @@ export default function DataManagementSettings({
       message: t('settings.data.modals.aiUpscaleMessage'),
       success: t('settings.data.statuses.aiUpscaleSuccess'),
     },
+    aiShakeReduction: {
+      invoke: Invokes.ClearAiShakeReductionCache,
+      message: t('settings.data.modals.aiShakeReductionMessage'),
+      success: t('settings.data.statuses.aiShakeReductionSuccess'),
+    },
     aiMaps: {
       invoke: Invokes.ClearAiMapsCache,
       message: t('settings.data.modals.aiMapsMessage'),
@@ -426,7 +441,10 @@ export default function DataManagementSettings({
           await invoke(clearActions[key].invoke, clearActions[key].args);
           const videoPart = VIDEO_CACHE_PARTS[key];
           if (videoPart) restoreAfterCacheClear(videoPart);
-          if (key === 'thumbnails') onLibraryRefresh();
+          if (key === 'thumbnails') {
+            forgetThumbnails();
+            onLibraryRefresh();
+          }
           return clearActions[key].success;
         }),
     });
@@ -476,8 +494,8 @@ export default function DataManagementSettings({
         run('layout', async () => {
           const { resetWorkspaceLayout, workspaceMode, videoLayout } = useUIStore.getState();
           const workspace = resetWorkspaceLayout(false);
-          const key = workspaceSettingsKey(layoutSlot(workspaceMode, videoLayout));
-          await onSettingsChange({ ...appSettings, [key]: workspace } as AppSettings);
+          const settingsKey = workspaceSettingsKey(layoutSlot(workspaceMode, videoLayout));
+          await onSettingsChange({ ...appSettings, [settingsKey]: workspace } as AppSettings);
           return t('settings.data.statuses.layoutResetSuccess');
         }),
     });

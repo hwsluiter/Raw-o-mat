@@ -100,7 +100,7 @@ fn scan(app: &AppHandle) -> Result<ScanReport, String> {
             }
             report.found += 1;
             seen.insert(p.to_lowercase());
-            let Ok(meta) = e.metadata() else { continue };
+            let Ok(meta) = fs::metadata(e.path()) else { continue };
             let (size, mt) = (meta.len(), file_mtime(&meta));
             match book.get(&p) {
                 Some(old)
@@ -253,7 +253,7 @@ pub(super) fn area_of(profile: &Profile, path: &str) -> String {
 }
 
 fn rating_of(path: &Path) -> i8 {
-    crate::metadata::sidecar::load_primary_metadata(path).rating as i8
+    crate::metadata::sidecar::load_primary_metadata(path).meta.rating as i8
 }
 
 #[tauri::command]
@@ -391,8 +391,8 @@ pub async fn workflow_duplicates_apply(
             let kp = PathBuf::from(&keeper.path);
             if best > 0 {
                 let _ = update_primary_metadata(&kp, true, |m| {
-                    if m.rating < best {
-                        m.rating = best
+                    if m.meta.rating < best {
+                        m.meta.rating = best
                     }
                 });
             }
