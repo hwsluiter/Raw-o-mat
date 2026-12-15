@@ -77,7 +77,7 @@ pub fn remember_event(app: &AppHandle, name: &str) -> Result<(), String> {
             name: name.to_string(),
             last_used: super::now_ts(),
         });
-        p.events.sort_by(|a, b| b.last_used.cmp(&a.last_used));
+        p.events.sort_by_key(|e| std::cmp::Reverse(e.last_used));
         p.events.truncate(9);
     })
     .map(|_| ())

@@ -48,8 +48,20 @@ function DropdownMenu({ buttonContent, buttonTitle, children, contentClassName =
         setOpen(false);
       }
     };
+    // Esc closes only this menu. Without this the app-wide Esc ran too and jumped
+    // from the library back to the start screen.
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEscape, true);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEscape, true);
+    };
   }, [isOpen]);
 
   return (

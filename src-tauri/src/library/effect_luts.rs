@@ -15,7 +15,7 @@ type Rgb = [f32; 3];
 pub const EFFECT_LUT_PREFIX: &str = "effect-lut:";
 const LUT_SIZE: usize = 33;
 /// Bump when a formula changes, so existing files are rewritten.
-const VERSION_LINE: &str = "# raw-o-mat effect lut v1";
+const VERSION_LINE: &str = "# raw-o-mat effect lut v2";
 
 pub struct EffectLut {
     pub file: &'static str,
@@ -253,11 +253,15 @@ fn bleach(c: Rgb) -> Rgb {
 
 // Imitation only: turns foliage-like greens red. Real colour infrared film
 // records infrared light, which an ordinary photo does not contain.
+/// Infrared colour film: everything that is green or yellow-green (leaves, grass, vines)
+/// turns magenta-red, sky stays blue. Chosen by hue, because real foliage is often only
+/// slightly greener than it is red.
 fn aero(c: Rgb) -> Rgb {
-    let [r, g, b] = c;
-    let foliage = clamp01((g - r.max(b)) * 5.0);
-    let vegetation = [clamp01(g * 1.5 + 0.12), r * 0.35, b * 0.7 + g * 0.25];
-    let rest = [r * 0.95, g * 0.92, clamp01(b * 1.08)];
+    let (h, s, v) = to_hsv(c);
+    let ramp = |x: f32, a: f32, b: f32| smooth(clamp01((x - a) / (b - a)));
+    let foliage = ramp(h, 45.0, 75.0) * (1.0 - ramp(h, 165.0, 195.0)) * clamp01(s * 4.0);
+    let vegetation = [clamp01(v * 1.05 + 0.08), v * 0.28, clamp01(v * 0.62 + 0.04)];
+    let rest = saturate([c[0] * 0.97, c[1] * 0.93, clamp01(c[2] * 1.1)], 1.1);
     clamp_rgb(mix(rest, vegetation, foliage))
 }
 
@@ -321,9 +325,16 @@ fn cyanotype(c: Rgb) -> Rgb {
     )
 }
 
+/// Sabattier effect: dark tones as usual, everything above the turning point runs back
+/// to black. The turning point sits below middle grey so the reversal shows in most photos.
 fn solarisation(c: Rgb) -> Rgb {
     let l = luma(c);
-    let y = clamp01(if l < 0.55 { l / 0.55 } else { (1.0 - l) / 0.45 });
+    const TURN: f32 = 0.4;
+    let y = clamp01(if l < TURN {
+        l / TURN
+    } else {
+        (1.0 - l) / (1.0 - TURN)
+    });
     [y, y, y]
 }
 
@@ -463,6 +474,16 @@ mod tests {
         assert!(leaf[0] > leaf[1] && leaf[0] > leaf[2]);
         let grey = aero([0.5, 0.5, 0.5]);
         assert!((grey[0] - grey[1]).abs() < 0.05);
+        // Yellow-green vine leaves and dull olive grass turn too, sky stays blue.
+        for foliage in [[0.45, 0.55, 0.2], [0.35, 0.4, 0.25]] {
+            let out = aero(foliage);
+            assert!(
+                out[0] > out[1] + 0.15 && out[2] > out[1],
+                "{foliage:?} -> {out:?}"
+            );
+        }
+        let sky = aero([0.4, 0.6, 0.9]);
+        assert!(sky[2] > sky[0] && sky[2] > sky[1]);
         // Red survives partial colour, green does not.
         let red = partial_red([0.8, 0.1, 0.1]);
         assert!(red[0] - red[1] > 0.4);
@@ -470,6 +491,8 @@ mod tests {
         assert!((green[0] - green[1]).abs() < 1e-4);
         // Solarisation: white comes out black.
         assert!(solarisation([1.0, 1.0, 1.0])[0] < 0.01);
+        // A light grey is already on the way back down.
+        assert!(solarisation([0.7, 0.7, 0.7])[0] < solarisation([0.4, 0.4, 0.4])[0] - 0.3);
         // Green becomes purple, red stays red.
         let p = purple([0.1, 0.8, 0.1]);
         assert!(p[2] > p[1] && p[0] > p[1]);

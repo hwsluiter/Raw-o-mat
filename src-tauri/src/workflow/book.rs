@@ -66,7 +66,11 @@ impl Book {
                 }
             }
         }
-        let mut book = Book { file, entries, lines };
+        let mut book = Book {
+            file,
+            entries,
+            lines,
+        };
         if book.lines > 1000 && book.lines > book.entries.len() * 2 {
             let _ = book.compact();
         }
@@ -99,7 +103,8 @@ impl Book {
             buf.push_str(&serde_json::to_string(e).map_err(|e| e.to_string())?);
             buf.push('\n');
         }
-        crate::library::file_ops::write_file_atomic(&self.file, buf.as_bytes()).map_err(|e| e.to_string())?;
+        crate::library::file_ops::write_file_atomic(&self.file, buf.as_bytes())
+            .map_err(|e| e.to_string())?;
         self.lines = self.entries.len();
         Ok(())
     }
@@ -167,7 +172,10 @@ pub fn read_facts(path: &std::path::Path) -> (String, String, String) {
     let p = path.to_string_lossy();
     let map = match crate::library::file_ops::read_file_mapped(path) {
         Ok(m) => crate::metadata::exif_processing::read_exif_data_from_bytes(&p, &m),
-        Err(_) => crate::metadata::exif_processing::read_exif_data_from_bytes(&p, &fs::read(path).unwrap_or_default()),
+        Err(_) => crate::metadata::exif_processing::read_exif_data_from_bytes(
+            &p,
+            &fs::read(path).unwrap_or_default(),
+        ),
     };
     let camera = map
         .get("Model")
@@ -182,7 +190,11 @@ pub fn read_facts(path: &std::path::Path) -> (String, String, String) {
         .cloned()
         .unwrap_or_default();
     let captured = crate::metadata::exif_processing::try_get_exif_creation_date(path)
-        .map(|d| d.with_timezone(&chrono::Local).format("%Y-%m-%d %H:%M:%S").to_string())
+        .map(|d| {
+            d.with_timezone(&chrono::Local)
+                .format("%Y-%m-%d %H:%M:%S")
+                .to_string()
+        })
         .unwrap_or_default();
     (captured, camera, serial)
 }

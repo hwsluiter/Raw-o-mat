@@ -1,0 +1,4024 @@
+{
+ "camera": "k20d",
+ "cameraName": "Pentax K20D",
+ "films": [
+  {
+   "id": "dia-kraeftig",
+   "name": "Dia kr\u00e4ftig",
+   "description": "Satte Farben, harter Kontrast."
+  },
+  {
+   "id": "negativ-pastell",
+   "name": "Negativ pastell",
+   "description": "Helle, k\u00fchle Pastellt\u00f6ne."
+  },
+  {
+   "id": "negativ-warm",
+   "name": "Negativ warm",
+   "description": "Warmes, weiches Farbnegativ."
+  },
+  {
+   "id": "portraet-weich",
+   "name": "Portr\u00e4t weich",
+   "description": "Sanfte Hautt\u00f6ne, wenig Kontrast."
+  },
+  {
+   "id": "schwarzweiss-koernig",
+   "name": "Schwarzwei\u00df k\u00f6rnig",
+   "description": "Kontrastreiches Schwarzwei\u00df mit Korn."
+  }
+ ],
+ "decades": [
+  {
+   "id": "1930er-silber",
+   "name": "1930er Silber",
+   "description": "Schwarzwei\u00dfabzug mit warmem Papierton, weichen Lichtern, grobem Korn und dunklen Ecken."
+  },
+  {
+   "id": "1950er-abzug",
+   "name": "1950er Abzug",
+   "description": "Fr\u00fcher Farbabzug: ged\u00e4mpfte Farben, gelbliches Papier, weiche Schatten."
+  },
+  {
+   "id": "1960er-dia",
+   "name": "1960er Dia",
+   "description": "Gealtertes Dia: Farben kippen ins R\u00f6tliche, Schatten bleiben dicht."
+  },
+  {
+   "id": "1970er-verblasst",
+   "name": "1970er verblasst",
+   "description": "Verblasster Abzug aus dem Album: flaue Schatten, Gelb-Orange-Stich, wenig S\u00e4ttigung."
+  },
+  {
+   "id": "1980er-abzug",
+   "name": "1980er Abzug",
+   "description": "Bunter Abzug vom Schnelllabor: kr\u00e4ftige Farben, leichter Magentastich, harte Schatten."
+  },
+  {
+   "id": "1990er-kompakt",
+   "name": "1990er Kompaktkamera",
+   "description": "Abzug aus der Kompaktkamera: k\u00fchle, gr\u00fcnliche Schatten, klare Farben, feines Korn."
+  }
+ ],
+ "recipes": {
+  "k20d_dia-kraeftig": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "velviaStrength": 70,
+   "velviaBias": 100,
+   "contrast": 18,
+   "saturation": 8,
+   "blacks": -8,
+   "rezeptbuchJpegBelichtung": 0
+  },
+  "k20d_dia-kraeftig_1930er-silber": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "velviaStrength": 70,
+   "velviaBias": 100,
+   "contrast": 26,
+   "saturation": 8,
+   "blacks": -8,
+   "monochromeEnabled": true,
+   "monochromeFilm": "orthoPanchromatic",
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 28,
+    "shadowHue": 35,
+    "shadowSaturation": 20
+   },
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "grainAmount": 20,
+   "grainSize": 35,
+   "grainRoughness": 60,
+   "vignetteAmount": -35,
+   "glowAmount": 12,
+   "sharpness": -10,
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_dia-kraeftig_1950er-abzug": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "velviaStrength": 70,
+   "velviaBias": 100,
+   "contrast": 12,
+   "saturation": -16,
+   "blacks": -8,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 190,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 50,
+     "saturation": 26,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 22,
+   "grainSize": 35,
+   "vignetteAmount": -18,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 48,
+    "highlightSaturation": 12,
+    "shadowHue": 40,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_dia-kraeftig_1960er-dia": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "velviaStrength": 70,
+   "velviaBias": 100,
+   "contrast": 24,
+   "saturation": 2,
+   "blacks": -8,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 340,
+     "saturation": 12,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 25,
+     "saturation": 8,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 14,
+   "vignetteAmount": -22,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 30,
+    "highlightSaturation": 8,
+    "shadowHue": 350,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_dia-kraeftig_1970er-verblasst": {
+   "exposure": 0.35,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "velviaStrength": 70,
+   "velviaBias": 100,
+   "contrast": 6,
+   "saturation": -14,
+   "blacks": -8,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 30,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 40,
+     "saturation": 10,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 48,
+     "saturation": 10,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 26,
+   "grainSize": 35,
+   "vignetteAmount": -14,
+   "halationAmount": 12,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 42,
+    "highlightSaturation": 16,
+    "shadowHue": 35,
+    "shadowSaturation": 10
+   },
+   "rezeptbuchJpegBelichtung": -0.15,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_dia-kraeftig_1980er-abzug": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "velviaStrength": 70,
+   "velviaBias": 100,
+   "contrast": 32,
+   "saturation": 24,
+   "blacks": -8,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 260,
+     "saturation": 16,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 330,
+     "saturation": 6,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 16,
+   "vignetteAmount": -10,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 40,
+    "highlightSaturation": 4,
+    "shadowHue": 260,
+    "shadowSaturation": 4
+   },
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_dia-kraeftig_1990er-kompakt": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "velviaStrength": 70,
+   "velviaBias": 100,
+   "contrast": 26,
+   "saturation": 16,
+   "blacks": -8,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 160,
+     "saturation": 32,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 45,
+     "saturation": 14,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 10,
+   "grainSize": 20,
+   "vignetteAmount": -8,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 3,
+    "shadowHue": 160,
+    "shadowSaturation": 5
+   },
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-pastell": {
+   "exposure": 1.05,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "saturation": -22,
+   "contrast": -10,
+   "blacks": 12,
+   "temperature": -6,
+   "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+   "lutName": "F-Pro 400H",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "rezeptbuchJpegBelichtung": 0.3
+  },
+  "k20d_negativ-pastell_1930er-silber": {
+   "exposure": 1.05,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "saturation": -22,
+   "contrast": -2,
+   "blacks": 12,
+   "temperature": -6,
+   "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+   "lutName": "F-Pro 400H",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "monochromeEnabled": true,
+   "monochromeFilm": "orthoPanchromatic",
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 28,
+    "shadowHue": 35,
+    "shadowSaturation": 20
+   },
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "grainAmount": 20,
+   "grainSize": 35,
+   "grainRoughness": 60,
+   "vignetteAmount": -35,
+   "glowAmount": 12,
+   "sharpness": -10,
+   "rezeptbuchJpegBelichtung": 0.3,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-pastell_1950er-abzug": {
+   "exposure": 1.05,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "saturation": -46,
+   "contrast": -16,
+   "blacks": 12,
+   "temperature": -6,
+   "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+   "lutName": "F-Pro 400H",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 190,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 50,
+     "saturation": 26,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 22,
+   "grainSize": 35,
+   "vignetteAmount": -18,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 48,
+    "highlightSaturation": 12,
+    "shadowHue": 40,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0.3,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-pastell_1960er-dia": {
+   "exposure": 1.05,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "saturation": -28,
+   "contrast": -4,
+   "blacks": 12,
+   "temperature": -6,
+   "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+   "lutName": "F-Pro 400H",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 340,
+     "saturation": 12,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 25,
+     "saturation": 8,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 14,
+   "vignetteAmount": -22,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 30,
+    "highlightSaturation": 8,
+    "shadowHue": 350,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0.3,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-pastell_1970er-verblasst": {
+   "exposure": 0.9,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "saturation": -44,
+   "contrast": -22,
+   "blacks": 12,
+   "temperature": -6,
+   "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+   "lutName": "F-Pro 400H",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 30,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 40,
+     "saturation": 10,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 48,
+     "saturation": 10,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 26,
+   "grainSize": 35,
+   "vignetteAmount": -14,
+   "halationAmount": 12,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 42,
+    "highlightSaturation": 16,
+    "shadowHue": 35,
+    "shadowSaturation": 10
+   },
+   "rezeptbuchJpegBelichtung": 0.15,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-pastell_1980er-abzug": {
+   "exposure": 1.05,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "saturation": -6,
+   "contrast": 4,
+   "blacks": 12,
+   "temperature": -6,
+   "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+   "lutName": "F-Pro 400H",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 260,
+     "saturation": 16,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 330,
+     "saturation": 6,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 16,
+   "vignetteAmount": -10,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 40,
+    "highlightSaturation": 4,
+    "shadowHue": 260,
+    "shadowSaturation": 4
+   },
+   "rezeptbuchJpegBelichtung": 0.3,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-pastell_1990er-kompakt": {
+   "exposure": 1.05,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "saturation": -14,
+   "contrast": -2,
+   "blacks": 12,
+   "temperature": -6,
+   "lutPath": "@@FILM_LUT@@F-Pro 400H.cube",
+   "lutName": "F-Pro 400H",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 160,
+     "saturation": 32,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 45,
+     "saturation": 14,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 10,
+   "grainSize": 20,
+   "vignetteAmount": -8,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 3,
+    "shadowHue": 160,
+    "shadowSaturation": 5
+   },
+   "rezeptbuchJpegBelichtung": 0.3,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-warm": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": 0,
+   "saturation": 4,
+   "temperature": 6,
+   "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
+   "lutName": "K-Gold 200",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "rezeptbuchJpegBelichtung": 0.25
+  },
+  "k20d_negativ-warm_1930er-silber": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": 8,
+   "saturation": 4,
+   "temperature": 6,
+   "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
+   "lutName": "K-Gold 200",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "monochromeEnabled": true,
+   "monochromeFilm": "orthoPanchromatic",
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 28,
+    "shadowHue": 35,
+    "shadowSaturation": 20
+   },
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "grainAmount": 20,
+   "grainSize": 35,
+   "grainRoughness": 60,
+   "vignetteAmount": -35,
+   "glowAmount": 12,
+   "sharpness": -10,
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-warm_1950er-abzug": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": -6,
+   "saturation": -20,
+   "temperature": 6,
+   "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
+   "lutName": "K-Gold 200",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 190,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 50,
+     "saturation": 26,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 22,
+   "grainSize": 35,
+   "vignetteAmount": -18,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 48,
+    "highlightSaturation": 12,
+    "shadowHue": 40,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-warm_1960er-dia": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": 6,
+   "saturation": -2,
+   "temperature": 6,
+   "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
+   "lutName": "K-Gold 200",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 340,
+     "saturation": 12,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 25,
+     "saturation": 8,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 14,
+   "vignetteAmount": -22,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 30,
+    "highlightSaturation": 8,
+    "shadowHue": 350,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-warm_1970er-verblasst": {
+   "exposure": 0.85,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": -12,
+   "saturation": -18,
+   "temperature": 6,
+   "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
+   "lutName": "K-Gold 200",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 30,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 40,
+     "saturation": 10,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 48,
+     "saturation": 10,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 26,
+   "grainSize": 35,
+   "vignetteAmount": -14,
+   "halationAmount": 12,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 42,
+    "highlightSaturation": 16,
+    "shadowHue": 35,
+    "shadowSaturation": 10
+   },
+   "rezeptbuchJpegBelichtung": 0.1,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-warm_1980er-abzug": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": 14,
+   "saturation": 20,
+   "temperature": 6,
+   "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
+   "lutName": "K-Gold 200",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 260,
+     "saturation": 16,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 330,
+     "saturation": 6,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 16,
+   "vignetteAmount": -10,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 40,
+    "highlightSaturation": 4,
+    "shadowHue": 260,
+    "shadowSaturation": 4
+   },
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_negativ-warm_1990er-kompakt": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": 8,
+   "saturation": 12,
+   "temperature": 6,
+   "lutPath": "@@FILM_LUT@@K-Gold 200.cube",
+   "lutName": "K-Gold 200",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 160,
+     "saturation": 32,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 45,
+     "saturation": 14,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 10,
+   "grainSize": 20,
+   "vignetteAmount": -8,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 3,
+    "shadowHue": 160,
+    "shadowSaturation": 5
+   },
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_portraet-weich": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": -16,
+   "saturation": -8,
+   "highlights": -12,
+   "shadows": 12,
+   "clarity": -8,
+   "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+   "lutName": "K-Portra 400",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "rezeptbuchJpegBelichtung": 0.25
+  },
+  "k20d_portraet-weich_1930er-silber": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": -8,
+   "saturation": -8,
+   "highlights": -12,
+   "shadows": 12,
+   "clarity": -8,
+   "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+   "lutName": "K-Portra 400",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "monochromeEnabled": true,
+   "monochromeFilm": "orthoPanchromatic",
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 28,
+    "shadowHue": 35,
+    "shadowSaturation": 20
+   },
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "grainAmount": 20,
+   "grainSize": 35,
+   "grainRoughness": 60,
+   "vignetteAmount": -35,
+   "glowAmount": 12,
+   "sharpness": -10,
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_portraet-weich_1950er-abzug": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": -22,
+   "saturation": -32,
+   "highlights": -12,
+   "shadows": 12,
+   "clarity": -8,
+   "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+   "lutName": "K-Portra 400",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 190,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 50,
+     "saturation": 26,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 22,
+   "grainSize": 35,
+   "vignetteAmount": -18,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 48,
+    "highlightSaturation": 12,
+    "shadowHue": 40,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_portraet-weich_1960er-dia": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": -10,
+   "saturation": -14,
+   "highlights": -12,
+   "shadows": 12,
+   "clarity": -8,
+   "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+   "lutName": "K-Portra 400",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 340,
+     "saturation": 12,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 25,
+     "saturation": 8,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 14,
+   "vignetteAmount": -22,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 30,
+    "highlightSaturation": 8,
+    "shadowHue": 350,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_portraet-weich_1970er-verblasst": {
+   "exposure": 0.85,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": -28,
+   "saturation": -30,
+   "highlights": -12,
+   "shadows": 12,
+   "clarity": -8,
+   "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+   "lutName": "K-Portra 400",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 30,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 40,
+     "saturation": 10,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 48,
+     "saturation": 10,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 26,
+   "grainSize": 35,
+   "vignetteAmount": -14,
+   "halationAmount": 12,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 42,
+    "highlightSaturation": 16,
+    "shadowHue": 35,
+    "shadowSaturation": 10
+   },
+   "rezeptbuchJpegBelichtung": 0.1,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_portraet-weich_1980er-abzug": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": -2,
+   "saturation": 8,
+   "highlights": -12,
+   "shadows": 12,
+   "clarity": -8,
+   "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+   "lutName": "K-Portra 400",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 260,
+     "saturation": 16,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 330,
+     "saturation": 6,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 16,
+   "vignetteAmount": -10,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 40,
+    "highlightSaturation": 4,
+    "shadowHue": 260,
+    "shadowSaturation": 4
+   },
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_portraet-weich_1990er-kompakt": {
+   "exposure": 1.0,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "contrast": -8,
+   "saturation": 0,
+   "highlights": -12,
+   "shadows": 12,
+   "clarity": -8,
+   "lutPath": "@@FILM_LUT@@K-Portra 400.cube",
+   "lutName": "K-Portra 400",
+   "lutSize": 25,
+   "lutIntensity": 100,
+   "lutIsSceneReferred": true,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 160,
+     "saturation": 32,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 45,
+     "saturation": 14,
+     "luminance": 0
+    }
+   },
+   "grainAmount": 10,
+   "grainSize": 20,
+   "vignetteAmount": -8,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 3,
+    "shadowHue": 160,
+    "shadowSaturation": 5
+   },
+   "rezeptbuchJpegBelichtung": 0.25,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_schwarzweiss-koernig": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "monochromeEnabled": true,
+   "monochromeFilm": "panchromatic",
+   "monochromeFilterHue": 40,
+   "monochromeFilterStrength": 40,
+   "contrast": 22,
+   "blacks": -6,
+   "grainAmount": 35,
+   "grainSize": 35,
+   "grainRoughness": 55,
+   "rezeptbuchJpegBelichtung": 0
+  },
+  "k20d_schwarzweiss-koernig_1930er-silber": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "monochromeEnabled": true,
+   "monochromeFilm": "orthoPanchromatic",
+   "monochromeFilterHue": 40,
+   "monochromeFilterStrength": 40,
+   "contrast": 30,
+   "blacks": -6,
+   "grainAmount": 55,
+   "grainSize": 35,
+   "grainRoughness": 60,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 28,
+    "shadowHue": 35,
+    "shadowSaturation": 20
+   },
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "vignetteAmount": -35,
+   "glowAmount": 12,
+   "sharpness": -10,
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_schwarzweiss-koernig_1950er-abzug": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "monochromeEnabled": true,
+   "monochromeFilm": "panchromatic",
+   "monochromeFilterHue": 40,
+   "monochromeFilterStrength": 40,
+   "contrast": 16,
+   "blacks": -6,
+   "grainAmount": 57,
+   "grainSize": 35,
+   "grainRoughness": 55,
+   "saturation": -24,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 190,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 50,
+     "saturation": 26,
+     "luminance": 0
+    }
+   },
+   "vignetteAmount": -18,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 48,
+    "highlightSaturation": 12,
+    "shadowHue": 40,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 12
+     },
+     {
+      "x": 255,
+      "y": 244
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 222
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_schwarzweiss-koernig_1960er-dia": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "monochromeEnabled": true,
+   "monochromeFilm": "panchromatic",
+   "monochromeFilterHue": 40,
+   "monochromeFilterStrength": 40,
+   "contrast": 28,
+   "blacks": -6,
+   "grainAmount": 49,
+   "grainSize": 35,
+   "grainRoughness": 55,
+   "saturation": -6,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 340,
+     "saturation": 12,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 25,
+     "saturation": 8,
+     "luminance": 0
+    }
+   },
+   "vignetteAmount": -22,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 30,
+    "highlightSaturation": 8,
+    "shadowHue": 350,
+    "shadowSaturation": 6
+   },
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 4
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 10
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 247
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 2
+     },
+     {
+      "x": 255,
+      "y": 242
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_schwarzweiss-koernig_1970er-verblasst": {
+   "exposure": 0.35,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "monochromeEnabled": true,
+   "monochromeFilm": "panchromatic",
+   "monochromeFilterHue": 40,
+   "monochromeFilterStrength": 40,
+   "contrast": 10,
+   "blacks": -6,
+   "grainAmount": 61,
+   "grainSize": 35,
+   "grainRoughness": 55,
+   "saturation": -22,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 30,
+     "saturation": 18,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 40,
+     "saturation": 10,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 48,
+     "saturation": 10,
+     "luminance": 0
+    }
+   },
+   "vignetteAmount": -14,
+   "halationAmount": 12,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 42,
+    "highlightSaturation": 16,
+    "shadowHue": 35,
+    "shadowSaturation": 10
+   },
+   "rezeptbuchJpegBelichtung": -0.15,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 26
+     },
+     {
+      "x": 255,
+      "y": 240
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 224
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_schwarzweiss-koernig_1980er-abzug": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "monochromeEnabled": true,
+   "monochromeFilm": "panchromatic",
+   "monochromeFilterHue": 40,
+   "monochromeFilterStrength": 40,
+   "contrast": 36,
+   "blacks": -6,
+   "grainAmount": 51,
+   "grainSize": 35,
+   "grainRoughness": 55,
+   "saturation": 16,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 260,
+     "saturation": 16,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 330,
+     "saturation": 6,
+     "luminance": 0
+    }
+   },
+   "vignetteAmount": -10,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 40,
+    "highlightSaturation": 4,
+    "shadowHue": 260,
+    "shadowSaturation": 4
+   },
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 252
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 243
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ]
+   },
+   "curveMode": "point"
+  },
+  "k20d_schwarzweiss-koernig_1990er-kompakt": {
+   "exposure": 0.5,
+   "baselineExposure": true,
+   "toneMapper": "agx",
+   "monochromeEnabled": true,
+   "monochromeFilm": "panchromatic",
+   "monochromeFilterHue": 40,
+   "monochromeFilterStrength": 40,
+   "contrast": 30,
+   "blacks": -6,
+   "grainAmount": 45,
+   "grainSize": 20,
+   "grainRoughness": 55,
+   "saturation": 8,
+   "curves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "colorGrading": {
+    "balance": 0,
+    "blending": 50,
+    "global": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "shadows": {
+     "hue": 160,
+     "saturation": 32,
+     "luminance": 0
+    },
+    "midtones": {
+     "hue": 0,
+     "saturation": 0,
+     "luminance": 0
+    },
+    "highlights": {
+     "hue": 45,
+     "saturation": 14,
+     "luminance": 0
+    }
+   },
+   "vignetteAmount": -8,
+   "monochromeToning": {
+    "balance": 0,
+    "highlightHue": 45,
+    "highlightSaturation": 3,
+    "shadowHue": 160,
+    "shadowSaturation": 5
+   },
+   "rezeptbuchJpegBelichtung": 0,
+   "pointCurves": {
+    "luma": [
+     {
+      "x": 0,
+      "y": 8
+     },
+     {
+      "x": 255,
+      "y": 250
+     }
+    ],
+    "red": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "green": [
+     {
+      "x": 0,
+      "y": 9
+     },
+     {
+      "x": 255,
+      "y": 255
+     }
+    ],
+    "blue": [
+     {
+      "x": 0,
+      "y": 6
+     },
+     {
+      "x": 255,
+      "y": 246
+     }
+    ]
+   },
+   "curveMode": "point"
+  }
+ }
+}

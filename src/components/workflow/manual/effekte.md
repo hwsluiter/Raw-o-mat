@@ -20,13 +20,13 @@ Die Farb-Effekte setzen nur eine Farbtabelle (LUT). Belichtung, Weißabgleich, K
 | Spielzeugkamera | Knallige Farben, harter Kontrast, dunkle Ecken. Setzt zusätzlich die Vignette. |
 | Cross-Processing | Diafilm im falschen Entwickler: gelbgrüne Lichter, blaue Schatten. |
 | Bleach Bypass | Entsättigt und hart mit tiefem Schwarz. Setzt zusätzlich Körnung. |
-| Aerochrome-Look | Laub und Gras werden rot bis pink. |
+| Aerochrome-Look | Laub und Gras werden rot bis pink, auch gelbgrünes Laub. Himmel bleibt blau. |
 | Purple (Grün wird Violett) | Grün wird violett, Blau wird grün, Gelb wird pink, Rot bleibt. |
 | Redscale | Alles in Rot, Orange und Gelb. |
 | Zweifarben-Film | Nur Rotorange und Blaugrün, wie frühe Farbfilme. |
 | Wärmebild | Helligkeit als Palette von Schwarz über Violett und Orange bis Weiß. |
 | Cyanotypie | Einfarbig in Preußischblau. |
-| Solarisation | Helle Bereiche kippen ins Negativ, schwarzweiß. |
+| Solarisation | Alles heller als ein dunkles Mittelgrau kippt ins Negativ, schwarzweiß. |
 | Pop-Art 1 bis 4 | Vier flache Knallfarben je nach Helligkeit, in vier Farbkombinationen. |
 
 ## Retro-Paletten, Raster und Bild-Effekte
@@ -62,7 +62,7 @@ Hinweise dazu:
 - Solange eine Retro-Palette gewählt ist, bestimmt die **Auflösung** die Kästchengröße. Der Regler **Stärke** von Verpixeln wirkt dann nicht auf das ganze Bild.
 - Die Vorgaben schalten Körnung und eine gewählte LUT ab, weil beides das Raster stört. Schärfe und Klarheit lässt du am besten auf 0, sonst fransen die Kästchen an Kanten leicht aus.
 - Kontrast und Belichtung wirken vor der Palette. Mit ihnen steuerst du, welche Flächen welche Farbe bekommen.
-- Der Regler **Stärke** an der Vorgabe ist hier nicht sinnvoll, weil sich Paletten nicht mischen lassen. Zum Entfernen die Retro-Palette auf **Aus** stellen.
+- Der Regler **Stärke** an der Vorgabe ändert hier nur die Kästchengröße und die Raster-Stärke. Palette und Rastermuster bleiben, weil sich Paletten nicht mischen lassen. Zum Entfernen die Retro-Palette auf **Aus** stellen.
 - Bei Pop-Art-Raster, Glitch, Ölfarbe und Light Leak gibt es keine Kästchen, der Regler Auflösung ist dort ausgeblendet. **Raster-Stärke** regelt die Stärke des Effekts: bei Glitch den Versatz, bei Ölfarbe die Pinselgröße, bei Light Leak die Helligkeit.
 - Glitch verschiebt immer dieselben Zeilen, das Muster ist nicht zufällig. So sieht der Export genauso aus wie die Vorschau.
 - Light Leak kommt immer von links. Für eine andere Seite das Bild vorher drehen oder spiegeln.
