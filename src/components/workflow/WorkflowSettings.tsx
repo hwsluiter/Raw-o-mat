@@ -128,7 +128,8 @@ function DuplicatesDialog({ isOpen, onClose }: { isOpen: boolean; onClose(): voi
                     checked={!excluded.has(gi)}
                     onChange={(e) => {
                       const s = new Set(excluded);
-                      e.target.checked ? s.delete(gi) : s.add(gi);
+                      if (e.target.checked) s.delete(gi);
+                      else s.add(gi);
                       setExcluded(s);
                     }}
                   />

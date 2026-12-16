@@ -2,10 +2,17 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 15.12.2026, Abgleich mit RapidRAW
+
+- Raw-o-mat beruht jetzt auf dem RapidRAW-Stand vom 15.12.2026 (vorher 30.11.2026). Neu vom Original sind unter anderem ein Verlauf-Menü und die Fotobibliothek mit Alben und Schlagworten.
+- **XMP-Dateien**: Die Benennung wie bei darktable (`P1040001.RW2.xmp`) macht das Original jetzt selbst. Die eigene Raw-o-mat-Regel dafür ist entfallen.
+- **Ablageart**: steht jetzt als eigener Eintrag in der `.rrdata`-Datei statt als Schlagwort, siehe „Dateien von Raw-o-mat“.
+- **Velvia** und die mitgelieferten Bildstile arbeiten wie bisher, sind im Programmcode aber in eigene Dateien ausgelagert, damit künftige Abgleiche leichter werden.
+
 ## 15.12.2026, Bearbeitung zieht zur Archivkopie, Doppel-Import-Schutz nachgeprüft
 
 - **Umzug**: Ist ein Bild im Eingang bearbeitet und liegt schon im Archiv, wandert die Bearbeitung zur Archivkopie. Bisher ging sie mit der Eingangsdatei in den Papierkorb. Sind beide bearbeitet, fragt Raw-o-mat nach dem Umzug, welche Bearbeitung gelten soll. Siehe [Umzug](#umzug).
-- **darktable**: Mit eingeschaltetem XMP-Sync liest Raw-o-mat jetzt auch die Farbmarkierungen aus darktable-XMPs. Siehe [Dateien von Raw-o-mat](#dateien).
+- **darktable**: Mit eingeschaltetem XMP-Sync werden jetzt auch die Farbmarkierungen aus darktable-XMPs gelesen. Das macht seit dem Abgleich das Original selbst. Siehe [Dateien von Raw-o-mat](#dateien).
 - **Papierkorb**: Liegt dort schon eine Datei gleichen Namens, bekommen Bild und Begleitdateien jetzt dieselbe Nummer (`P1_2.DNG` und `P1_2.DNG.rrdata`). So passt die Bearbeitung beim Zurückholen von Hand zum Bild.
 - **Import**: Besteht ein Import nur aus schon bekannten Bildern, steht im Prüfbericht „Nichts kopiert“ statt „0 von 0 Dateien fehlerfrei“.
 - **Umzug**: Steigt eine Archivkopie auf, ziehen jetzt auch die Bearbeitungen ihrer virtuellen Kopien mit.

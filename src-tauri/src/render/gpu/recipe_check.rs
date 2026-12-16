@@ -46,6 +46,7 @@ fn context() -> Option<GpuContext> {
         experimental_features: wgpu::ExperimentalFeatures::default(),
         memory_hints: wgpu::MemoryHints::Performance,
         trace: wgpu::Trace::Off,
+        default_queue: wgpu::QueueDescriptor::default(),
     }))
     .ok()?;
     Some(GpuContext {
@@ -101,6 +102,7 @@ fn render(
             | wgpu::TextureUsages::COPY_SRC
             | wgpu::TextureUsages::STORAGE_BINDING,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     });
     context.queue.write_texture(
         wgpu::TexelCopyTextureInfo {
@@ -139,6 +141,8 @@ fn render(
         height,
         transform_key: 1,
         source_identity: 1,
+        noise_key: 0,
+        scale: 1.0,
     };
     let lut = adjustments["lutPath"]
         .as_str()

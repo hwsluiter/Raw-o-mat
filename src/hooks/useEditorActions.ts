@@ -4,7 +4,13 @@ import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 import { TFunction } from 'i18next';
 import { SignalHigh, SignalLow, SignalMedium } from 'lucide-react';
-import { useEditorStore, debouncedSave, debouncedSetHistory, getZoomContentSize } from '../store/useEditorStore';
+import {
+  useEditorStore,
+  debouncedSave,
+  debouncedSetHistory,
+  getZoomContentSize,
+  markHistoryRecord,
+} from '../store/useEditorStore';
 import { useLibraryStore } from '../store/useLibraryStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { adjustmentsFromMetadata, getDefaultAdjustmentsFor } from '../utils/developDefaults';
@@ -29,8 +35,9 @@ import originalAdjustmentKeys from '../utils/originalAdjustmentKeys.json';
 import { CompareMode } from '../types/settings';
 import { Invokes } from '../types/invokes';
 import { Option, Panel } from '../types/ui';
-import { SelectedImage } from '../types/editor';
+import { HistoryRecord, SelectedImage } from '../types/editor';
 import { globalImageCache } from '../utils/ImageLRUCache';
+import { withAnchors } from '../utils/maskUtils';
 import { getDevicePixelRatio } from '../utils/displayScale';
 import {
   photoEditorImage,
@@ -173,7 +180,7 @@ export const reloadAdjustmentsForPaths = async (paths: string[]) => {
     if (meta.adjustments && !meta.adjustments.is_null) {
       const normalized = normalizeLoadedAdjustments(meta.adjustments);
       setEditor({ adjustments: normalized });
-      resetHistory(normalized);
+      resetHistory(normalized, selectedImage.path, true);
     }
   }
   if (libraryActivePath && paths.includes(libraryActivePath)) {
@@ -222,11 +229,11 @@ export function useEditorActions() {
   const setEditor = useEditorStore((s) => s.setEditor);
 
   const setAdjustments = useCallback(
-    (value: Partial<Adjustments> | ((prev: Adjustments) => Adjustments), label?: string) => {
+    (value: Partial<Adjustments> | ((prev: Adjustments) => Adjustments), label?: string, record?: HistoryRecord) => {
       // A labelled action gets its own history step instead of merging with pending slider edits.
       if (label) debouncedSetHistory.flush();
       const prev = useEditorStore.getState().adjustments;
-      const newAdjustments = typeof value === 'function' ? value(prev) : { ...prev, ...value };
+      const newAdjustments = withAnchors(typeof value === 'function' ? value(prev) : { ...prev, ...value });
       if (newAdjustments === prev) return;
       // Quick edits of one slider merge into one step; a different slider starts a new
       // step, so undo never lands on a mix of two half-finished edits.
@@ -238,6 +245,7 @@ export function useEditorActions() {
         pendingHistoryKeys = null;
       }
       pendingHistoryKeys = new Set([...(pendingHistoryKeys ?? []), ...changed]);
+      if (record) markHistoryRecord(newAdjustments, record);
       debouncedSetHistory(newAdjustments, label);
       setEditor((state) => {
         return {
@@ -277,8 +285,8 @@ export function useEditorActions() {
 
   const handleAutoAdjustments = useCallback(
     async (mode: AutoAdjustMode = AutoAdjustMode.Normal) => {
-      const selectedImage = useEditorStore.getState().selectedImage;
-      if (!selectedImage?.isReady) return;
+      const state = useEditorStore.getState();
+      if (!state.selectedImage?.isReady) return;
       try {
         const autoAdjustments: Adjustments = await invoke(Invokes.CalculateAutoAdjustments, {
           jsAdjustments: useEditorStore.getState().adjustments,
@@ -300,7 +308,8 @@ export function useEditorActions() {
   );
 
   const handleAutoStraighten = useCallback(async () => {
-    const { selectedImage, isAutoStraightening } = useEditorStore.getState();
+    const state = useEditorStore.getState();
+    const { selectedImage, isAutoStraightening } = state;
     if (!selectedImage || isAutoStraightening) return;
     setEditor({ isAutoStraightening: true });
     try {
@@ -382,7 +391,7 @@ export function useEditorActions() {
           if (selectedImage && pathsToReset.includes(selectedImage.path)) {
             const resetData = { ...(await resetTarget(selectedImage.path)), aiPatches: [] };
             if (useEditorStore.getState().selectedImage?.path !== selectedImage.path) return;
-            resetHistory(resetData);
+            resetHistory(resetData, selectedImage.path, true);
             setEditor({ adjustments: resetData });
           }
         })
@@ -449,7 +458,7 @@ export function useEditorActions() {
       }
       if (batchPaths.length === 0) return;
       batchPaths.forEach((p) => globalImageCache.delete(p));
-      invoke(Invokes.ApplyAdjustmentsToPaths, { paths: batchPaths, adjustments: patch })
+      invoke(Invokes.ApplyAdjustmentsToPaths, { paths: batchPaths, adjustments: patch, historyKind: 'edit' })
         .then(() => reloadAdjustmentsForPaths(batchPaths))
         .catch((err) => toast.error(`Failed to apply adjustments: ${err}`));
     },
@@ -520,7 +529,11 @@ export function useEditorActions() {
         debouncedSave.flush();
       }
 
-      invoke(Invokes.ApplyAdjustmentsToPaths, { paths: pathsToUpdate, adjustments: adjustmentsToApply })
+      invoke(Invokes.ApplyAdjustmentsToPaths, {
+        paths: pathsToUpdate,
+        adjustments: adjustmentsToApply,
+        historyKind: 'paste',
+      })
         .then(async () => {
           if (!openPath) return;
           const meta: any = await invoke(Invokes.LoadMetadata, { path: openPath });

@@ -46,6 +46,7 @@ fn context() -> Option<GpuContext> {
         experimental_features: wgpu::ExperimentalFeatures::default(),
         memory_hints: wgpu::MemoryHints::Performance,
         trace: wgpu::Trace::Off,
+        default_queue: wgpu::QueueDescriptor::default(),
     }))
     .ok()?;
     Some(GpuContext {
@@ -104,6 +105,7 @@ fn render(context: &GpuContext, adjustments: serde_json::Value) -> Vec<u8> {
             | wgpu::TextureUsages::COPY_SRC
             | wgpu::TextureUsages::STORAGE_BINDING,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     });
     let picture = test_picture();
     context.queue.write_texture(
@@ -143,6 +145,8 @@ fn render(context: &GpuContext, adjustments: serde_json::Value) -> Vec<u8> {
         height: HEIGHT,
         transform_key: 1,
         source_identity: 1,
+        noise_key: 0,
+        scale: 1.0,
     };
     let request = RenderRequest {
         adjustments: get_all_adjustments_from_json(

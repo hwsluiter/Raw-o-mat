@@ -96,10 +96,23 @@ struct GroupPlan {
     originals: Vec<PathBuf>,
 }
 
+/// Reads `xmp:Rating` (attribute or element form) from XMP text. Kept here
+/// so the workflow does not depend on upstream's XMP internals.
+fn extract_xmp_rating(content: &str) -> Option<i8> {
+    for (open, close) in [("xmp:Rating=\"", '"'), ("<xmp:Rating>", '<')] {
+        if let Some(idx) = content.find(open) {
+            let start = idx + open.len();
+            let end = content[start..].find(close).map(|i| start + i)?;
+            return content[start..end].trim().parse().ok();
+        }
+    }
+    None
+}
+
 fn xmp_rating(path: &Path) -> Option<i8> {
-    let xmp = crate::metadata::xmp::resolve_xmp_path(path)?;
-    let c = fs::read_to_string(xmp).ok()?;
-    crate::metadata::xmp::extract_xmp_rating(&c)
+    crate::metadata::xmp::associated_xmp_paths(path)
+        .into_iter()
+        .find_map(|xmp| extract_xmp_rating(&fs::read_to_string(xmp).ok()?))
 }
 
 /// Highest rating of the group; -1 = rejected (only if no file has stars).
@@ -108,8 +121,8 @@ pub fn group_rating(g: &Group) -> i8 {
     let mut rejected = false;
     for m in &g.members {
         let meta = load_primary_metadata(&m.path);
-        best = best.max(meta.rating as i8);
-        if meta.flag == Some(ImageFlag::Reject) {
+        best = best.max(meta.meta.rating as i8);
+        if meta.meta.flag == Some(ImageFlag::Reject) {
             rejected = true;
         }
         match xmp_rating(&m.path) {
@@ -129,7 +142,7 @@ pub fn group_rating(g: &Group) -> i8 {
 
 fn rating_of_file(path: &Path) -> i8 {
     let meta = load_primary_metadata(path);
-    let mut r = meta.rating as i8;
+    let mut r = meta.meta.rating as i8;
     if let Some(x) = xmp_rating(path)
         && x > r
     {
@@ -568,9 +581,9 @@ fn carry_edit(
         copy_verified(f, &renamed_sidecar(f, src, archived, dir))?;
     }
     update_primary_metadata(archived, true, |m| {
-        m.rating = rating;
-        if m.flag == Some(ImageFlag::Reject) {
-            m.flag = None;
+        m.meta.rating = rating;
+        if m.meta.flag == Some(ImageFlag::Reject) {
+            m.meta.flag = None;
         }
     })
     .map_err(|e| e.to_string())?;
@@ -691,7 +704,7 @@ pub async fn workflow_move_run(
                                         let _ = super::move_file(&s, &sd);
                                     }
                                     let r = g.rating.max(0) as u8;
-                                    let _ = update_primary_metadata(&dest, true, |m| m.rating = r);
+                                    let _ = update_primary_metadata(&dest, true, |m| m.meta.rating = r);
                                     let _ = book.moved(
                                         &existing.to_string_lossy(),
                                         &dest.to_string_lossy(),
@@ -810,9 +823,9 @@ pub async fn workflow_move_run(
                 if g.rating > 0 {
                     let r = g.rating as u8;
                     let _ = update_primary_metadata(&target, true, |m| {
-                        m.rating = r;
-                        if m.flag == Some(ImageFlag::Reject) {
-                            m.flag = None;
+                        m.meta.rating = r;
+                        if m.meta.flag == Some(ImageFlag::Reject) {
+                            m.meta.flag = None;
                         }
                     });
                 }

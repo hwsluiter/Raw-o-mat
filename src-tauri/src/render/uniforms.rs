@@ -132,7 +132,7 @@ pub struct GlobalAdjustments {
     pub lut_is_scene_referred: u32,
     pub vignette_center_x: f32,
     pub vignette_center_y: f32,
-    pub velvia_strength: f32,
+    _pad_lut5: f32,
 
     pub hdr_headroom: f32,
     pub output_peak: f32,
@@ -146,7 +146,7 @@ pub struct GlobalAdjustments {
     pub source_peak: f32,
     pub grain_shift_x: f32,
     pub grain_shift_y: f32,
-    pub velvia_bias: f32,
+    pub texel_scale: f32,
     pub color_grading_shadows: ColorGradeSettings,
     pub color_grading_midtones: ColorGradeSettings,
     pub color_grading_highlights: ColorGradeSettings,
@@ -179,6 +179,9 @@ pub struct GlobalAdjustments {
 
     pub monochrome: MonochromeSettings,
     pub frame_view: [[f32; 4]; 2],
+    /// Raw-o-mat: own block at the very end, so upstream padding changes never collide.
+    /// x = Velvia strength, y = Velvia bias, z and w are free.
+    pub raw_o_mat: [f32; 4],
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, Pod, Zeroable, Default)]
@@ -784,11 +787,7 @@ fn get_global_adjustments_from_json(
         lut_is_scene_referred,
         vignette_center_x: get_val("vignette", "vignetteCenterX", 1.0, Some(0.5)),
         vignette_center_y: get_val("vignette", "vignetteCenterY", 1.0, Some(0.5)),
-        velvia_strength: if is_monochrome {
-            0.0
-        } else {
-            get_val("colorPresence", "velviaStrength", 100.0, None)
-        },
+        _pad_lut5: 0.0,
 
         hdr_headroom: headroom.ratio(),
         output_peak: if headroom.is_hdr() {
@@ -810,7 +809,7 @@ fn get_global_adjustments_from_json(
         source_peak,
         grain_shift_x: 0.0,
         grain_shift_y: 0.0,
-        velvia_bias: get_val("colorPresence", "velviaBias", 100.0, Some(100.0)),
+        texel_scale: 1.0,
         color_grading_shadows: if color_grading_visible {
             parse_color_grade_settings(&cg_obj["shadows"])
         } else {
@@ -884,6 +883,16 @@ fn get_global_adjustments_from_json(
             MonochromeSettings::default()
         },
         frame_view: [[0.0; 4]; 2],
+        raw_o_mat: [
+            if is_monochrome {
+                0.0
+            } else {
+                get_val("colorPresence", "velviaStrength", 100.0, None)
+            },
+            get_val("colorPresence", "velviaBias", 100.0, Some(100.0)),
+            0.0,
+            0.0,
+        ],
     }
 }
 

@@ -376,12 +376,15 @@ pub fn stylise(
     session: &mut ort::session::Session,
     content: Rgb32FImage,
     params: &Params,
-    progress: &(dyn Fn(f32) + Sync),
+    progress: &(dyn Fn(f32) -> bool + Sync),
 ) -> Result<Rgb32FImage, String> {
     let (w, h) = content.dimensions();
     let mut style = load_style(params)?;
     match_colour(&mut style, content.as_raw(), params.colour_match);
-    progress(0.1);
+    // upstream's progress callback answers false once the run was cancelled
+    if !progress(0.1) {
+        return Err("Generation was cancelled".to_string());
+    }
 
     let content = Array4::from_shape_vec((1, h as usize, w as usize, 3), content.into_raw())
         .map_err(|e| e.to_string())?;
@@ -403,7 +406,7 @@ pub fn stylise(
         ));
     }
     let data: Vec<f32> = painted.iter().map(|&v| decode(v)).collect();
-    progress(0.95);
+    let _ = progress(0.95);
     Rgb32FImage::from_raw(shape[2] as u32, shape[1] as u32, data)
         .ok_or_else(|| "Style transfer result does not match its dimensions".to_string())
 }
@@ -535,7 +538,7 @@ fn run(
     session: &Session,
     base: &DynamicImage,
     params: &Params,
-    progress: &(dyn Fn(f32) + Sync),
+    progress: &(dyn Fn(f32) -> bool + Sync),
 ) -> Result<Rgb32FImage, String> {
     let content = model_input(base, params.edge);
     let mut session = session.lock().unwrap_or_else(|e| e.into_inner());
@@ -854,7 +857,7 @@ mod tests {
                 &mut session,
                 model_input(&base, params.edge),
                 &params,
-                &|_| {},
+                &|_| true,
             )
             .unwrap();
             println!(

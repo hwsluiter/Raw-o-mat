@@ -22,6 +22,7 @@ macro_rules! cli_eprintln {
 mod adjustments;
 mod ai;
 mod app;
+mod catalog;
 mod decode;
 mod effects;
 mod export;
@@ -144,7 +145,10 @@ pub fn run() {
     #[cfg(target_os = "linux")]
     {
         if !is_headless {
-            builder = builder.plugin(tauri_plugin_wayland_nvidia_quirk::init());
+            builder = builder.setup(|app| {
+                platform::wayland_nvidia_quirk::setup(app.handle());
+                Ok(())
+            });
         }
     }
 
@@ -272,24 +276,17 @@ pub fn run() {
 
             if !is_headless {
                 crate::integrations::immich::start(&app_handle);
+                crate::catalog::init(&app_handle);
             }
 
             if let Ok(cache_dir) = app_handle.path().app_cache_dir() {
                 crate::ai::denoise::initialize_cache_dir(&cache_dir);
                 crate::ai::upscale::initialize_cache_dir(&cache_dir);
+                crate::ai::shake_reduction::initialize_cache_dir(&cache_dir);
                 crate::ai::paint_style::initialize_cache_dir(&cache_dir);
                 crate::effects::maps::initialize_cache_dir(cache_dir.clone());
                 crate::metadata::exif_cache::initialize_cache_dir(cache_dir.clone());
                 crate::app::storage::initialize_caches(cache_dir);
-            }
-
-            {
-                let disks_app_handle = app_handle.clone();
-                std::thread::spawn(move || {
-                    let disks = sysinfo::Disks::new_with_refreshed_list();
-                    let state = disks_app_handle.state::<AppState>();
-                    *state.disks_cache.lock().unwrap() = Some(disks);
-                });
             }
 
             if let Ok(config_dir) = app_handle.path().app_config_dir() {
@@ -367,7 +364,7 @@ pub fn run() {
                 );
                 log::info!(
                     "Wayland Nvidia quirk status: {:?}",
-                    tauri_plugin_wayland_nvidia_quirk::status()
+                    platform::wayland_nvidia_quirk::status()
                 );
             }
 
@@ -402,6 +399,7 @@ pub fn run() {
             library::thumbnails::start_thumbnail_workers(app_handle.clone());
             library::listing::start_metadata_workers(app_handle.clone());
             ai::jobs::start_worker(app_handle.clone());
+            crate::catalog::start();
 
             let window_cfg = app.config().app.windows.first().unwrap().clone();
             let decorations = settings.decorations.unwrap_or(window_cfg.decorations);
@@ -609,13 +607,11 @@ pub fn run() {
             export_task_token: Arc::new(Mutex::new(None)),
             merge_session: Arc::new(Mutex::new(None)),
             merge_generation: Arc::new(AtomicU64::new(0)),
-            indexing_task_handle: Mutex::new(None),
             lut_cache: Mutex::new(LutCache::new(LUT_CACHE_BUDGET_BYTES)),
             swatch_lut_cache: Mutex::new(LutCache::new(SWATCH_LUT_CACHE_BUDGET_BYTES)),
             pending_open_paths: Mutex::new(Vec::new()),
             open_generation: AtomicUsize::new(0),
             pending_edit_session: Mutex::new(None),
-            thumbnail_cancellation_token: Arc::new(AtomicBool::new(false)),
             thumbnail_progress: Mutex::new(ThumbnailProgressTracker { total: 0, completed: 0 }),
             preview_worker_tx: Mutex::new(None),
             analytics_worker_tx: Mutex::new(None),
@@ -628,9 +624,11 @@ pub fn run() {
             image_load_epoch: AtomicUsize::new(0),
             full_warped_cache: Mutex::new(None),
             full_warped_build_lock: Mutex::new(()),
+            lazy_mask_source_cache: Mutex::new(None),
+            lazy_mask_source_lock: Mutex::new(()),
             wgpu_presented_generation: AtomicUsize::new(usize::MAX),
-            patched_cache: Mutex::new(None),
-            cleanup_source_cache: Mutex::new(None),
+            base_cache: Mutex::new(None),
+            base_build_lock: Mutex::new(()),
             working_cache: Mutex::new(None),
             decoded_image_cache: Mutex::new(DecodedImageCache::new(5)),
             decode_flights: Default::default(),
@@ -638,8 +636,6 @@ pub fn run() {
             thumbnail_manager: ThumbnailManager::new(),
             memory_budget: crate::app::memory_budget::MemoryBudget::from_total_ram(0.6),
             metadata_manager: MetadataManager::new(),
-            disks_cache: Mutex::new(None),
-            disks_cache_refreshing: AtomicBool::new(false),
             camera_session: Mutex::new(integrations::tethering::CameraSession::new()),
             viewer: Mutex::new(ViewerState {
                 background: render::gpu::display::DisplayTransform::default().bg_secondary,
@@ -675,6 +671,7 @@ pub fn run() {
             render::commands::subscribe_analytics,
             render::commands::generate_preview_for_path,
             library::presets::generate_preset_preview,
+            render::commands::warp_grid,
             render::commands::generate_uncropped_preview,
             app::logging::get_log_file_path,
             app::logging::frontend_log,
@@ -694,7 +691,6 @@ pub fn run() {
             render::commands::get_image_dimensions,
             platform::main_window::frontend_ready,
             platform::haptics::haptic,
-            library::thumbnails::cancel_thumbnail_generation,
             render::commands::update_wgpu_transform,
             render::commands::release_original_preview,
             platform::viewer_window::open_viewer_window,
@@ -727,6 +723,7 @@ pub fn run() {
             ai::commands::get_depth_preview,
             ai::denoise::clear_ai_denoise_cache,
             ai::upscale::clear_ai_upscale_cache,
+            ai::shake_reduction::clear_ai_shake_reduction_cache,
             ai::paint_style::clear_paint_style_cache,
             ai::paint_style::paint_style_template_preview,
             ai::jobs::get_ai_jobs_status,
@@ -738,10 +735,7 @@ pub fn run() {
             ai::jobs::retry_failed_ai_jobs,
             ai::commands::cancel_ai_task,
             retouch::inpainting::invoke_generative_replace_with_mask_def,
-            retouch::inpainting::generate_manual_cleanup_patch,
             retouch::inpainting::find_clone_source,
-            retouch::inpainting::generate_liquify_patch,
-            retouch::inpainting::generate_retouch_patch,
             decode::image_loader::load_image,
             decode::image_loader::is_image_cached,
             decode::image_preload::preload_images,
@@ -759,10 +753,14 @@ pub fn run() {
             adjustments::auto_straighten::calculate_auto_straighten,
             library::sidecars::apply_auto_straighten_to_paths,
             masks::generation::generate_mask_overlay,
+            masks::anchor::reanchor_sub_masks,
+            masks::anchor::reanchor_relight_lights,
+            masks::anchor::anchored_boxes,
             masks::generation::sample_mask_reference,
             library::listing::update_exif_fields,
             library::listing::get_supported_file_types,
             library::listing::read_exif_for_paths,
+            library::listing::read_sort_values,
             library::listing::list_images_in_dir,
             library::listing::list_images_recursive,
             library::folders::get_folder_tree,
@@ -770,6 +768,8 @@ pub fn run() {
             library::folders::get_pinned_folder_trees,
             library::thumbnails::update_thumbnail_queue,
             library::folders::create_folder,
+            library::folders::move_folder,
+            library::folders::copy_folder,
             library::folders::delete_folder,
             library::file_ops::copy_files,
             library::file_ops::move_files,
@@ -807,15 +807,61 @@ pub fn run() {
             library::file_ops::import_files,
             library::sidecars::create_virtual_copy,
             library::albums::get_albums,
-            library::albums::save_albums,
+            library::albums::album_create,
+            library::albums::album_update,
+            library::albums::album_delete,
+            library::albums::album_restore,
             library::albums::add_to_album,
+            library::albums::album_remove,
             library::albums::set_opened_album,
             library::albums::get_album_images,
-            library::tagging::start_background_indexing,
+            library::history::history_list,
+            library::history::history_state,
+            library::history::history_clear,
+            library::history::snapshot_list,
+            library::history::snapshot_create,
+            library::history::snapshot_from_step,
+            library::history::snapshot_rename,
+            library::history::snapshot_update,
+            library::history::snapshot_delete,
+            library::history::snapshot_state,
+            library::history::snapshot_to_virtual_copy,
             library::tagging::clear_ai_tags,
             library::tagging::clear_all_tags,
-            library::tagging::add_tag_for_paths,
-            library::tagging::remove_tag_for_paths,
+            library::tagging::add_keywords_for_paths,
+            library::tagging::remove_keywords_for_paths,
+            catalog::background::note_user_activity,
+            catalog::folders::library_roots,
+            catalog::folders::library_rescan,
+            catalog::jobs::library_cancel_job,
+            catalog::query::library_query,
+            catalog::facets::library_list,
+            catalog::facets::library_counts,
+            catalog::facets::library_facets,
+            catalog::facets::library_facet_kinds,
+            catalog::facets::library_complete,
+            catalog::keywords::keyword_tree,
+            catalog::keywords::keyword_create,
+            catalog::keywords::keyword_rename,
+            catalog::keywords::keyword_move,
+            catalog::keywords::keyword_merge,
+            catalog::keywords::keyword_delete,
+            catalog::keywords::keyword_restore,
+            catalog::keywords::keyword_set_synonyms,
+            catalog::keywords::keyword_set_flags,
+            catalog::keywords::keyword_export_list,
+            catalog::keywords::keyword_import_list,
+            catalog::suggest::keyword_suggestions,
+            catalog::suggest::keyword_dismiss_suggestion,
+            catalog::duplicates::duplicates_find,
+            catalog::iptc::set_meta_for_paths,
+            catalog::iptc::load_meta_for_paths,
+            catalog::importers::apply::import_catalog_preview,
+            catalog::importers::apply::import_catalog_apply,
+            catalog::importers::linked::linked_sync,
+            catalog::importers::linked::unlink_catalog,
+            catalog::lrbridge::lr_bridge_status,
+            catalog::lrbridge::lr_bridge_install_plugin,
             library::culling::cull_images,
             adjustments::lens_correction::get_lensfun_makers,
             adjustments::lens_correction::get_lensfun_lenses_for_maker,
@@ -849,6 +895,7 @@ pub fn run() {
             video::commands::video_ffmpeg_version,
             video::encoders::video_encoders,
             video::commands::video_probe,
+            video::commands::video_existing_files,
             video::commands::video_seek,
             video::commands::video_filmstrip,
             video::commands::video_waveform,
@@ -856,6 +903,9 @@ pub fn run() {
             video::beats::video_beats,
             video::audio::video_audio_chunk,
             video::audio::video_duck_curves,
+            video::audio::video_item_loudness,
+            video::separation::video_separate,
+            video::separation::video_separation_status,
             video::captions::video_transcribe,
             video::captions::video_cancel_transcription,
             video::captions::video_speech_model_ready,
@@ -863,6 +913,8 @@ pub fn run() {
             video::captions::video_write_subtitles,
             video::project_files::video_save_project,
             video::project_files::video_project_saved,
+            video::history::video_history_load,
+            video::history::video_history_save,
             video::project_files::video_load_project,
             video::project_files::video_recent_projects,
             video::project_files::video_remove_recent_project,
@@ -922,6 +974,9 @@ pub fn run() {
                     api.prevent_exit();
                     video::export::cancel_for_exit(app_handle);
                     video::project_files::finish_writes();
+                    metadata::xmp::flush_pending();
+                    catalog::index::flush();
+                    metadata::exif_cache::flush_all_dirty_caches();
                     let code = resolve_exit_code(code, process_exit_code());
                     render::gpu::fallback::abandon_attempt();
 
@@ -934,6 +989,9 @@ pub fn run() {
                 tauri::RunEvent::Exit => {
                     video::export::cancel_for_exit(app_handle);
                     video::project_files::finish_writes();
+                    metadata::xmp::flush_pending();
+                    catalog::index::flush();
+                    metadata::exif_cache::flush_all_dirty_caches();
                     let code = process_exit_code();
                     render::gpu::fallback::abandon_attempt();
 
