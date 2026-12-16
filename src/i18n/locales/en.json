@@ -4220,6 +4220,7 @@
       "statusNew": "new",
       "statusImported": "already imported on {{date}}",
       "statusTrashed": "in trash (imported on {{date}})",
+      "reportNothing": "Nothing copied.",
       "reportOk": "{{ok}} of {{total}} files without errors",
       "reportCopied": "{{ok}} files copied (not verified)",
       "reportFailed": "{{failed}} of {{total}} files failed",

@@ -3,7 +3,7 @@
 
 use super::book::{Book, Entry, EntryState, read_facts};
 use super::config::{Profile, load_config};
-use super::trash::to_trash_in;
+use super::trash::group_to_trash;
 use super::{hash_file, image_kind};
 use crate::metadata::sidecar::update_primary_metadata;
 use rayon::prelude::*;
@@ -415,13 +415,11 @@ pub async fn workflow_duplicates_apply(
                     .map(|s| p.with_file_name(format!("{name}{s}")))
                     .filter(|s| s.exists())
                     .collect();
-                match to_trash_in(&profile, &p, &trash_dir) {
+                let group: Vec<PathBuf> = std::iter::once(p.clone()).chain(side).collect();
+                match group_to_trash(&profile, &group, &trash_dir).swap_remove(0) {
                     Ok(dest) => {
                         res.trashed += 1;
                         let _ = book.moved(&f.path, &dest.to_string_lossy(), EntryState::Trashed);
-                        for s in side {
-                            let _ = to_trash_in(&profile, &s, &trash_dir);
-                        }
                     }
                     Err(e) => res.errors.push(e),
                 }

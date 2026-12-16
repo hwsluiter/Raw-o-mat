@@ -30,19 +30,53 @@ pub fn trash_dir_for(profile: &Profile, file: &Path) -> PathBuf {
     }
 }
 
-/// Moves a file into the given trash folder and returns the new path. For a whole group work
-/// out the folder once with `trash_dir_for` (while the image still exists and its date can be read),
-/// so image and sidecars end up in the same trash folder.
-pub fn to_trash_in(profile: &Profile, file: &Path, dir: &Path) -> Result<PathBuf, String> {
-    let name = file
-        .file_name()
-        .unwrap_or_default()
-        .to_string_lossy()
-        .to_string();
-    let dest = free_name(dir, &name);
-    move_file(file, &dest)?;
-    log(profile, &dest);
-    Ok(dest)
+/// `name` with the number free_name would add: `P1.RW2` -> `P1_2.RW2` (1 = unchanged).
+fn numbered(name: &str, n: usize) -> String {
+    if n < 2 {
+        return name.to_string();
+    }
+    match name.find('.') {
+        Some(i) => format!("{}_{n}{}", &name[..i], &name[i..]),
+        None => format!("{name}_{n}"),
+    }
+}
+
+/// Moves files that belong together (image, partner, sidecars) into the trash folder
+/// under one common number, so `P1_2.RW2` keeps its `P1_2.RW2.rrdata` and can be
+/// fetched back by hand. Returns the outcome per file in the order given. Work out the
+/// folder once with `trash_dir_for` while the image still exists and its date can be read.
+pub fn group_to_trash(
+    profile: &Profile,
+    files: &[PathBuf],
+    dir: &Path,
+) -> Vec<Result<PathBuf, String>> {
+    let names: Vec<String> = files
+        .iter()
+        .map(|f| {
+            f.file_name()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .to_string()
+        })
+        .collect();
+    let mut n = 1;
+    while names
+        .iter()
+        .any(|name| dir.join(numbered(name, n)).exists())
+    {
+        n += 1;
+    }
+    files
+        .iter()
+        .zip(&names)
+        .map(|(file, name)| {
+            // two files of the group with the same name: fall back to a free name
+            let dest = free_name(dir, &numbered(name, n));
+            move_file(file, &dest)?;
+            log(profile, &dest);
+            Ok(dest)
+        })
+        .collect()
 }
 
 fn log(profile: &Profile, path: &Path) {
@@ -196,6 +230,32 @@ pub async fn workflow_trash_empty(app_handle: AppHandle) -> Result<TrashInfo, St
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_group_keeps_one_number_in_the_trash() {
+        let tmp = tempfile::tempdir().unwrap();
+        let profile = Profile {
+            trash_root: tmp.path().join("papierkorb").to_string_lossy().to_string(),
+            ..Default::default()
+        };
+        let dir = tmp.path().join("papierkorb").join("2026").join("2026-12");
+        fs::create_dir_all(&dir).unwrap();
+        // an older image of the same name is in the trash already, its edit file is not
+        fs::write(dir.join("P1.DNG"), "alt").unwrap();
+        fs::write(dir.join("P1_2.DNG.rrdata"), "fremd").unwrap();
+        let inbox = tmp.path().join("eingang");
+        fs::create_dir_all(&inbox).unwrap();
+        let files = [inbox.join("P1.DNG"), inbox.join("P1.DNG.rrdata")];
+        for f in &files {
+            fs::write(f, "neu").unwrap();
+        }
+        let moved: Vec<PathBuf> = group_to_trash(&profile, &files, &dir)
+            .into_iter()
+            .map(|r| r.unwrap())
+            .collect();
+        assert_eq!(moved, [dir.join("P1_3.DNG"), dir.join("P1_3.DNG.rrdata")]);
+        assert_eq!(fs::read_to_string(dir.join("P1.DNG")).unwrap(), "alt");
+    }
 
     #[test]
     fn only_logged_files_expire() {

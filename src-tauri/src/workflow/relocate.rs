@@ -5,7 +5,7 @@ use super::book::{Book, Entry, EntryState, read_facts};
 use super::config::{Dest, Profile, load_config};
 use super::filing::filing_of;
 use super::inventory::{area_of, under};
-use super::trash::{to_trash_in, trash_dir_for};
+use super::trash::{group_to_trash, trash_dir_for};
 use super::{
     Group, Kind, copy_verified, files_equal, free_name, hash_file, now_ts, scan_folder, year_month,
 };
@@ -574,8 +574,8 @@ fn carry_edit(
     // the archive copy keeps the better rating and never gets a reject flag
     let rating = rating_of_file(archived).max(rating_of_file(src)).max(0) as u8;
     let trash_dir = trash_dir_for(profile, archived);
-    for f in &old_files {
-        to_trash_in(profile, f, &trash_dir)?;
+    for r in group_to_trash(profile, &old_files, &trash_dir) {
+        r?;
     }
     for f in &src_files {
         copy_verified(f, &renamed_sidecar(f, src, archived, dir))?;
@@ -756,8 +756,11 @@ pub async fn workflow_move_run(
                         if mtime(&a.src) > mtime(&target) {
                             let mut moved_ok = true;
                             let trash_dir = trash_dir_for(&profile, &target);
-                            for f in std::iter::once(target.clone()).chain(sidecars_of(&target)) {
-                                if let Err(e) = to_trash_in(&profile, &f, &trash_dir) {
+                            let loser: Vec<PathBuf> = std::iter::once(target.clone())
+                                .chain(sidecars_of(&target))
+                                .collect();
+                            for r in group_to_trash(&profile, &loser, &trash_dir) {
+                                if let Err(e) = r {
                                     res.errors.push(e);
                                     moved_ok = false;
                                 }
@@ -837,11 +840,11 @@ pub async fn workflow_move_run(
             let Some(trash_dir) = g.originals.first().map(|f| trash_dir_for(&profile, f)) else {
                 continue;
             };
-            for f in &g.originals {
-                if !f.exists() {
-                    continue;
-                }
-                match to_trash_in(&profile, f, &trash_dir) {
+            let leaving: Vec<PathBuf> =
+                g.originals.iter().filter(|f| f.exists()).cloned().collect();
+            let outcomes = group_to_trash(&profile, &leaving, &trash_dir);
+            for (f, outcome) in leaving.iter().zip(outcomes) {
+                match outcome {
                     Ok(dest) => {
                         res.trashed_files += 1;
                         let _ = book.moved(

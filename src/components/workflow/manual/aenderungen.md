@@ -13,6 +13,8 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 
 - **Umzug**: Ist ein Bild im Eingang bearbeitet und liegt schon im Archiv, wandert die Bearbeitung zur Archivkopie. Bisher ging sie mit der Eingangsdatei in den Papierkorb. Sind beide bearbeitet, fragt Raw-o-mat nach dem Umzug, welche Bearbeitung gelten soll. Siehe [Umzug](#umzug).
 - **darktable**: Mit eingeschaltetem XMP-Sync werden jetzt auch die Farbmarkierungen aus darktable-XMPs gelesen. Das macht seit dem Abgleich das Original selbst. Siehe [Dateien von Raw-o-mat](#dateien).
+- **Papierkorb**: Liegt dort schon eine Datei gleichen Namens, bekommen Bild und Begleitdateien jetzt dieselbe Nummer (`P1_2.DNG` und `P1_2.DNG.rrdata`). So passt die Bearbeitung beim Zurückholen von Hand zum Bild.
+- **Import**: Besteht ein Import nur aus schon bekannten Bildern, steht im Prüfbericht „Nichts kopiert“ statt „0 von 0 Dateien fehlerfrei“.
 - **Umzug**: Steigt eine Archivkopie auf, ziehen jetzt auch die Bearbeitungen ihrer virtuellen Kopien mit.
 
 - **Import**: Ein Bild, dessen Inhalt das Importbuch schon kennt, wird gar nicht erst kopiert. Bisher wurde es kopiert und gleich wieder entfernt. Das spart Zeit, vor allem bei Karten mit vielen alten Bildern.
