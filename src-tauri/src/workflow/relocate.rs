@@ -5,7 +5,7 @@ use super::book::{Book, Entry, EntryState, read_facts};
 use super::config::{Dest, Profile, load_config};
 use super::filing::filing_of;
 use super::inventory::{area_of, under};
-use super::trash::{to_trash_in, trash_dir_for};
+use super::trash::{group_to_trash, trash_dir_for};
 use super::{
     Group, Kind, copy_verified, files_equal, free_name, hash_file, now_ts, scan_folder, year_month,
 };
@@ -25,6 +25,10 @@ pub struct MoveRequest {
     pub paths: Vec<String>,
     /// Event name -> existing folder chosen by the user.
     pub event_targets: HashMap<String, String>,
+    /// Both the source copy and the archive copy of an image are edited:
+    /// "take" = the edit of the source wins, "keep" = the archive edit stays,
+    /// anything else = ask (the group stays where it is and is reported).
+    pub edit_choice: String,
 }
 
 #[derive(Serialize, Clone, Debug, Default)]
@@ -65,6 +69,10 @@ pub struct MoveResult {
     pub final_replaced: Vec<String>,
     pub promoted: Vec<String>,
     pub already_archived: usize,
+    /// Archive copies that took over the edit of their source copy.
+    pub edits_taken: Vec<String>,
+    /// Images edited in the source and in the archive: waiting for a decision.
+    pub edit_conflicts: Vec<String>,
     pub errors: Vec<String>,
     pub trashed_files: usize,
     pub unrated: usize,
@@ -475,6 +483,100 @@ fn sidecars_of(image: &Path) -> Vec<PathBuf> {
         .collect()
 }
 
+/// All `.rrdata` files of an image: its own and those of its virtual copies
+/// (`P1.RW2.rrdata`, `P1.RW2.a1b2c3.rrdata`).
+fn edit_files_of(image: &Path) -> Vec<PathBuf> {
+    let name = image
+        .file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .to_lowercase();
+    let Some(dir) = image.parent() else {
+        return Vec::new();
+    };
+    let mut files: Vec<PathBuf> = fs::read_dir(dir)
+        .into_iter()
+        .flatten()
+        .filter_map(|e| e.ok())
+        .map(|e| e.path())
+        .filter(|p| {
+            let n = p
+                .file_name()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .to_lowercase();
+            n.strip_prefix(name.as_str())
+                .is_some_and(|rest| rest.starts_with('.') && rest.ends_with(".rrdata"))
+        })
+        .collect();
+    files.sort();
+    files
+}
+
+/// True when the file holds develop settings, not only a rating or a flag.
+fn holds_edit(rrdata: &Path) -> bool {
+    fs::read_to_string(rrdata)
+        .ok()
+        .and_then(|c| serde_json::from_str::<serde_json::Value>(&c).ok())
+        .and_then(|v| v.get("adjustments").map(|a| !a.is_null()))
+        .unwrap_or(false)
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum EditOutcome {
+    /// the source copy is not edited
+    Nothing,
+    /// the archive copy now carries the edit of the source copy
+    Taken,
+    /// both are edited and the archive edit stays
+    Kept,
+    /// both are edited and nobody decided yet
+    Ask,
+}
+
+/// The image `src` is already in the archive as `archived` (same content). An edit made
+/// on `src` must not get lost with it: it goes over to the archive copy. An edit the
+/// archive copy already has is only replaced on request and then lands in the trash.
+fn carry_edit(
+    profile: &Profile,
+    src: &Path,
+    archived: &Path,
+    choice: &str,
+) -> Result<EditOutcome, String> {
+    let src_files = edit_files_of(src);
+    if !src_files.iter().any(|f| holds_edit(f)) {
+        return Ok(EditOutcome::Nothing);
+    }
+    let old_files = edit_files_of(archived);
+    if old_files.iter().any(|f| holds_edit(f)) {
+        match choice {
+            "take" => {}
+            "keep" => return Ok(EditOutcome::Kept),
+            _ => return Ok(EditOutcome::Ask),
+        }
+    }
+    let Some(dir) = archived.parent() else {
+        return Ok(EditOutcome::Nothing);
+    };
+    // the archive copy keeps the better rating and never gets a reject flag
+    let rating = rating_of_file(archived).max(rating_of_file(src)).max(0) as u8;
+    let trash_dir = trash_dir_for(profile, archived);
+    for r in group_to_trash(profile, &old_files, &trash_dir) {
+        r?;
+    }
+    for f in &src_files {
+        copy_verified(f, &renamed_sidecar(f, src, archived, dir))?;
+    }
+    update_primary_metadata(archived, true, |m| {
+        m.rating = rating;
+        if m.flag == Some(ImageFlag::Reject) {
+            m.flag = None;
+        }
+    })
+    .map_err(|e| e.to_string())?;
+    Ok(EditOutcome::Taken)
+}
+
 fn mtime(p: &Path) -> i64 {
     fs::metadata(p)
         .and_then(|m| m.modified())
@@ -518,6 +620,8 @@ pub async fn workflow_move_run(
                 serde_json::json!({"phase":"move","current":gi,"total":total}),
             );
             let mut ok = true;
+            // an open question about two edits: the group waits where it is
+            let mut hold = false;
             let mut new_entries: Vec<Entry> = Vec::new();
             for a in &g.actions {
                 let Some(dir) = &a.dir else { continue };
@@ -550,12 +654,36 @@ pub async fn workflow_move_run(
                         .collect();
                     if let Some(existing) = archived.first() {
                         let existing = PathBuf::from(existing);
+                        if existing.parent() != Some(dir.as_path()) {
+                            match carry_edit(&profile, &a.src, &existing, &request.edit_choice) {
+                                Ok(EditOutcome::Taken) => {
+                                    res.edits_taken.push(existing.to_string_lossy().to_string())
+                                }
+                                Ok(EditOutcome::Ask) => {
+                                    res.edit_conflicts.push(name.clone());
+                                    hold = true;
+                                    continue;
+                                }
+                                Ok(_) => {}
+                                Err(e) => {
+                                    res.errors.push(e);
+                                    ok = false;
+                                    continue;
+                                }
+                            }
+                        }
                         if existing.parent() == Some(dir.as_path()) {
                             // same place: handled as collision below
                         } else if g.rating > rating_of_file(&existing) {
                             let dest =
                                 free_name(dir, &existing.file_name().unwrap().to_string_lossy());
-                            let side = sidecars_of(&existing);
+                            let mut side = sidecars_of(&existing);
+                            // edits of virtual copies move along with their image
+                            for f in edit_files_of(&existing) {
+                                if !side.contains(&f) {
+                                    side.push(f);
+                                }
+                            }
                             match super::move_file(&existing, &dest) {
                                 Ok(()) => {
                                     for s in side {
@@ -593,14 +721,33 @@ pub async fn workflow_move_run(
                     let same = files_equal(&a.src, &target).unwrap_or(false);
                     let is_final = matches!(a.dest_kind, Dest::Final | Dest::FinalRaw);
                     if same {
+                        match carry_edit(&profile, &a.src, &target, &request.edit_choice) {
+                            Ok(EditOutcome::Taken) => {
+                                res.edits_taken.push(target.to_string_lossy().to_string())
+                            }
+                            Ok(EditOutcome::Ask) => {
+                                res.edit_conflicts.push(name.clone());
+                                hold = true;
+                                continue;
+                            }
+                            Ok(_) => {}
+                            Err(e) => {
+                                res.errors.push(e);
+                                ok = false;
+                                continue;
+                            }
+                        }
                         res.collisions.push(target.to_string_lossy().to_string());
                         continue;
                     } else if is_final {
                         if mtime(&a.src) > mtime(&target) {
                             let mut moved_ok = true;
                             let trash_dir = trash_dir_for(&profile, &target);
-                            for f in std::iter::once(target.clone()).chain(sidecars_of(&target)) {
-                                if let Err(e) = to_trash_in(&profile, &f, &trash_dir) {
+                            let loser: Vec<PathBuf> = std::iter::once(target.clone())
+                                .chain(sidecars_of(&target))
+                                .collect();
+                            for r in group_to_trash(&profile, &loser, &trash_dir) {
+                                if let Err(e) = r {
                                     res.errors.push(e);
                                     moved_ok = false;
                                 }
@@ -671,8 +818,8 @@ pub async fn workflow_move_run(
                 }
             }
             book.put(&new_entries)?;
-            if !ok {
-                // copy errors: originals stay in the inbox
+            if !ok || hold {
+                // copy errors or an open question: originals stay in the inbox
                 continue;
             }
             res.groups_done += 1;
@@ -680,11 +827,11 @@ pub async fn workflow_move_run(
             let Some(trash_dir) = g.originals.first().map(|f| trash_dir_for(&profile, f)) else {
                 continue;
             };
-            for f in &g.originals {
-                if !f.exists() {
-                    continue;
-                }
-                match to_trash_in(&profile, f, &trash_dir) {
+            let leaving: Vec<PathBuf> =
+                g.originals.iter().filter(|f| f.exists()).cloned().collect();
+            let outcomes = group_to_trash(&profile, &leaving, &trash_dir);
+            for (f, outcome) in leaving.iter().zip(outcomes) {
+                match outcome {
                     Ok(dest) => {
                         res.trashed_files += 1;
                         let _ = book.moved(
@@ -710,6 +857,126 @@ pub async fn workflow_move_run(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    const EDIT_A: &str = r#"{"version":1,"rating":3,"adjustments":{"exposure":0.5}}"#;
+    const EDIT_B: &str = r#"{"version":1,"rating":4,"adjustments":{"exposure":-1.0}}"#;
+    const ONLY_RATING: &str = r#"{"version":1,"rating":2,"adjustments":null}"#;
+
+    /// One image in the inbox and the same image in the archive under another name.
+    struct Twins {
+        _tmp: tempfile::TempDir,
+        profile: Profile,
+        inbox: PathBuf,
+        archived: PathBuf,
+    }
+
+    fn twins() -> Twins {
+        let tmp = tempfile::tempdir().unwrap();
+        let profile = Profile {
+            inbox: tmp.path().join("eingang").to_string_lossy().to_string(),
+            archive_root: tmp.path().join("archiv").to_string_lossy().to_string(),
+            trash_root: tmp.path().join("papierkorb").to_string_lossy().to_string(),
+            ..Default::default()
+        };
+        let inbox = tmp.path().join("eingang").join("2026-12-07_P1.RW2");
+        let archived = tmp.path().join("archiv").join("2026-12-07_P1_2.RW2");
+        for f in [&inbox, &archived] {
+            fs::create_dir_all(f.parent().unwrap()).unwrap();
+            fs::write(f, "rohdaten").unwrap();
+        }
+        Twins {
+            _tmp: tmp,
+            profile,
+            inbox,
+            archived,
+        }
+    }
+
+    fn beside(image: &Path, suffix: &str) -> PathBuf {
+        let name = image.file_name().unwrap().to_string_lossy().to_string();
+        image.with_file_name(format!("{name}{suffix}"))
+    }
+
+    fn adjustments(rrdata: &Path) -> serde_json::Value {
+        let v: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(rrdata).unwrap()).unwrap();
+        v["adjustments"].clone()
+    }
+
+    #[test]
+    fn edit_of_the_inbox_copy_goes_to_the_archive_copy() {
+        let t = twins();
+        fs::write(beside(&t.inbox, ".rrdata"), EDIT_A).unwrap();
+        fs::write(beside(&t.inbox, ".a1b2c3.rrdata"), EDIT_B).unwrap();
+        fs::write(beside(&t.archived, ".rrdata"), ONLY_RATING).unwrap();
+
+        let r = carry_edit(&t.profile, &t.inbox, &t.archived, "").unwrap();
+        assert_eq!(r, EditOutcome::Taken);
+        let main = beside(&t.archived, ".rrdata");
+        assert_eq!(adjustments(&main)["exposure"], 0.5);
+        // the virtual copy came along under the name of the archive copy
+        assert_eq!(
+            adjustments(&beside(&t.archived, ".a1b2c3.rrdata"))["exposure"],
+            -1.0
+        );
+        // the better rating stays
+        assert_eq!(rating_of_file(&t.archived), 3);
+        // the inbox copy is untouched, it goes to the trash with its group afterwards
+        assert!(beside(&t.inbox, ".rrdata").exists());
+    }
+
+    #[test]
+    fn two_edits_wait_for_a_decision() {
+        let t = twins();
+        fs::write(beside(&t.inbox, ".rrdata"), EDIT_A).unwrap();
+        fs::write(beside(&t.archived, ".rrdata"), EDIT_B).unwrap();
+
+        let r = carry_edit(&t.profile, &t.inbox, &t.archived, "").unwrap();
+        assert_eq!(r, EditOutcome::Ask);
+        assert_eq!(
+            adjustments(&beside(&t.archived, ".rrdata"))["exposure"],
+            -1.0
+        );
+
+        let r = carry_edit(&t.profile, &t.inbox, &t.archived, "keep").unwrap();
+        assert_eq!(r, EditOutcome::Kept);
+        assert_eq!(
+            adjustments(&beside(&t.archived, ".rrdata"))["exposure"],
+            -1.0
+        );
+
+        let r = carry_edit(&t.profile, &t.inbox, &t.archived, "take").unwrap();
+        assert_eq!(r, EditOutcome::Taken);
+        assert_eq!(
+            adjustments(&beside(&t.archived, ".rrdata"))["exposure"],
+            0.5
+        );
+        assert_eq!(rating_of_file(&t.archived), 4);
+        // the replaced archive edit is in the trash, not gone
+        let in_trash: Vec<PathBuf> = walkdir::WalkDir::new(&t.profile.trash_root)
+            .into_iter()
+            .filter_map(|e| e.ok())
+            .filter(|e| e.file_type().is_file())
+            .map(|e| e.into_path())
+            // besides the edit the trash keeps its own log
+            .filter(|p| p.extension().is_some_and(|x| x == "rrdata"))
+            .collect();
+        assert_eq!(in_trash.len(), 1);
+        assert_eq!(adjustments(&in_trash[0])["exposure"], -1.0);
+    }
+
+    #[test]
+    fn a_rating_alone_is_no_edit() {
+        let t = twins();
+        fs::write(beside(&t.inbox, ".rrdata"), ONLY_RATING).unwrap();
+        fs::write(beside(&t.archived, ".rrdata"), EDIT_B).unwrap();
+        let r = carry_edit(&t.profile, &t.inbox, &t.archived, "take").unwrap();
+        assert_eq!(r, EditOutcome::Nothing);
+        assert_eq!(
+            adjustments(&beside(&t.archived, ".rrdata"))["exposure"],
+            -1.0
+        );
+    }
 
     #[test]
     fn sidecar_rename() {

@@ -22,6 +22,7 @@ export interface AiTask {
 export type AiJobKind =
   | 'denoise'
   | 'upscale'
+  | 'paintStyle'
   | 'depthMap'
   | 'normalMap'
   | 'foregroundMask'

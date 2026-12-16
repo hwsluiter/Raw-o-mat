@@ -69,11 +69,32 @@ export default function MoveModal({ isOpen, onClose, folder, paths, onDone }: Pr
     };
   }, []);
 
-  const run = async () => {
+  // Results add up when the move runs again to settle images edited in both places.
+  // the second run meets the partner files of the first again: list each file once
+  const both = (a: string[], b: string[]) => [...new Set([...a, ...b])];
+  const merge = (a: MoveResult | null, b: MoveResult): MoveResult =>
+    a
+      ? {
+          ...b,
+          groupsDone: a.groupsDone + b.groupsDone,
+          filesCopied: a.filesCopied + b.filesCopied,
+          trashedFiles: a.trashedFiles + b.trashedFiles,
+          alreadyArchived: a.alreadyArchived + b.alreadyArchived,
+          collisions: both(a.collisions, b.collisions),
+          renamed: both(a.renamed, b.renamed),
+          finalReplaced: both(a.finalReplaced, b.finalReplaced),
+          promoted: both(a.promoted, b.promoted),
+          editsTaken: both(a.editsTaken, b.editsTaken),
+          errors: [...a.errors, ...b.errors],
+        }
+      : b;
+
+  const run = async (editChoice = '') => {
     setBusy(true);
     setError(null);
     try {
-      setResult(await wf.moveRun(request()));
+      const next = await wf.moveRun({ ...request(), editChoice });
+      setResult((previous) => merge(editChoice ? previous : null, next));
       onDone();
     } catch (e: any) {
       setError(String(e));
@@ -94,7 +115,7 @@ export default function MoveModal({ isOpen, onClose, folder, paths, onDone }: Pr
       <Button className="bg-bg-primary text-text-primary" onClick={onClose}>
         {wt('common.cancel')}
       </Button>
-      <Button onClick={run} disabled={busy || !plan || conflictsOpen || !!nothing}>
+      <Button onClick={() => run()} disabled={busy || !plan || conflictsOpen || !!nothing}>
         {wt('move.start')}
       </Button>
     </>
@@ -181,16 +202,37 @@ export default function MoveModal({ isOpen, onClose, folder, paths, onDone }: Pr
             </table>
           )}
           <p className="text-xs text-text-secondary mt-3">{wt('move.confirmHint')}</p>
-          {plan.unrated > 0 && <p className="text-sm text-amber-400 mt-2">{wt('move.unrated', { count: plan.unrated })}</p>}
+          {plan.unrated > 0 && (
+            <p className="text-sm text-amber-400 mt-2">{wt('move.unrated', { count: plan.unrated })}</p>
+          )}
         </>
       )}
 
       {result && (
         <div className="text-sm">
           <p className={result.errors.length ? 'text-amber-400 font-semibold' : 'text-green-400 font-semibold'}>
-            {wt('move.resultDone', { groups: result.groupsDone, files: result.filesCopied, trashed: result.trashedFiles })}
+            {wt('move.resultDone', {
+              groups: result.groupsDone,
+              files: result.filesCopied,
+              trashed: result.trashedFiles,
+            })}
           </p>
           {result.alreadyArchived > 0 && <p>{wt('move.alreadyArchived', { count: result.alreadyArchived })}</p>}
+          <List title={wt('move.editsTaken')} items={result.editsTaken} />
+          {result.editConflicts.length > 0 && (
+            <div className="my-3 p-3 rounded-md bg-bg-primary">
+              <List title={wt('move.editConflicts')} items={result.editConflicts} tone="text-amber-400" />
+              <p className="mt-2">{wt('move.editConflictsHint')}</p>
+              <div className="flex gap-2 mt-2">
+                <Button onClick={() => run('take')} disabled={busy}>
+                  {wt('move.editTake')}
+                </Button>
+                <Button className="bg-surface text-text-primary" onClick={() => run('keep')} disabled={busy}>
+                  {wt('move.editKeep')}
+                </Button>
+              </div>
+            </div>
+          )}
           <List title={wt('move.promoted')} items={result.promoted} />
           <List title={wt('move.collisions')} items={result.collisions} />
           <List title={wt('move.renamed')} items={result.renamed} tone="text-amber-400" />

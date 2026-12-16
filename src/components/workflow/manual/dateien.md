@@ -17,6 +17,14 @@ Die Ablageart steht als Schlagwort in der `.rrdata`-Datei: `ablage:E:<Name>` fü
 
 Der Umzug liest Sterne aus beiden Quellen und nimmt den höheren Wert. Sterne, die du in darktable vergeben hast, zählen also auch dann, wenn der XMP-Sync aus ist.
 
+## Bewertungen aus darktable
+
+Ist der „XMP-Metadaten-Sync“ eingeschaltet, übernimmt Raw-o-mat aus einer vorhandenen darktable-XMP die Sterne, die Ablehnung und die Farbmarkierung. darktable speichert Farben in einem eigenen Feld, Raw-o-mat liest es mit: Rot, Gelb, Grün, Blau und Lila entsprechen einander. Hat ein Bild in darktable mehrere Farben, zählt die erste in dieser Reihenfolge, weil Raw-o-mat nur eine Farbe je Bild kennt.
+
+Übernommen wird nur, was in Raw-o-mat noch leer ist: Hat ein Bild dort schon Sterne, bleiben sie. Die Bearbeitung aus darktable (Belichtung, Module, Masken) übernimmt Raw-o-mat nicht, die Bilder öffnen sich unbearbeitet.
+
+Achtung: Mit eingeschaltetem Sync schreibt Raw-o-mat geänderte Sterne und Farben auch in die XMP-Datei zurück. Die Farbe steht dann im allgemeinen Feld `xmp:Label`, das darktable nicht liest. Farben, die du in Raw-o-mat setzt, erscheinen in darktable also nicht.
+
 ## Im Papierkorb-Ordner
 
 `_rawomat_papierkorb.jsonl` merkt sich, wann welche Datei in den Papierkorb kam. Danach richtet sich die Frist. Lösche diese Datei nicht. Fehlt sie, beginnt die Frist für alle Dateien im Papierkorb neu.

@@ -41,6 +41,19 @@ Kennt das Importbuch dasselbe Bild schon an einer anderen Stelle im selben Berei
 
 Die Zeitablage und jedes Projekt sind dabei getrennte Bereiche, wie bei der Duplikatsuche. Liegt ein Bild schon in einem Projekt und du ziehst es mit Ablageart Standard um, wird es zusätzlich in die Zeitablage kopiert, und umgekehrt. Raw-o-mat verlässt sich auch nicht allein auf das Importbuch: Die Archivkopie zählt nur, wenn sie Byte für Byte mit der Eingangskopie übereinstimmt.
 
+## Bearbeitetes Bild schon im Archiv
+
+Hast du die Eingangskopie in Raw-o-mat bearbeitet und das Bild liegt schon im Archiv, geht die Bearbeitung nicht verloren: Sie wandert zur Archivkopie, samt den Bearbeitungen virtueller Kopien. Die doppelte Eingangsdatei kommt wie immer in den Papierkorb. Die Archivkopie behält die höhere der beiden Bewertungen. Das Ergebnis führt diese Bilder unter „Bearbeitung zur Archivkopie übernommen“ auf.
+
+Ist die Archivkopie selbst schon bearbeitet, entscheidet Raw-o-mat nicht allein. Das Bild bleibt im Eingang, und das Ergebnis zeigt es unter „In Eingang und Archiv bearbeitet“ mit zwei Knöpfen:
+
+- **Bearbeitung aus dem Eingang übernehmen**: Die bisherige Bearbeitung der Archivkopie kommt in den Papierkorb, die aus dem Eingang gilt.
+- **Bearbeitung im Archiv behalten**: Das Archiv bleibt, wie es ist, die Bearbeitung aus dem Eingang geht mit der Eingangsdatei in den Papierkorb.
+
+Der Knopf gilt für alle aufgeführten Bilder dieses Umzugs. Willst du es je Bild anders, markiere die Bilder einzeln und ziehe sie getrennt um. Was im Papierkorb liegt, lässt sich bis zum Ablauf der Frist zurückholen.
+
+Als bearbeitet zählt ein Bild, sobald Raw-o-mat Entwicklungseinstellungen dafür gespeichert hat. Eine Bewertung oder Farbmarkierung allein ist keine Bearbeitung.
+
 ## Begleitdateien
 
 XMP-, `.rrdata`- und `.rrexif`-Dateien ziehen mit ihrem Bild um, auch die Bearbeitungen virtueller Kopien. Im Papierkorb liegen Bild und Begleitdateien einer Gruppe im selben Ordner. Mehr dazu im Kapitel [Dateien von Raw-o-mat](#dateien).
