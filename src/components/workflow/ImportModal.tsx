@@ -5,14 +5,7 @@ import { FolderOpen, Loader2 } from 'lucide-react';
 import clsx from 'clsx';
 import Button from '../ui/Button';
 import WfModal, { useWT } from './WfModal';
-import {
-  activeProfile,
-  ImportItem,
-  ImportReport,
-  Progress,
-  useWorkflowStore,
-  wf,
-} from './workflowStore';
+import { activeProfile, ImportItem, ImportReport, Progress, useWorkflowStore, wf } from './workflowStore';
 
 interface Props {
   isOpen: boolean;
@@ -178,7 +171,11 @@ export default function ImportModal({ isOpen, onClose, onOpenFolder }: Props) {
           value={source}
           onChange={(e) => setSource(e.target.value)}
         />
-        <button className="p-2 rounded-md hover:bg-bg-primary" onClick={chooseSource} data-tooltip={wt('common.choose')}>
+        <button
+          className="p-2 rounded-md hover:bg-bg-primary"
+          onClick={chooseSource}
+          data-tooltip={wt('common.choose')}
+        >
           <FolderOpen size={16} />
         </button>
       </div>
@@ -199,9 +196,11 @@ export default function ImportModal({ isOpen, onClose, onOpenFolder }: Props) {
         <div className="mb-4">
           {report.failed.length === 0 ? (
             <p className="text-green-400 font-semibold">
-              {report.verified
-                ? wt('import.reportOk', { ok: report.copied, total: report.copied })
-                : wt('import.reportCopied', { ok: report.copied })}
+              {report.copied === 0
+                ? wt('import.reportNothing')
+                : report.verified
+                  ? wt('import.reportOk', { ok: report.copied, total: report.copied })
+                  : wt('import.reportCopied', { ok: report.copied })}
             </p>
           ) : (
             <>
@@ -218,7 +217,9 @@ export default function ImportModal({ isOpen, onClose, onOpenFolder }: Props) {
             </>
           )}
           {report.duplicates > 0 && (
-            <p className="text-sm text-text-secondary mt-1">{wt('import.reportDuplicates', { count: report.duplicates })}</p>
+            <p className="text-sm text-text-secondary mt-1">
+              {wt('import.reportDuplicates', { count: report.duplicates })}
+            </p>
           )}
           <p className="text-sm text-text-secondary mt-2">{wt('import.formatHint')}</p>
           <div className="flex flex-wrap gap-2 mt-3">
@@ -264,7 +265,10 @@ export default function ImportModal({ isOpen, onClose, onOpenFolder }: Props) {
           )}
           <div className="flex items-center gap-3 text-sm mb-2">
             <span>{wt('import.countInfo', { total: items.length, selected: selected.length })}</span>
-            <button className="underline" onClick={() => setItems(items.map((i) => ({ ...i, selected: i.status === 'new' })))}>
+            <button
+              className="underline"
+              onClick={() => setItems(items.map((i) => ({ ...i, selected: i.status === 'new' })))}
+            >
               {wt('import.selectNew')}
             </button>
             <button className="underline" onClick={() => setItems(items.map((i) => ({ ...i, selected: false })))}>

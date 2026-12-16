@@ -70,6 +70,8 @@ export default function MoveModal({ isOpen, onClose, folder, paths, onDone }: Pr
   }, []);
 
   // Results add up when the move runs again to settle images edited in both places.
+  // the second run meets the partner files of the first again: list each file once
+  const both = (a: string[], b: string[]) => [...new Set([...a, ...b])];
   const merge = (a: MoveResult | null, b: MoveResult): MoveResult =>
     a
       ? {
@@ -78,11 +80,11 @@ export default function MoveModal({ isOpen, onClose, folder, paths, onDone }: Pr
           filesCopied: a.filesCopied + b.filesCopied,
           trashedFiles: a.trashedFiles + b.trashedFiles,
           alreadyArchived: a.alreadyArchived + b.alreadyArchived,
-          collisions: [...a.collisions, ...b.collisions],
-          renamed: [...a.renamed, ...b.renamed],
-          finalReplaced: [...a.finalReplaced, ...b.finalReplaced],
-          promoted: [...a.promoted, ...b.promoted],
-          editsTaken: [...a.editsTaken, ...b.editsTaken],
+          collisions: both(a.collisions, b.collisions),
+          renamed: both(a.renamed, b.renamed),
+          finalReplaced: both(a.finalReplaced, b.finalReplaced),
+          promoted: both(a.promoted, b.promoted),
+          editsTaken: both(a.editsTaken, b.editsTaken),
           errors: [...a.errors, ...b.errors],
         }
       : b;
