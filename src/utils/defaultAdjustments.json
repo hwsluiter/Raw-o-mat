@@ -95,6 +95,17 @@
       }
     ]
   },
+  "fadeAmount": 0,
+  "fadeBlackB": 0,
+  "fadeBlackG": 0,
+  "fadeBlackR": 0,
+  "fadeGammaB": 1,
+  "fadeGammaG": 1,
+  "fadeGammaR": 1,
+  "fadeMidtones": 100,
+  "fadeWhiteB": 1,
+  "fadeWhiteG": 1,
+  "fadeWhiteR": 1,
   "pointCurves": {
     "blue": [
       {

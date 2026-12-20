@@ -26,3 +26,25 @@ fn apply_velvia(color: vec3<f32>, strength: f32, bias: f32) -> vec3<f32> {
     let others = vec3<f32>(c.g + c.b, c.b + c.r, c.r + c.g);
     return max(c + saturation * (c - 0.5 * others), vec3<f32>(0.0));
 }
+
+// Raw-o-mat: takes the colour cast out of faded prints and slides. Per channel a
+// black point, a white point and a mid-tone gamma, measured once per picture in
+// adjustments/fade_correction.rs on the unexposed picture, so the exposure that
+// was applied before is taken off for the levels and put back afterwards.
+// Runs on sRGB primaries in display gamma, like the measurement.
+const FADE_GAMMA: f32 = 2.2;
+
+fn apply_fade_correction(color: vec3<f32>, exposure: f32) -> vec3<f32> {
+    let amount = adjustments.global.fade_black.w;
+    if (amount <= 0.0) {
+        return color;
+    }
+    let gain = pow(2.0, exposure);
+    let srgb = max(WORKING_TO_SRGB * (color / gain), vec3<f32>(0.0));
+    let encoded = pow(srgb, vec3<f32>(1.0 / FADE_GAMMA));
+    let black = adjustments.global.fade_black.xyz;
+    let range = max(adjustments.global.fade_white.xyz - black, vec3<f32>(0.05));
+    let levelled = pow(max((encoded - black) / range, vec3<f32>(0.0)), adjustments.global.fade_gamma.xyz);
+    let result = pow(mix(encoded, levelled, amount), vec3<f32>(FADE_GAMMA));
+    return SRGB_TO_WORKING * result * gain;
+}

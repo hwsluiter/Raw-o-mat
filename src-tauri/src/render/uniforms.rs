@@ -182,6 +182,11 @@ pub struct GlobalAdjustments {
     /// Raw-o-mat: own block at the very end, so upstream padding changes never collide.
     /// x = Velvia strength, y = Velvia bias, z and w are free.
     pub raw_o_mat: [f32; 4],
+    /// Raw-o-mat: fade correction (adjustments/fade_correction.rs). Per channel black
+    /// point (w = strength), white point and mid-tone gamma.
+    pub fade_black: [f32; 4],
+    pub fade_white: [f32; 4],
+    pub fade_gamma: [f32; 4],
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, Pod, Zeroable, Default)]
@@ -546,6 +551,7 @@ fn get_global_adjustments_from_json(
         ..
     } = render;
     let is_visible = |tool: &str| is_tool_active(js_adjustments, tool);
+    let fade = crate::adjustments::fade_correction::uniforms(js_adjustments); // Raw-o-mat
 
     let get_val = |tool: &str, key: &str, scale: f32, default: Option<f64>| -> f32 {
         if is_visible(tool) {
@@ -893,6 +899,9 @@ fn get_global_adjustments_from_json(
             0.0,
             0.0,
         ],
+        fade_black: fade[0],
+        fade_white: fade[1],
+        fade_gamma: fade[2],
     }
 }
 

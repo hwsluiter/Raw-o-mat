@@ -139,6 +139,10 @@ struct GlobalAdjustments {
     frame_view: array<vec4<f32>, 2>,
     // Raw-o-mat: x = Velvia strength, y = Velvia bias (see raw_o_mat.wgsl)
     raw_o_mat: vec4<f32>,
+    // Raw-o-mat: fade correction, black (w = strength), white, gamma (see raw_o_mat.wgsl)
+    fade_black: vec4<f32>,
+    fade_white: vec4<f32>,
+    fade_gamma: vec4<f32>,
 }
 
 struct MaskAdjustments {
@@ -2169,6 +2173,7 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
     }
 
     var composite_rgb_linear = processed_rgb;
+    composite_rgb_linear = apply_fade_correction(composite_rgb_linear, t_exposure);
     composite_rgb_linear = apply_white_balance(composite_rgb_linear, t_wb_log_gains);
     composite_rgb_linear = apply_centre_tonal_and_color(composite_rgb_linear, adjustments.global.centre, vec2<f32>(adjustments.global.centre_x, adjustments.global.centre_y), absolute_coord_i);
     let tone_stats = textureLoad(airlight_texture, vec2<i32>(2, 0), 0);

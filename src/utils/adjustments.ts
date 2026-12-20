@@ -53,6 +53,17 @@ export enum BasicAdjustment {
 
 export enum ColorAdjustment {
   ColorGrading = 'colorGrading',
+  FadeAmount = 'fadeAmount',
+  FadeMidtones = 'fadeMidtones',
+  FadeBlackR = 'fadeBlackR',
+  FadeBlackG = 'fadeBlackG',
+  FadeBlackB = 'fadeBlackB',
+  FadeWhiteR = 'fadeWhiteR',
+  FadeWhiteG = 'fadeWhiteG',
+  FadeWhiteB = 'fadeWhiteB',
+  FadeGammaR = 'fadeGammaR',
+  FadeGammaG = 'fadeGammaG',
+  FadeGammaB = 'fadeGammaB',
   Hsl = 'hsl',
   Hue = 'hue',
   Luminance = 'luminance',
@@ -466,6 +477,17 @@ export interface Adjustments {
   transformScale: number;
   transformXOffset: number;
   transformYOffset: number;
+  fadeAmount: number;
+  fadeMidtones: number;
+  fadeBlackR: number;
+  fadeBlackG: number;
+  fadeBlackB: number;
+  fadeWhiteR: number;
+  fadeWhiteG: number;
+  fadeWhiteB: number;
+  fadeGammaR: number;
+  fadeGammaG: number;
+  fadeGammaB: number;
   velviaBias: number;
   velviaStrength: number;
   vibrance: number;
@@ -1005,6 +1027,22 @@ export const ADJUSTMENT_GROUPS: Record<string, AdjustmentGroup[]> = {
       ],
     },
     {
+      label: 'modals.copyPaste.groups.fadeCorrection',
+      keys: [
+        ColorAdjustment.FadeAmount,
+        ColorAdjustment.FadeMidtones,
+        ColorAdjustment.FadeBlackR,
+        ColorAdjustment.FadeBlackG,
+        ColorAdjustment.FadeBlackB,
+        ColorAdjustment.FadeWhiteR,
+        ColorAdjustment.FadeWhiteG,
+        ColorAdjustment.FadeWhiteB,
+        ColorAdjustment.FadeGammaR,
+        ColorAdjustment.FadeGammaG,
+        ColorAdjustment.FadeGammaB,
+      ],
+    },
+    {
       label: 'modals.copyPaste.groups.hueShift',
       keys: [ColorAdjustment.Hue],
     },
@@ -1303,6 +1341,17 @@ export const ADJUSTMENT_SECTIONS: Sections = {
   color: [
     ColorAdjustment.VelviaStrength,
     ColorAdjustment.VelviaBias,
+    ColorAdjustment.FadeAmount,
+    ColorAdjustment.FadeMidtones,
+    ColorAdjustment.FadeBlackR,
+    ColorAdjustment.FadeBlackG,
+    ColorAdjustment.FadeBlackB,
+    ColorAdjustment.FadeWhiteR,
+    ColorAdjustment.FadeWhiteG,
+    ColorAdjustment.FadeWhiteB,
+    ColorAdjustment.FadeGammaR,
+    ColorAdjustment.FadeGammaG,
+    ColorAdjustment.FadeGammaB,
     ColorAdjustment.Saturation,
     ColorAdjustment.Temperature,
     ColorAdjustment.Tint,
