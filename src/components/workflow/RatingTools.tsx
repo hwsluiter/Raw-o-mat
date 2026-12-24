@@ -57,7 +57,7 @@ export function ColorLabelButtons({ disabled }: { disabled?: boolean }) {
   const active = currentColor();
   const label = (name: string) => {
     const keys = shortcut(COLOR_ACTIONS[name])['data-shortcut'];
-    const colorName = (t as any)(`library.colors.${name}`, { defaultValue: name }) as string;
+    const colorName = (t as any)(`contextMenus.colors.${name}`, { defaultValue: name }) as string;
     return [keys ? `[${keys}]` : null, colorName, wt('rules.colorNoEffect')].filter(Boolean).join(' · ');
   };
   return (

@@ -183,6 +183,7 @@ export interface AppSettings {
   targetAlbumId?: string | null;
   exifOverlay?: ExifOverlay;
   language?: string;
+  rawOMatLanguageSet?: boolean;
   fontFamily?: string;
   folderTreeSort?: FolderTreeSort;
   taggingShortcuts?: string[];

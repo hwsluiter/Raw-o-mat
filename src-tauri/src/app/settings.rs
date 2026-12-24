@@ -851,6 +851,10 @@ pub struct AppSettings {
     pub exif_overlay: Option<String>,
     #[serde(default)]
     pub language: Option<String>,
+    /// Raw-o-mat: set once the interface was switched to German, so the switch
+    /// happens a single time and a later choice of language is kept.
+    #[serde(default)]
+    pub raw_o_mat_language_set: Option<bool>,
     #[serde(default)]
     pub folder_tree_sort: Option<FolderTreeSort>,
     #[serde(default)]
@@ -1106,7 +1110,8 @@ impl Default for AppSettings {
             use_apple_raw9: Some(false),
             remove_hot_pixels: Some(true),
             exif_overlay: Some("off".to_string()),
-            language: Some("en".to_string()),
+            language: Some("de".to_string()),
+            raw_o_mat_language_set: None,
             folder_tree_sort: Some(FolderTreeSort::default()),
             library_display_mode: Some("grid".to_string()),
             culling_slots: Some(6),
