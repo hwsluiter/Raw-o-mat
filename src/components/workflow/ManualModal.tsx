@@ -24,6 +24,7 @@ const ORDER = [
   'malstil',
   'velvia',
   'rotstich',
+  'alte-fotos',
   'objektivkorrektur',
   'rezeptbuch',
   'xtouch',

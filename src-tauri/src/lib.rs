@@ -750,6 +750,7 @@ pub fn run() {
             integrations::edit_in::cancel_edit_in_app,
             adjustments::auto_adjust::calculate_auto_adjustments,
             adjustments::fade_correction::calculate_fade_correction, // Raw-o-mat
+            adjustments::old_photo::calculate_old_photo_frame, // Raw-o-mat
             adjustments::white_balance_picker::sample_white_balance,
             adjustments::auto_straighten::calculate_auto_straighten,
             library::sidecars::apply_auto_straighten_to_paths,

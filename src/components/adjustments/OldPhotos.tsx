@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import AdjustmentSubSection from './AdjustmentSubSection';
 import FadeCorrectionControl from './FadeCorrectionControl';
+import { OldPhotoLookControl, OldPhotoRepairControl } from './OldPhotoControls';
 import {
   Adjustments,
   areSectionPropsEqual,
@@ -27,6 +28,32 @@ function OldPhotosPanel({ adjustments, setAdjustments, appSettings, onDragStateC
 
   return (
     <div className="flex flex-col gap-4">
+      {!hiddenTools.includes('oldPhotoLook') && (
+        <AdjustmentSubSection
+          id="oldPhotoLook"
+          order={toolOrder.indexOf('oldPhotoLook')}
+          title={t('adjustments.oldPhotos.oldPhotoLook')}
+        >
+          <OldPhotoLookControl
+            adjustments={adjustments}
+            setAdjustments={setAdjustments}
+            onDragStateChange={onDragStateChange}
+          />
+        </AdjustmentSubSection>
+      )}
+      {!hiddenTools.includes('oldPhotoRepair') && (
+        <AdjustmentSubSection
+          id="oldPhotoRepair"
+          order={toolOrder.indexOf('oldPhotoRepair')}
+          title={t('adjustments.oldPhotos.oldPhotoRepair')}
+        >
+          <OldPhotoRepairControl
+            adjustments={adjustments}
+            setAdjustments={setAdjustments}
+            onDragStateChange={onDragStateChange}
+          />
+        </AdjustmentSubSection>
+      )}
       {!hiddenTools.includes('fadeCorrection') && (
         <AdjustmentSubSection
           id="fadeCorrection"

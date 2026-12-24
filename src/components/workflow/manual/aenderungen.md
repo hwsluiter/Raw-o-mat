@@ -2,6 +2,14 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 24.12.2026, Alte Fotos: SW-Scans verbessern und reparieren
+
+- Neue Gruppe **SW-Scan verbessern** im Abschnitt **Alte Fotos**: Knopf **Belichtung + Kontrast**, Knopf **Schärfe**, Tönung **Original**, **Neutral** oder **Sepia**.
+- Neue Gruppe **Reparatur**: **Rand + Schiefstand**, **Staub und Kratzer**, **Risse und Knicke**, **Papierstruktur glätten**, **Helligkeit ausgleichen**, dazu **Alles reparieren**.
+- Abgestimmt an zehn gescannten Schwarzweißfotos. Im Programm unter Windows noch nicht getestet.
+- Eine KI-Verbesserung für Gesichter ist noch nicht eingebaut.
+- Neues Kapitel: [Alte Fotos](#alte-fotos).
+
 ## 20.12.2026, Rotstich entfernen
 
 - Neuer Knopf **Rotstich entfernen** für verblasste Abzüge und Dias aus den 70er und 80er Jahren. Er misst das Bild und rechnet den Farbstich je Farbkanal heraus. Dazu zwei Regler: Stärke und Mitteltöne.
