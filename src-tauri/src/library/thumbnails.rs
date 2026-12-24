@@ -226,6 +226,10 @@ pub(crate) fn try_load_embedded_raw_preview(
         None => image_loader::safe_embedded_preview_fallback(&mmap, &source_path.to_string_lossy())
             .filter(large_enough),
     }
+    // Raw-o-mat: RW2, ORF and Pentax DNG keep their JPEG where the lookups above miss it.
+    .or_else(|| super::raw_o_mat_embedded::find_embedded_jpeg(&mmap, min_size))
+    // Raw-o-mat: cameras with only a small JPEG (Sony A100: 640 x 480) still use it.
+    .or_else(|| super::raw_o_mat_embedded::find_small_embedded_jpeg(&mmap, min_size))
 }
 
 pub fn generate_thumbnail_data(
