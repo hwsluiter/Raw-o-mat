@@ -15,7 +15,7 @@ use std::sync::Arc;
 const WIDTH: u32 = 640;
 const HEIGHT: u32 = 400;
 
-fn context() -> Option<GpuContext> {
+pub(super) fn context() -> Option<GpuContext> {
     let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle_from_env();
     descriptor.backends = if cfg!(target_os = "windows") {
         wgpu::Backends::DX12

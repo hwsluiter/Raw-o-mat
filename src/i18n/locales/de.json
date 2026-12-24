@@ -112,6 +112,11 @@
       "temperature": "Temperatur",
       "tint": "Tonung",
       "toggleSliders": "Regler umschalten",
+      "fadeRemove": "Rotstich entfernen",
+      "fadeRemoveTooltip": "Farbstich verblasster Fotos und Dias messen und herausrechnen",
+      "fadeAmount": "Rotstich-Korrektur Stärke",
+      "fadeMidtones": "Rotstich-Korrektur Mitteltöne",
+      "fadeFailed": "Der Rotstich konnte nicht gemessen werden",
       "velviaBias": "Velvia Mittenbetonung",
       "velviaStrength": "Velvia Stärke",
       "vibrance": "Dynamik",
@@ -147,6 +152,9 @@
       "resetAllPoint": "Alle Punktkurven zurücksetzen",
       "resetParametric": "Parametrische {{channel}}-Kurve zurücksetzen",
       "resetPoint": "Punktkurve ({{channel}}) zurücksetzen"
+    },
+    "oldPhotos": {
+      "fadeCorrection": "Farbstich"
     },
     "details": {
       "aiDenoise": "KI-Entrauschen",
@@ -551,7 +559,8 @@
         "color": "Farbe",
         "curves": "Kurven",
         "details": "Details",
-        "effects": "Effekte"
+        "effects": "Effekte",
+        "oldPhotos": "Alte Fotos"
       },
       "title": "Anpassungen",
       "tooltips": {
@@ -2065,6 +2074,7 @@
       "descMerge": "Fügt Ihre kopierten Änderungen hinzu und lässt andere Einstellungen unberührt.",
       "descReplace": "Überschreibt alle ausgewählten Einstellungen und setzt den Rest auf Standardwerte zurück.",
       "groups": {
+        "fadeCorrection": "Rotstich-Korrektur",
         "aiDenoise": "KI-Entrauschen",
         "aiUpscale": "RapidRes",
         "blackWhite": "Schwarzweiß",

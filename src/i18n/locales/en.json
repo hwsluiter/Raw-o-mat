@@ -112,6 +112,11 @@
       "temperature": "Temperature",
       "tint": "Tint",
       "toggleSliders": "Toggle Sliders",
+      "fadeRemove": "Remove red cast",
+      "fadeRemoveTooltip": "Measure and remove the colour cast of faded prints and slides",
+      "fadeAmount": "Red cast correction strength",
+      "fadeMidtones": "Red cast correction mid-tones",
+      "fadeFailed": "The red cast could not be measured",
       "velviaBias": "Velvia mid-tones bias",
       "velviaStrength": "Velvia strength",
       "vibrance": "Vibrance",
@@ -147,6 +152,9 @@
       "resetAllPoint": "Reset All Point Curves",
       "resetParametric": "Reset {{channel}} Parametric Curve",
       "resetPoint": "Reset {{channel}} Point Curve"
+    },
+    "oldPhotos": {
+      "fadeCorrection": "Colour cast"
     },
     "details": {
       "aiDenoise": "AI Denoise",
@@ -551,7 +559,8 @@
         "color": "Color",
         "curves": "Curves",
         "details": "Details",
-        "effects": "Effects"
+        "effects": "Effects",
+        "oldPhotos": "Old photos"
       },
       "title": "Adjustments",
       "tooltips": {
@@ -2065,6 +2074,7 @@
       "descMerge": "Adds your copied changes, leaving other settings untouched.",
       "descReplace": "Overwrites all selected settings, resetting the rest to their defaults.",
       "groups": {
+        "fadeCorrection": "Red cast correction",
         "aiDenoise": "AI Denoise",
         "aiUpscale": "RapidRes",
         "blackWhite": "Black & White",

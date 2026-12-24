@@ -2172,7 +2172,10 @@ function SettingsPanel({
     () => getActiveTools({ activeTools: containerActiveTools, sectionVisibility: containerSectionVisibility }),
     [containerActiveTools, containerSectionVisibility],
   );
-  const visibleSections = getVisibleAdjustmentSections(appSettings?.adjustmentLayout);
+  // Raw-o-mat: the tools for old photos measure the whole picture, they have no place in a mask
+  const visibleSections = getVisibleAdjustmentSections(appSettings?.adjustmentLayout).filter(
+    (section) => section !== 'oldPhotos',
+  );
 
   return (
     <div
