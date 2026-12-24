@@ -1034,8 +1034,10 @@
       "tooltips": {
         "explore": "Community-Vorgaben entdecken",
         "export": "Alle Vorgaben als .rrpreset exportieren",
+        "hideThumbnails": "Vorschaubilder ausblenden (schneller)",
         "import": "Vorgaben aus .rrpreset importieren",
-        "saveNew": "Als neue Vorgabe speichern"
+        "saveNew": "Als neue Vorgabe speichern",
+        "showThumbnails": "Vorschaubilder anzeigen"
       },
       "types": {
         "folder": "Ordner",

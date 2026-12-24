@@ -1034,8 +1034,10 @@
       "tooltips": {
         "explore": "Explore Community Presets",
         "export": "Export all presets to .rrpreset file",
+        "hideThumbnails": "Hide preview pictures (faster)",
         "import": "Import presets from .rrpreset file",
-        "saveNew": "Save as new preset"
+        "saveNew": "Save as new preset",
+        "showThumbnails": "Show preview pictures"
       },
       "types": {
         "folder": "Folder",

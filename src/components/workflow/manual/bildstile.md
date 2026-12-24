@@ -6,8 +6,16 @@ Ein Bildstil ist eine Vorgabe, die mit einem Klick mehrere Regler auf einmal set
 
 1. Bild in der Bearbeitung öffnen.
 2. Rechts das Vorgaben-Panel öffnen und den Ordner der Kamera aufklappen.
-3. Auf einen Bildstil klicken. Bleibst du mit der Maus darüber, siehst du vorher eine Vorschau.
+3. Auf einen Bildstil klicken. Bleibst du nur mit der Maus darüber, siehst du eine Vorschau im großen Bild. Sie verschwindet wieder, sobald du die Maus wegnimmst. Erst der Klick wendet den Bildstil an.
 4. Mit dem Regler **Stärke** an der Vorgabe dosierst du die Wirkung.
+
+Der angewendete Bildstil hat einen farbigen Rahmen. Er ist sofort im Bild gespeichert, du musst nichts bestätigen. Der Rahmen steht auch wieder da, wenn du das Bild später neu öffnest, solange die Regler noch genau die Werte des Bildstils haben. Haben zwei Bildstile dieselben Werte (zum Beispiel Pentax Vivid und Kodak Ektar), sind beide umrahmt.
+
+Ein zweiter Klick auf den umrahmten Bildstil nimmt ihn wieder weg. Zum Wechseln klickst du einfach einen anderen an.
+
+## Vorschaubilder in der Liste
+
+Vor jedem Bildstil steht ein kleines Vorschaubild. Es wird für jedes Bild neu gerechnet und erscheint deshalb erst, wenn das Bild fertig geladen ist. Stört dich das, schaltest du die Vorschaubilder mit dem Bild-Symbol oben im Vorgaben-Panel aus und wieder ein. Die Wahl bleibt gespeichert. Die Vorschau im großen Bild beim Darüberfahren gibt es auch ohne Vorschaubilder.
 
 Ein Bildstil setzt nur Kontrast, Lichter, Schatten, Sättigung, Schärfe, Körnung und Schwarzweiß mit Filter. Ein neuer Bildstil ersetzt damit den vorigen vollständig. Belichtung, Weißabgleich, Zuschnitt und alle anderen Regler bleiben, wie sie sind. Das gilt auch für einen [Effekt-Stil](#effekte), den du darübergelegt hast.
 

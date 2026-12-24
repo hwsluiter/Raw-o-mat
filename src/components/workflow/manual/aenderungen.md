@@ -2,6 +2,13 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 24.12.2026, Bildstile: Rahmen und Vorschaubilder
+
+- Der angewendete Bildstil ist im Vorgaben-Panel jetzt farbig umrahmt, auch nach dem erneuten Öffnen des Bildes. Ein Klick auf den umrahmten Bildstil nimmt ihn wieder weg.
+- Die kleinen Vorschaubilder blieben manchmal als Ladekreis stehen, wenn das Bild noch lud. Raw-o-mat versucht es jetzt von selbst weiter.
+- Neues Bild-Symbol oben im Vorgaben-Panel: Vorschaubilder aus- und einschalten.
+- Kapitel [Bildstile](#bildstile) ergänzt.
+
 ## 15.12.2026, Abgleich mit RapidRAW
 
 - Raw-o-mat beruht jetzt auf dem RapidRAW-Stand vom 15.12.2026 (vorher 30.11.2026). Neu vom Original sind unter anderem ein Verlauf-Menü und die Fotobibliothek mit Alben und Schlagworten.
