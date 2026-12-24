@@ -2,6 +2,12 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 24.12.2026, Vorschaubilder schneller
+
+- **Vorschaubilder**: Raw-o-mat findet jetzt auch das eingebettete JPG in RAW-Dateien der Lumix S5D (RW2), der Olympus-Kameras (ORF) und in DNG-Dateien der Pentax K20D. Bisher wurde dort für jedes Vorschaubild das ganze RAW entwickelt.
+- Kameras, die nur ein kleines JPG einbetten (Sony A100: 640 × 480), nutzen jetzt dieses kleine JPG. Schwarze Balken oben und unten werden abgeschnitten.
+- Neuer Abschnitt „Vorschaubilder“ in [Fragen und Fehler](#fehler).
+
 ## 15.12.2026, Abgleich mit RapidRAW
 
 - Raw-o-mat beruht jetzt auf dem RapidRAW-Stand vom 15.12.2026 (vorher 30.11.2026). Neu vom Original sind unter anderem ein Verlauf-Menü und die Fotobibliothek mit Alben und Schlagworten.

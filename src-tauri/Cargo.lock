@@ -41,6 +41,7 @@ dependencies = [
  "little_exif",
  "log",
  "lsdetect",
+ "memchr",
  "memmap2",
  "midir",
  "mimalloc",

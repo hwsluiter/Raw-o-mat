@@ -16,6 +16,18 @@
 - **Ein Event-Name fehlt im Menü**: Es werden höchstens neun gemerkt. Mit 0 gibst du ihn neu ein.
 - **Der Tooltip am Stern zeigt etwas anderes als erwartet**: Er liest die Regeltabelle des aktiven Profils. Prüfe, welches Profil oben im Culling-Menü gewählt ist.
 
+## Vorschaubilder
+
+**Die Vorschaubilder laden langsam.** Für ein unbearbeitetes RAW nimmt Raw-o-mat das JPG, das die Kamera in die RAW-Datei eingebettet hat. Das geht schnell. Entwickelt wird das RAW für das Vorschaubild nur in diesen Fällen:
+
+- Das Bild ist schon bearbeitet oder hat einen Bildstil.
+- Unter Einstellungen → Verarbeitung ist **RAW für Vorschaubilder immer decodieren** eingeschaltet.
+- In der Datei steckt gar kein brauchbares JPG.
+
+**Das Vorschaubild sieht anders aus als das geöffnete Bild.** Das eingebettete JPG zeigt den Look der Kamera, zum Beispiel Schwarzweiß, wenn du so fotografiert hast. Sobald du das Bild bearbeitest, wird das Vorschaubild aus dem RAW neu erzeugt. Willst du das immer, schalte **RAW für Vorschaubilder immer decodieren** ein.
+
+**Vorschaubilder der Sony A100 sind unscharf.** Die A100 bettet nur ein kleines JPG mit 640 × 480 Pixeln ein. Raw-o-mat nimmt es trotzdem, weil es viel schneller geht. Nach der ersten Bearbeitung ist das Vorschaubild scharf.
+
 ## Umzug
 
 - **Der Knopf ist grau**: Öffne zuerst einen Ordner, meist den Monatsordner im Eingang. Alben lassen sich nicht umziehen.

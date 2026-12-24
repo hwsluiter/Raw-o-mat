@@ -8,6 +8,7 @@ pub mod history;
 pub mod listing;
 pub mod preset_converter;
 pub mod presets;
+pub mod raw_o_mat_embedded; // Raw-o-mat
 pub mod sidecars;
 pub mod tagging;
 pub mod thumbnails;
