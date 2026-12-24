@@ -172,9 +172,9 @@ const mediumThumbnailResolutions: OptionItem<number>[] = [
 ];
 
 const zoomMultiplierOptions: OptionItem<number>[] = [
-  { value: 1.0, label: '1.0x (Native)' },
+  { value: 1.0, label: '1.0x' },
   { value: 0.75, label: '0.75x' },
-  { value: 0.5, label: '0.50x (Half)' },
+  { value: 0.5, label: '0.50x' },
   { value: 0.25, label: '0.25x' },
 ];
 

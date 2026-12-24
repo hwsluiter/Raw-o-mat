@@ -1,3 +1,4 @@
+import { UPDATE_CHECK_ENABLED } from '../../utils/rawOMat';
 import React, { useState, useEffect, useMemo } from 'react';
 import { getVersion } from '@tauri-apps/api/app';
 import { open } from '@tauri-apps/plugin-shell';
@@ -306,7 +307,7 @@ export default function MainLibrary(props: MainLibraryProps) {
   }, []);
 
   const settingsLoaded = !!props.appSettings;
-  const checkForUpdates = props.appSettings?.checkForUpdates ?? true;
+  const checkForUpdates = UPDATE_CHECK_ENABLED && (props.appSettings?.checkForUpdates ?? true);
 
   useEffect(() => {
     if (!appVersion || !settingsLoaded || !checkForUpdates) return;

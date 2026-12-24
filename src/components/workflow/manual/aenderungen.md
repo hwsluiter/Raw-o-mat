@@ -9,6 +9,8 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 - Neues Bild-Symbol oben im Vorgaben-Panel: Vorschaubilder aus- und einschalten.
 - Kapitel [Bildstile](#bildstile) ergänzt.
 - **Sprache**: Raw-o-mat startet jetzt auf Deutsch. Beim ersten Start des neuen Baus wird die Oberfläche einmalig auf Deutsch umgestellt. Stellst du danach unter **Einstellungen** eine andere Sprache ein, bleibt sie erhalten.
+- **Deutsche Texte**: Englische Reste sind übersetzt, zum Beispiel Farbabstimmung (vorher Color Grading), Tonwertabbildung (vorher Tonemapper), Vorgabe statt Preset und der Reiter **Arbeitsablauf** in den Einstellungen. Tasten heißen wie auf der deutschen Tastatur: Strg, Umschalt, Leertaste, Entf. Die Anrede ist überall „du“.
+- In Titelzeile und Startseite steht jetzt **Raw-o-mat**. Der Hinweis auf neue Versionen ist abgeschaltet, weil er auf das Original RapidRAW zeigte und dessen Installation Raw-o-mat ersetzt hätte.
 
 ## 15.12.2026, Abgleich mit RapidRAW
 

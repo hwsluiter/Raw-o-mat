@@ -1,3 +1,4 @@
+import { localKeyName } from './rawOMat';
 import type { ParseKeys } from 'i18next';
 
 export type KeybindContext = 'photo' | 'video' | 'media';
@@ -673,11 +674,11 @@ function isValidShortcutKey(code: string): boolean {
 }
 
 export function formatKeyCode(key: string, osPlatform: string): string {
-  if (key === 'ctrl') return osPlatform === 'macos' ? '⌘' : 'Ctrl';
-  if (key === 'shift') return 'Shift';
+  if (key === 'ctrl') return osPlatform === 'macos' ? '⌘' : localKeyName('Ctrl');
+  if (key === 'shift') return localKeyName('Shift');
   if (key === 'alt') return osPlatform === 'macos' ? '⌥' : 'Alt';
   if (key === 'Delete' && osPlatform === 'macos') return 'Delete / ⌘+⌫';
-  return keyLabel(key) ?? symMap[key] ?? key;
+  return localKeyName(keyLabel(key) ?? symMap[key] ?? key);
 }
 
 export function formatPhysicalKeyCode(code: string, osPlatform: string): string {
