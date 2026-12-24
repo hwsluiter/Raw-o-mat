@@ -5,7 +5,8 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 ## 20.12.2026, Rotstich entfernen
 
 - Neuer Knopf **Rotstich entfernen** unter **Farbe** im Abschnitt **Weißabgleich**, für verblasste Abzüge und Dias aus den 70er und 80er Jahren. Er misst das Bild und rechnet den Farbstich je Farbkanal heraus. Dazu zwei Regler: Stärke und Mitteltöne.
-- Geprüft ist die Funktion bisher nur in der Cloud und mit künstlich verblassten Testbildern, noch nicht im Programm unter Windows und noch nicht an echten alten Scans.
+- 24.12.2026: An drei echten Abzügen geprüft. Der volle Mittelton-Ausgleich machte sie zu kühl, deshalb steht der Regler Mitteltöne nach dem Klick jetzt auf 70 statt 100.
+- Geprüft ist die Funktion bisher nur in der Cloud, noch nicht im Programm unter Windows.
 - Neues Kapitel: [Rotstich entfernen](#rotstich).
 
 ## 15.12.2026, Abgleich mit RapidRAW

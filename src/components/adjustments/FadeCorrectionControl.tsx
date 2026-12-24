@@ -71,13 +71,13 @@ export default function FadeCorrectionControl({
           />
           <Slider
             resetKey="fadeMidtones"
-            defaultValue={100}
+            defaultValue={70}
             label={t('adjustments.color.fadeMidtones')}
             max={100}
             min={0}
             onChange={(e: SliderChangeEvent) => change(ColorAdjustment.FadeMidtones, Number(e.target.value))}
             step={1}
-            value={adjustments.fadeMidtones ?? 100}
+            value={adjustments.fadeMidtones ?? 70}
             onDragStateChange={onDragStateChange}
           />
         </>

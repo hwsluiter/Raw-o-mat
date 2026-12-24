@@ -8,10 +8,10 @@ Der Knopf **Rotstich entfernen** steht unter **Farbe** im Abschnitt **Weißabgle
 
 - Bild öffnen und auf **Rotstich entfernen** klicken. Raw-o-mat misst das Bild einmal und rechnet den Stich heraus.
 - Mit **Rotstich-Korrektur Stärke** (0 bis 100) nimmst du die Korrektur zurück, wenn sie zu weit geht. Bei 0 ist sie aus, ein Doppelklick auf den Regler stellt 0 ein.
-- **Rotstich-Korrektur Mitteltöne** (0 bis 100, Standard 100) regelt nur den Ausgleich in den mittleren Helligkeiten. Stell ihn herunter, wenn das Bild nach dem Klick ins Grüne oder Blaue kippt.
+- **Rotstich-Korrektur Mitteltöne** (0 bis 100, Standard 70) regelt nur den Ausgleich in den mittleren Helligkeiten. Höher macht das Bild kühler und neutraler, niedriger wärmer. Stell ihn herunter, wenn Haut blass wirkt oder das Bild ins Grüne oder Blaue kippt, und herauf, wenn noch ein Rotschleier bleibt.
 - Danach wie gewohnt weiterarbeiten: Weißabgleich, Belichtung, Kontrast und Bildstile wirken auf das schon entstichte Bild.
 
-Die beiden Regler erscheinen erst nach dem ersten Klick. Ein weiterer Klick misst neu und stellt die Stärke wieder auf 100.
+Die beiden Regler erscheinen erst nach dem ersten Klick. Ein weiterer Klick misst neu und stellt die Stärke wieder auf 100 und die Mitteltöne auf 70.
 
 ## Was gemessen wird
 

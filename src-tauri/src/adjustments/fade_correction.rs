@@ -25,6 +25,9 @@ const MIN_GAMMA: f32 = 0.67;
 const MAX_GAMMA: f32 = 1.5;
 /// Display gamma the levels are worked out in. Must match FADE_GAMMA in raw_o_mat.wgsl.
 pub const FADE_GAMMA: f32 = 2.2;
+/// Share of the mid-tone balance used unless the slider says otherwise. Full balance
+/// turns real prints cool (pale skin), measured on scans of 1970s prints.
+const DEFAULT_MIDTONES: f32 = 70.0;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct FadeCorrection {
@@ -141,7 +144,8 @@ fn round4(v: f32) -> f64 {
     (v as f64 * 10000.0).round() / 10000.0
 }
 
-/// The measurement as adjustment keys. Strength goes to 100 so the result shows at once.
+/// The measurement as adjustment keys. Strength goes to 100 so the result shows at
+/// once, mid-tones back to their default.
 pub fn to_json(correction: &FadeCorrection) -> Value {
     let mut map = serde_json::Map::new();
     for c in 0..3 {
@@ -150,6 +154,7 @@ pub fn to_json(correction: &FadeCorrection) -> Value {
         map.insert(GAMMA_KEYS[c].into(), json!(round4(correction.gamma[c])));
     }
     map.insert("fadeAmount".into(), json!(100));
+    map.insert("fadeMidtones".into(), json!(DEFAULT_MIDTONES));
     Value::Object(map)
 }
 
@@ -164,7 +169,7 @@ pub fn uniforms(adjustments: &Value) -> [[f32; 4]; 3] {
             .unwrap_or(default)
     };
     let amount = (number("fadeAmount", 0.0) / 100.0).clamp(0.0, 1.0);
-    let midtones = (number("fadeMidtones", 100.0) / 100.0).clamp(0.0, 1.0);
+    let midtones = (number("fadeMidtones", DEFAULT_MIDTONES) / 100.0).clamp(0.0, 1.0);
     let mut black = [0.0, 0.0, 0.0, amount];
     let mut white = [1.0, 1.0, 1.0, 0.0];
     let mut gamma = [1.0, 1.0, 1.0, 0.0];

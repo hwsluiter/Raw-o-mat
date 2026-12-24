@@ -185,7 +185,9 @@ fn fade_correction_turns_greys_grey_again() {
         return;
     };
     let picture = stored(&test_scan(), true);
-    let measured = to_json(&analyse(&DynamicImage::ImageRgb32F(picture.clone()), false));
+    // Judged with the full mid-tone balance; the default holds some of it back.
+    let mut measured = to_json(&analyse(&DynamicImage::ImageRgb32F(picture.clone()), false));
+    measured["fadeMidtones"] = serde_json::json!(100);
 
     let before = render(&context, &picture, &serde_json::json!({}));
     let after = render(&context, &picture, &measured);
@@ -235,12 +237,12 @@ fn fade_demo() {
         .and_then(|s| s.to_str())
         .unwrap_or("bild")
         .to_string();
-    let mut half = measured.clone();
-    half["fadeMidtones"] = serde_json::json!(0);
+    let mut full = measured.clone();
+    full["fadeMidtones"] = serde_json::json!(100);
     for (suffix, adjustments) in [
         ("vorher", serde_json::json!({})),
         ("nachher", measured),
-        ("nachher-ohne-mitten", half),
+        ("nachher-mitten-100", full),
     ] {
         image::RgbaImage::from_raw(width, height, render(&context, &picture, &adjustments))
             .expect("image")
