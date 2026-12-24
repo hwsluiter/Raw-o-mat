@@ -4,7 +4,7 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 
 ## 24.12.2026, Bildstile: Rahmen und Vorschaubilder
 
-- Der angewendete Bildstil ist im Vorgaben-Panel jetzt farbig umrahmt, auch nach dem erneuten Öffnen des Bildes. Ein Klick auf den umrahmten Bildstil nimmt ihn wieder weg.
+- Der angewendete Bildstil ist im Vorgaben-Panel jetzt umrahmt, auch nach dem erneuten Öffnen des Bildes. Ein Klick auf den umrahmten Bildstil nimmt ihn wieder weg.
 - Die kleinen Vorschaubilder blieben manchmal als Ladekreis stehen, wenn das Bild noch lud. Raw-o-mat versucht es jetzt von selbst weiter.
 - Neues Bild-Symbol oben im Vorgaben-Panel: Vorschaubilder aus- und einschalten.
 - Kapitel [Bildstile](#bildstile) ergänzt.

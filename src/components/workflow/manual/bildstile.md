@@ -9,7 +9,7 @@ Ein Bildstil ist eine Vorgabe, die mit einem Klick mehrere Regler auf einmal set
 3. Auf einen Bildstil klicken. Bleibst du nur mit der Maus darüber, siehst du eine Vorschau im großen Bild. Sie verschwindet wieder, sobald du die Maus wegnimmst. Erst der Klick wendet den Bildstil an.
 4. Mit dem Regler **Stärke** an der Vorgabe dosierst du die Wirkung.
 
-Der angewendete Bildstil hat einen farbigen Rahmen. Er ist sofort im Bild gespeichert, du musst nichts bestätigen. Der Rahmen steht auch wieder da, wenn du das Bild später neu öffnest, solange die Regler noch genau die Werte des Bildstils haben. Haben zwei Bildstile dieselben Werte (zum Beispiel Pentax Vivid und Kodak Ektar), sind beide umrahmt.
+Der angewendete Bildstil hat einen Rahmen in der Akzentfarbe des Themas (im dunklen Thema weiß). Er ist sofort im Bild gespeichert, du musst nichts bestätigen. Der Rahmen steht auch wieder da, wenn du das Bild später neu öffnest, solange die Regler noch genau die Werte des Bildstils haben. Haben zwei Bildstile dieselben Werte (zum Beispiel Pentax Vivid und Kodak Ektar), sind beide umrahmt.
 
 Ein zweiter Klick auf den umrahmten Bildstil nimmt ihn wieder weg. Zum Wechseln klickst du einfach einen anderen an.
 
