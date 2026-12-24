@@ -70,7 +70,7 @@ export const COLOR_SPACE_FILE_FORMATS: Array<string> = [
 export const HDR_FILE_FORMATS: Array<string> = [FileFormats.Jpeg, FileFormats.Jxl];
 export const DEFAULT_HDR_HEADROOM = 2;
 
-export const DEFAULT_EXPORT_DPI = 96;
+export const DEFAULT_EXPORT_DPI = 300;
 export const MAX_EXPORT_DPI = 65535;
 
 export const LAST_USED_PRESET_ID = '__last_used__';
