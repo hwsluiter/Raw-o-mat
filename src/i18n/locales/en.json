@@ -184,6 +184,7 @@
       "facesTooltip": "Let an AI redraw large, upright faces. The AI invents details: the face gets sharper, not more true.",
       "facesStrength": "Faces strength",
       "facesHint": "Only for large faces (about 150 pixels wide or more). Turn the picture upright first.",
+      "facesRunning": "Redrawing faces …",
       "facesModelsMissing": "The AI models for faces are missing in the models folder. Without them the picture stays unchanged.",
       "fadeCorrection": "Colour cast"
     },
@@ -2105,7 +2106,7 @@
       "descMerge": "Adds your copied changes, leaving other settings untouched.",
       "descReplace": "Overwrites all selected settings, resetting the rest to their defaults.",
       "groups": {
-        "oldPhoto": "Old photos: B&W scan and repair",
+        "oldPhoto": "Old photos: B&W scan, repair, faces",
         "fadeCorrection": "Red cast correction",
         "aiDenoise": "AI Denoise",
         "aiUpscale": "RapidRes",

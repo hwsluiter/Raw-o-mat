@@ -183,6 +183,9 @@ export function OldPhotoFacesControl(props: OldPhotoControlProps) {
   const slider = useOldPhotoSlider(props);
   const [modelsReady, setModelsReady] = useState(true);
   const isOn = (adjustments.oldPhotoFaces ?? 0) > 0;
+  const progress = useEditorStore((state) =>
+    state.selectedImage ? state.faceRestoreProgress[state.selectedImage.path] : undefined,
+  );
 
   useEffect(() => {
     invoke<boolean>(Invokes.FaceRestoreModelsReady)
@@ -209,6 +212,12 @@ export function OldPhotoFacesControl(props: OldPhotoControlProps) {
         </button>
       </div>
       {isOn && slider('oldPhotoFaces', 0, 'facesStrength')}
+      {progress !== undefined && (
+        <div className="flex items-center justify-center gap-2 text-xs text-text-secondary">
+          <Loader2 size={14} className="animate-spin shrink-0" />
+          {t('adjustments.oldPhotos.facesRunning')} {Math.round(progress * 100)} %
+        </div>
+      )}
       <p className="text-xs text-text-secondary">
         {t(modelsReady ? 'adjustments.oldPhotos.facesHint' : 'adjustments.oldPhotos.facesModelsMissing')}
       </p>

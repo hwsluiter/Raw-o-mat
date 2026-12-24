@@ -30,7 +30,7 @@ Der Knopf **Gesichter verbessern** lässt große Gesichter von einer KI nachzeic
 - Nachgezeichnet werden nur Gesichter, die im Scan mindestens etwa 150 Pixel breit sind. Kleine Gesichter in Gruppenbildern bleiben unverändert, weil die KI dort fremde Gesichter malt.
 - Das Bild muss vorher aufrecht gedreht sein (**Links drehen** oder **Rechts drehen** beim Zuschnitt). Liegende oder kopfstehende Gesichter bleiben unverändert.
 - Übernommen wird nur die Helligkeit. Die Tönung des Abzugs bleibt.
-- Der erste Durchlauf dauert je Gesicht einige Sekunden und läuft im Hintergrund. Danach ist das Ergebnis für dieses Bild gespeichert, und der Regler wirkt sofort.
+- Der erste Durchlauf dauert je Gesicht einige Sekunden und läuft im Hintergrund; solange steht in der Gruppe **Gesichter werden nachgezeichnet** mit dem Fortschritt. Danach ist das Ergebnis für dieses Bild gespeichert, und der Regler wirkt sofort.
 - Die beiden Modelldateien `gfpgan_1.4.onnx` und `retinaface_mobile025_640.onnx` werden nicht aus dem Netz geladen. Sie müssen im Modellordner des Programms liegen. Fehlen sie, steht ein Hinweis in der Gruppe, und das Bild bleibt unverändert.
 
 ## Reihenfolge
@@ -47,4 +47,4 @@ Die Werkzeuge rechnen auf dem geladenen Bild, vor allen anderen Reglern: erst He
 - Die Reparaturen rechnen bei jedem neuen Reglerwert das ganze Bild neu. Bei großen Scans dauert das einige Sekunden.
 - Abgestimmt sind die Werte an Abzügen, die mit 600 dpi gescannt wurden.
 - **Gesichter (KI)** erfindet Details. Das Ergebnis sieht schärfer aus, zeigt aber nicht mehr genau das, was auf dem Abzug war. Für Bilder, bei denen es auf Echtheit ankommt, lass es aus.
-- Für mehrere Bilder auf einmal geht es über Kopieren und Einfügen (Gruppe **Alte Fotos: SW-Scan und Reparatur**). Belichtung und Kontrast werden dabei für jedes Bild neu gemessen, weil nur die Stärke gespeichert wird.
+- Für mehrere Bilder auf einmal geht es über Kopieren und Einfügen (Gruppe **Alte Fotos: SW-Scan, Reparatur, Gesichter**). Belichtung und Kontrast werden dabei für jedes Bild neu gemessen, weil nur die Stärke gespeichert wird.
