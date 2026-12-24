@@ -44,7 +44,7 @@ const sameValue = (a: unknown, b: unknown): boolean => {
 
 const comparedKeys = (patch: Record<string, unknown>) => Object.keys(patch).filter((key) => key !== 'masks');
 
-export const presetMatches = (patch: Record<string, unknown>, adjustments: Record<string, unknown>): boolean => {
+const presetMatches = (patch: Record<string, unknown>, adjustments: Record<string, unknown>): boolean => {
   const keys = comparedKeys(patch);
   return keys.length > 0 && keys.every((key) => sameValue(patch[key], adjustments[key]));
 };
