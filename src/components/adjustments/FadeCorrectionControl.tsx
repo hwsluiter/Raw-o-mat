@@ -42,7 +42,7 @@ export default function FadeCorrectionControl({
     setAdjustments((prev: Adjustments) => ({ ...prev, [key]: value }));
 
   return (
-    <div className="mt-3 space-y-2">
+    <div className="space-y-2">
       <button
         type="button"
         onClick={measure}

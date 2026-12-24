@@ -6,6 +6,7 @@
 // by `apply_fade_correction` in shaders/raw_o_mat.wgsl ahead of white balance, on
 // the same values that are measured here, so sliders, thumbnails and export agree.
 use crate::app::state::AppState;
+use crate::render::adjustment_utils::is_tool_active;
 use crate::render::color_space::{srgb_decode, working_to_srgb};
 use crate::render::image_processing::downscale_f32_image;
 use glam::Vec3;
@@ -168,7 +169,11 @@ pub fn uniforms(adjustments: &Value) -> [[f32; 4]; 3] {
             .filter(|v| v.is_finite())
             .unwrap_or(default)
     };
-    let amount = (number("fadeAmount", 0.0) / 100.0).clamp(0.0, 1.0);
+    let amount = if is_tool_active(adjustments, "fadeCorrection") {
+        (number("fadeAmount", 0.0) / 100.0).clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
     let midtones = (number("fadeMidtones", DEFAULT_MIDTONES) / 100.0).clamp(0.0, 1.0);
     let mut black = [0.0, 0.0, 0.0, amount];
     let mut white = [1.0, 1.0, 1.0, 0.0];
@@ -281,6 +286,8 @@ mod tests {
         adjustments["fadeMidtones"] = json!(50);
         let u = uniforms(&adjustments);
         assert_eq!(u[0], [0.3, 0.1, 0.1, 1.0]);
+        adjustments["activeTools"] = json!({ "fadeCorrection": false });
+        assert_eq!(uniforms(&adjustments)[0][3], 0.0);
         assert!((u[2][0] - 1.1).abs() < 1e-5 && (u[2][2] - 0.9).abs() < 1e-5);
     }
 }

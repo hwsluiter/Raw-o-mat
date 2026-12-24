@@ -153,6 +153,9 @@
       "resetParametric": "Reset {{channel}} Parametric Curve",
       "resetPoint": "Reset {{channel}} Point Curve"
     },
+    "oldPhotos": {
+      "fadeCorrection": "Colour cast"
+    },
     "details": {
       "aiDenoise": "AI Denoise",
       "aiDenoiseDetail": "Detail",
@@ -556,7 +559,8 @@
         "color": "Color",
         "curves": "Curves",
         "details": "Details",
-        "effects": "Effects"
+        "effects": "Effects",
+        "oldPhotos": "Old photos"
       },
       "title": "Adjustments",
       "tooltips": {

@@ -657,6 +657,7 @@ export interface Sections {
   color: Array<string>;
   details: Array<string>;
   effects: Array<string>;
+  oldPhotos: Array<string>;
 }
 
 export type ActiveTools = Record<string, boolean>;
@@ -1341,17 +1342,6 @@ export const ADJUSTMENT_SECTIONS: Sections = {
   color: [
     ColorAdjustment.VelviaStrength,
     ColorAdjustment.VelviaBias,
-    ColorAdjustment.FadeAmount,
-    ColorAdjustment.FadeMidtones,
-    ColorAdjustment.FadeBlackR,
-    ColorAdjustment.FadeBlackG,
-    ColorAdjustment.FadeBlackB,
-    ColorAdjustment.FadeWhiteR,
-    ColorAdjustment.FadeWhiteG,
-    ColorAdjustment.FadeWhiteB,
-    ColorAdjustment.FadeGammaR,
-    ColorAdjustment.FadeGammaG,
-    ColorAdjustment.FadeGammaB,
     ColorAdjustment.Saturation,
     ColorAdjustment.Temperature,
     ColorAdjustment.Tint,
@@ -1458,6 +1448,20 @@ export const ADJUSTMENT_SECTIONS: Sections = {
     Effect.PaintStyleCropX,
     Effect.PaintStyleCropY,
     Effect.PaintStyleDetail,
+  ],
+  // Raw-o-mat: tools for scans of old prints and slides (components/adjustments/OldPhotos.tsx)
+  oldPhotos: [
+    ColorAdjustment.FadeAmount,
+    ColorAdjustment.FadeMidtones,
+    ColorAdjustment.FadeBlackR,
+    ColorAdjustment.FadeBlackG,
+    ColorAdjustment.FadeBlackB,
+    ColorAdjustment.FadeWhiteR,
+    ColorAdjustment.FadeWhiteG,
+    ColorAdjustment.FadeWhiteB,
+    ColorAdjustment.FadeGammaR,
+    ColorAdjustment.FadeGammaG,
+    ColorAdjustment.FadeGammaB,
   ],
 };
 
@@ -1575,6 +1579,7 @@ export const ADJUSTMENT_SECTION_TOOLS: Record<string, Array<AdjustmentSectionToo
     { id: 'paintStyle', label: 'adjustments.effects.paintStyle' },
     { id: 'grain', label: 'adjustments.effects.grain' },
   ],
+  oldPhotos: [{ id: 'fadeCorrection', label: 'adjustments.oldPhotos.fadeCorrection' }],
 };
 
 const ALL_ADJUSTMENT_TOOLS = Object.values(ADJUSTMENT_SECTION_TOOLS).flat();

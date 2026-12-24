@@ -153,6 +153,9 @@
       "resetParametric": "Parametrische {{channel}}-Kurve zurücksetzen",
       "resetPoint": "Punktkurve ({{channel}}) zurücksetzen"
     },
+    "oldPhotos": {
+      "fadeCorrection": "Farbstich"
+    },
     "details": {
       "aiDenoise": "KI-Entrauschen",
       "aiDenoiseDetail": "Details",
@@ -556,7 +559,8 @@
         "color": "Farbe",
         "curves": "Kurven",
         "details": "Details",
-        "effects": "Effekte"
+        "effects": "Effekte",
+        "oldPhotos": "Alte Fotos"
       },
       "title": "Anpassungen",
       "tooltips": {

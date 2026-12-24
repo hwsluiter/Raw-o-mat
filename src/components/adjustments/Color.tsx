@@ -22,7 +22,6 @@ import { AppSettings } from '../../types/settings';
 import Text from '../ui/Text';
 import SegmentedControl from '../ui/SegmentedControl';
 import AdjustmentSubSection from './AdjustmentSubSection';
-import FadeCorrectionControl from './FadeCorrectionControl';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { canvasToolState, useEditorStore } from '../../store/useEditorStore';
 import {
@@ -960,13 +959,6 @@ function ColorPanel({
             trackClassName="tint-gradient-track"
             onDragStateChange={onDragStateChange}
           />
-          {!isForMask && (
-            <FadeCorrectionControl
-              adjustments={adjustments}
-              setAdjustments={setAdjustments}
-              onDragStateChange={onDragStateChange}
-            />
-          )}
         </AdjustmentSubSection>
       )}
 
