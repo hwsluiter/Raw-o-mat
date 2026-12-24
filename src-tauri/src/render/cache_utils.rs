@@ -62,6 +62,7 @@ fn hash_ai_bases(adjustments: &serde_json::Value, hasher: &mut DefaultHasher) {
         hash_effect_keys(adjustments, crate::ai::paint_style::PARAM_KEYS, hasher);
         crate::ai::paint_style::cache_epoch().hash(hasher);
     }
+    crate::ai::face_restore::hash_params(adjustments, hasher);
     crate::adjustments::old_photo::hash_params(adjustments, hasher);
 }
 

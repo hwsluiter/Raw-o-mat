@@ -151,6 +151,7 @@ pub fn all_available_adjustments() -> HashSet<String> {
         "oldPhotoToningAmount",
         "oldPhotoTone",
         "oldPhotoSharpen",
+        "oldPhotoFaces",
         "fadeAmount",
         "fadeMidtones",
         "fadeBlackR",

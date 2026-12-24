@@ -22,6 +22,17 @@ Alles hier ist für Scans gedacht (JPG, TIFF, PNG). Die Originaldatei bleibt unv
 
 Das Auge neben **SW-Scan verbessern** und **Reparatur** schaltet die jeweilige Gruppe aus und wieder ein. Zum Aufrechtdrehen um 90 Grad gibt es in **Zuschneiden** die Knöpfe **Links drehen** und **Rechts drehen** (englisch **Rotate Left**, **Rotate Right**).
 
+## Gesichter (KI)
+
+Der Knopf **Gesichter verbessern** lässt große Gesichter von einer KI nachzeichnen (GFPGAN 1.4). Unscharfe, körnige oder zerkratzte Gesichter werden glatt und scharf. Mit dem Regler **Gesichter Stärke** mischst du zwischen dem Abzug (0) und dem nachgezeichneten Gesicht (100); nach dem Klick steht er auf 70. Mit dem Auge an der Gruppe schaltest du die Gesichter getrennt von allem anderen ein und aus.
+
+- Die KI erfindet, was sie nicht sieht. Augen, Zähne und Haut sehen danach moderner aus als auf dem Abzug, und kleine Merkmale können sich ändern.
+- Nachgezeichnet werden nur Gesichter, die im Scan mindestens etwa 150 Pixel breit sind. Kleine Gesichter in Gruppenbildern bleiben unverändert, weil die KI dort fremde Gesichter malt.
+- Das Bild muss vorher aufrecht gedreht sein (**Links drehen** oder **Rechts drehen** beim Zuschnitt). Liegende oder kopfstehende Gesichter bleiben unverändert.
+- Übernommen wird nur die Helligkeit. Die Tönung des Abzugs bleibt.
+- Der erste Durchlauf dauert je Gesicht einige Sekunden und läuft im Hintergrund. Danach ist das Ergebnis für dieses Bild gespeichert, und der Regler wirkt sofort.
+- Die beiden Modelldateien `gfpgan_1.4.onnx` und `retinaface_mobile025_640.onnx` werden nicht aus dem Netz geladen. Sie müssen im Modellordner des Programms liegen. Fehlen sie, steht ein Hinweis in der Gruppe, und das Bild bleibt unverändert.
+
 ## Reihenfolge
 
 Die Werkzeuge rechnen auf dem geladenen Bild, vor allen anderen Reglern: erst Helligkeit ausgleichen, dann Staub und Risse, dann Glätten, dann Tönung, Belichtung + Kontrast und Schärfe. Belichtung, Kurven, Bildstile und der Export arbeiten danach auf dem verbesserten Bild.
@@ -35,5 +46,5 @@ Die Werkzeuge rechnen auf dem geladenen Bild, vor allen anderen Reglern: erst He
 - Kontrast und Schärfe machen Knicke und Kratzer, die nicht repariert wurden, etwas sichtbarer.
 - Die Reparaturen rechnen bei jedem neuen Reglerwert das ganze Bild neu. Bei großen Scans dauert das einige Sekunden.
 - Abgestimmt sind die Werte an Abzügen, die mit 600 dpi gescannt wurden.
-- Eine KI-Verbesserung für Gesichter gibt es noch nicht.
+- **Gesichter (KI)** erfindet Details. Das Ergebnis sieht schärfer aus, zeigt aber nicht mehr genau das, was auf dem Abzug war. Für Bilder, bei denen es auf Echtheit ankommt, lass es aus.
 - Für mehrere Bilder auf einmal geht es über Kopieren und Einfügen (Gruppe **Alte Fotos: SW-Scan und Reparatur**). Belichtung und Kontrast werden dabei für jedes Bild neu gemessen, weil nur die Stärke gespeichert wird.

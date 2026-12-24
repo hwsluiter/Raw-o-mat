@@ -389,5 +389,6 @@
   "oldPhotoDust": 0,
   "oldPhotoCracks": 0,
   "oldPhotoSmooth": 0,
-  "oldPhotoEven": 0
+  "oldPhotoEven": 0,
+  "oldPhotoFaces": 0
 }

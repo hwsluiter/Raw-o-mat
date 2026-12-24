@@ -3,6 +3,7 @@ pub mod bm3d;
 pub mod commands;
 pub mod connector;
 pub mod denoise;
+pub mod face_restore; // Raw-o-mat
 pub mod guided_filter;
 pub mod jobs;
 pub mod lama;

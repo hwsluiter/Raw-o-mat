@@ -179,6 +179,12 @@
       "oldPhotoCracks": "Cracks and folds",
       "oldPhotoSmooth": "Smooth paper texture",
       "oldPhotoEven": "Even out brightness",
+      "oldPhotoFaces": "Faces (AI)",
+      "facesButton": "Improve faces",
+      "facesTooltip": "Let an AI redraw large, upright faces. The AI invents details: the face gets sharper, not more true.",
+      "facesStrength": "Faces strength",
+      "facesHint": "Only for large faces (about 150 pixels wide or more). Turn the picture upright first.",
+      "facesModelsMissing": "The AI models for faces are missing in the models folder. Without them the picture stays unchanged.",
       "fadeCorrection": "Colour cast"
     },
     "details": {

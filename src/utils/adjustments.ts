@@ -496,6 +496,7 @@ export interface Adjustments {
   oldPhotoCracks: number;
   oldPhotoSmooth: number;
   oldPhotoEven: number;
+  oldPhotoFaces: number;
   velviaBias: number;
   velviaStrength: number;
   vibrance: number;
@@ -1046,6 +1047,7 @@ export const ADJUSTMENT_GROUPS: Record<string, AdjustmentGroup[]> = {
         'oldPhotoCracks',
         'oldPhotoSmooth',
         'oldPhotoEven',
+        'oldPhotoFaces',
       ],
     },
     {
@@ -1491,6 +1493,7 @@ export const ADJUSTMENT_SECTIONS: Sections = {
     'oldPhotoCracks',
     'oldPhotoSmooth',
     'oldPhotoEven',
+    'oldPhotoFaces',
   ],
 };
 
@@ -1611,6 +1614,7 @@ export const ADJUSTMENT_SECTION_TOOLS: Record<string, Array<AdjustmentSectionToo
   oldPhotos: [
     { id: 'oldPhotoLook', label: 'adjustments.oldPhotos.oldPhotoLook' },
     { id: 'oldPhotoRepair', label: 'adjustments.oldPhotos.oldPhotoRepair' },
+    { id: 'oldPhotoFaces', label: 'adjustments.oldPhotos.oldPhotoFaces' },
     { id: 'fadeCorrection', label: 'adjustments.oldPhotos.fadeCorrection' },
   ],
 };

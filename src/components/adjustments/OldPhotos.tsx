@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import AdjustmentSubSection from './AdjustmentSubSection';
 import FadeCorrectionControl from './FadeCorrectionControl';
-import { OldPhotoLookControl, OldPhotoRepairControl } from './OldPhotoControls';
+import { OldPhotoFacesControl, OldPhotoLookControl, OldPhotoRepairControl } from './OldPhotoControls';
 import {
   Adjustments,
   areSectionPropsEqual,
@@ -48,6 +48,19 @@ function OldPhotosPanel({ adjustments, setAdjustments, appSettings, onDragStateC
           title={t('adjustments.oldPhotos.oldPhotoRepair')}
         >
           <OldPhotoRepairControl
+            adjustments={adjustments}
+            setAdjustments={setAdjustments}
+            onDragStateChange={onDragStateChange}
+          />
+        </AdjustmentSubSection>
+      )}
+      {!hiddenTools.includes('oldPhotoFaces') && (
+        <AdjustmentSubSection
+          id="oldPhotoFaces"
+          order={toolOrder.indexOf('oldPhotoFaces')}
+          title={t('adjustments.oldPhotos.oldPhotoFaces')}
+        >
+          <OldPhotoFacesControl
             adjustments={adjustments}
             setAdjustments={setAdjustments}
             onDragStateChange={onDragStateChange}

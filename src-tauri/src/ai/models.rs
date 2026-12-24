@@ -1642,6 +1642,76 @@ const ESAM3_PROMPT_TOKENS: usize = 16;
 
 const ESAM3_EMBED_DIM: usize = 256;
 
+// Raw-o-mat: models for "Gesichter (KI)". They are not downloaded: the licence
+// of the GFPGAN weights is not stated, so the files are not published by the
+// fork. They have to lie in the models folder and are checked before use.
+pub const FACE_RESTORE_FILENAME: &str = "gfpgan_1.4.onnx";
+const FACE_RESTORE_SHA256: &str =
+    "c6d395f1320fb1db44c647046b516b4d37d143d3224ba4998eb840c14d224add";
+pub const FACE_DETECTOR_FILENAME: &str = "retinaface_mobile025_640.onnx";
+const FACE_DETECTOR_SHA256: &str =
+    "db2dd67cbf4255a8545956400435e790b6e1af08c8b095ec2691a927b951d0a0";
+
+/// Face detector, then the restoration network.
+pub type FaceRestoreModels = (Arc<Mutex<Session>>, Arc<Mutex<Session>>);
+
+pub fn face_restore_models_present(app_handle: &tauri::AppHandle) -> bool {
+    get_models_dir(app_handle).is_ok_and(|dir| {
+        dir.join(FACE_RESTORE_FILENAME).is_file() && dir.join(FACE_DETECTOR_FILENAME).is_file()
+    })
+}
+
+pub async fn get_or_init_face_restore_models(
+    app_handle: &tauri::AppHandle,
+    ai_state_mutex: &Mutex<Option<AiState>>,
+    ai_init_lock: &TokioMutex<()>,
+) -> Result<FaceRestoreModels> {
+    if let Some(models) = cached_ai_state(ai_state_mutex, |state| state.face_restore_models.clone())
+    {
+        return Ok(models);
+    }
+
+    let _guard = ai_init_lock.lock().await;
+
+    if let Some(models) = cached_ai_state(ai_state_mutex, |state| state.face_restore_models.clone())
+    {
+        return Ok(models);
+    }
+
+    let models_dir = get_models_dir(app_handle)?;
+    let open = |filename: &str, sha256: &str| -> Result<Arc<Mutex<Session>>> {
+        let path = models_dir.join(filename);
+        if !path.is_file() {
+            anyhow::bail!(
+                "The face model {} is missing in {}",
+                filename,
+                models_dir.display()
+            );
+        }
+        if !verify_sha256(&path, sha256)? {
+            anyhow::bail!(
+                "The face model {} is damaged or not the expected file",
+                filename
+            );
+        }
+        // CPU only: the same result on every machine
+        let session = build_session(&path, SessionKind::OneShot, false, None)?;
+        Ok(Arc::new(Mutex::new(session)))
+    };
+    let models = (
+        open(FACE_DETECTOR_FILENAME, FACE_DETECTOR_SHA256)?,
+        open(FACE_RESTORE_FILENAME, FACE_RESTORE_SHA256)?,
+    );
+
+    ai_state_mutex
+        .lock()
+        .unwrap()
+        .get_or_insert_with(AiState::default)
+        .face_restore_models = Some(models.clone());
+
+    Ok(models)
+}
+
 pub struct Esam3Prompt {
     pub features: Array<f32, IxDyn>,
     pub padding: Array<f32, IxDyn>,
@@ -1653,6 +1723,8 @@ pub struct AiState {
     pub denoise_model: Option<Arc<Mutex<Session>>>,
     pub upscale_model: Option<Arc<Mutex<Session>>>,
     pub paint_style_model: Option<Arc<Mutex<Session>>>,
+    // Raw-o-mat: face detector and face restoration network
+    pub face_restore_models: Option<FaceRestoreModels>,
     pub clip_models: Option<Arc<ClipModels>>,
     pub lama_model: Option<Arc<Mutex<Session>>>,
     pub embeddings: Option<ImageEmbeddings>,
@@ -1667,6 +1739,7 @@ impl AiState {
         self.denoise_model = None;
         self.upscale_model = None;
         self.paint_style_model = None;
+        self.face_restore_models = None;
         self.clip_models = None;
         self.lama_model = None;
     }

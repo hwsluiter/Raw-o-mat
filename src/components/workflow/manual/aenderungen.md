@@ -2,12 +2,19 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 24.12.2026, Alte Fotos: Gesichter (KI)
+
+- Neue Gruppe **Gesichter (KI)** im Abschnitt **Alte Fotos**: Knopf **Gesichter verbessern**, Regler **Gesichter Stärke**, eigenes Auge zum Ein- und Ausschalten.
+- Nur für große, aufrecht stehende Gesichter (ab etwa 150 Pixel Breite). Die KI erfindet Details.
+- Die Modelldateien werden nicht geladen, sie müssen im Modellordner liegen.
+- Geprüft an den zehn Scans mit dem Rechenteil des Programms, im Programm unter Windows noch nicht getestet.
+- Kapitel [Alte Fotos](#alte-fotos) ergänzt.
+
 ## 24.12.2026, Alte Fotos: SW-Scans verbessern und reparieren
 
 - Neue Gruppe **SW-Scan verbessern** im Abschnitt **Alte Fotos**: Knopf **Belichtung + Kontrast**, Knopf **Schärfe**, Tönung **Original**, **Neutral** oder **Sepia**.
 - Neue Gruppe **Reparatur**: **Rand + Schiefstand**, **Staub und Kratzer**, **Risse und Knicke**, **Papierstruktur glätten**, **Helligkeit ausgleichen**, dazu **Alles reparieren**.
 - Abgestimmt an zehn gescannten Schwarzweißfotos. Im Programm unter Windows noch nicht getestet.
-- Eine KI-Verbesserung für Gesichter ist noch nicht eingebaut.
 - Neues Kapitel: [Alte Fotos](#alte-fotos).
 
 ## 20.12.2026, Rotstich entfernen

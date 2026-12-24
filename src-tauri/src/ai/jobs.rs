@@ -128,6 +128,7 @@ enum Job {
     Denoise(DenoiseMethod),
     Upscale,
     PaintStyle,
+    FaceRestore, // Raw-o-mat
     EffectMap(EffectMapKind),
     Mask {
         sub_mask_id: String,
@@ -143,6 +144,7 @@ impl Job {
             Job::Denoise(_) => "denoise",
             Job::Upscale => "upscale",
             Job::PaintStyle => "paintStyle",
+            Job::FaceRestore => "faceRestore",
             Job::EffectMap(EffectMapKind::Depth) => "depthMap",
             Job::EffectMap(EffectMapKind::Normal) => "normalMap",
             Job::Mask { kind, .. } => match kind {
@@ -239,6 +241,7 @@ pub fn has_ai_results(adjustments: &Value) -> bool {
         || adjustments["aiDenoiseEnabled"].as_bool().unwrap_or(false)
         || adjustments["aiUpscaleEnabled"].as_bool().unwrap_or(false)
         || crate::ai::paint_style::is_enabled(adjustments)
+        || crate::ai::face_restore::is_enabled(adjustments)
         || EffectMapKind::ALL
             .iter()
             .flat_map(|map| map.uses())
@@ -271,6 +274,11 @@ fn plan(adjustments: &Value, path: &str, source_id: &str) -> Vec<Job> {
         && !crate::ai::paint_style::has_cached_entry(path, adjustments)
     {
         jobs.push(Job::PaintStyle);
+    }
+    if crate::ai::face_restore::is_enabled(adjustments)
+        && !crate::ai::face_restore::has_cached_entry(path, adjustments)
+    {
+        jobs.push(Job::FaceRestore);
     }
 
     for map in EffectMapKind::ALL {
@@ -1062,6 +1070,20 @@ fn run_jobs(
             }
             Job::PaintStyle => {
                 match crate::ai::paint_style::generate_for_base(
+                    app_handle,
+                    path,
+                    &base,
+                    adjustments,
+                ) {
+                    Ok(false) => {
+                        outcome = Outcome::Deferred;
+                        continue;
+                    }
+                    result => result.map(|_| ()),
+                }
+            }
+            Job::FaceRestore => {
+                match crate::ai::face_restore::generate_for_base(
                     app_handle,
                     path,
                     &base,

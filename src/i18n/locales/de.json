@@ -179,6 +179,12 @@
       "oldPhotoCracks": "Risse und Knicke",
       "oldPhotoSmooth": "Papierstruktur glätten",
       "oldPhotoEven": "Helligkeit ausgleichen",
+      "oldPhotoFaces": "Gesichter (KI)",
+      "facesButton": "Gesichter verbessern",
+      "facesTooltip": "Große, aufrecht stehende Gesichter von einer KI nachzeichnen lassen. Die KI erfindet Details: Das Gesicht wird schärfer, aber nicht echter.",
+      "facesStrength": "Gesichter Stärke",
+      "facesHint": "Nur für große Gesichter (ab etwa 150 Pixel Breite). Das Bild muss vorher aufrecht gedreht sein.",
+      "facesModelsMissing": "Die KI-Modelle für Gesichter fehlen im Modellordner. Ohne sie bleibt das Bild unverändert.",
       "fadeCorrection": "Farbstich"
     },
     "details": {

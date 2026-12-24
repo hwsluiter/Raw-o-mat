@@ -87,7 +87,7 @@ fn encode(linear: f32) -> f32 {
 }
 
 /// The base image as display values: sRGB primaries, gamma encoded, 0..1.
-fn to_display(image: &Rgb32FImage, is_raw: bool) -> Vec<f32> {
+pub(crate) fn to_display(image: &Rgb32FImage, is_raw: bool) -> Vec<f32> {
     let matrix = working_to_srgb();
     let mut out = vec![0.0f32; image.as_raw().len()];
     out.par_chunks_exact_mut(3)
@@ -103,7 +103,7 @@ fn to_display(image: &Rgb32FImage, is_raw: bool) -> Vec<f32> {
     out
 }
 
-fn from_display(display: &[f32], width: u32, height: u32, is_raw: bool) -> Rgb32FImage {
+pub(crate) fn from_display(display: &[f32], width: u32, height: u32, is_raw: bool) -> Rgb32FImage {
     let matrix = srgb_to_working();
     let mut out = vec![0.0f32; display.len()];
     out.par_chunks_exact_mut(3)

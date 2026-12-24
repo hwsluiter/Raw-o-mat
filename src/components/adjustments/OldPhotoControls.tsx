@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { invoke } from '@tauri-apps/api/core';
 import { toast } from 'react-toastify';
-import { Contrast, Crop, Focus, Loader2, Sparkles } from 'lucide-react';
+import { Contrast, Crop, Focus, Loader2, ScanFace, Sparkles } from 'lucide-react';
 import clsx from 'clsx';
 import Slider, { SliderChangeEvent } from '../ui/Slider';
 import { Adjustments } from '../../utils/adjustments';
@@ -22,7 +22,8 @@ type OldPhotoKey =
   | 'oldPhotoDust'
   | 'oldPhotoCracks'
   | 'oldPhotoSmooth'
-  | 'oldPhotoEven';
+  | 'oldPhotoEven'
+  | 'oldPhotoFaces';
 
 // What one click on "repair everything" switches on. Cracks stay moderate: the search
 // also takes thin bright lines of the motif (a necklace, piping) for cracks.
@@ -38,11 +39,11 @@ const BUTTON =
 
 function useOldPhotoSlider({ adjustments, setAdjustments, onDragStateChange }: OldPhotoControlProps) {
   const { t } = useTranslation();
-  return (key: OldPhotoKey, defaultValue = 0) => (
+  return (key: OldPhotoKey, defaultValue = 0, label: OldPhotoKey | 'facesStrength' = key) => (
     <Slider
       resetKey={key}
       defaultValue={defaultValue}
-      label={t(`adjustments.oldPhotos.${key}`)}
+      label={t(`adjustments.oldPhotos.${label}`)}
       max={100}
       min={0}
       onChange={(e: SliderChangeEvent) =>
@@ -166,6 +167,51 @@ export function OldPhotoRepairControl(props: OldPhotoControlProps) {
       {slider('oldPhotoCracks')}
       {slider('oldPhotoSmooth')}
       {slider('oldPhotoEven')}
+    </div>
+  );
+}
+
+// What one click on "improve faces" sets. Not the full strength: the network draws
+// a modern, smooth face, and some of the print should stay.
+const FACES_STRENGTH = 70;
+
+// Raw-o-mat: AI face restoration (ai/face_restore.rs). Only large upright faces are
+// redrawn. The models are not downloaded; without them the picture stays as it is.
+export function OldPhotoFacesControl(props: OldPhotoControlProps) {
+  const { adjustments, setAdjustments } = props;
+  const { t } = useTranslation();
+  const slider = useOldPhotoSlider(props);
+  const [modelsReady, setModelsReady] = useState(true);
+  const isOn = (adjustments.oldPhotoFaces ?? 0) > 0;
+
+  useEffect(() => {
+    invoke<boolean>(Invokes.FaceRestoreModelsReady)
+      .then(setModelsReady)
+      .catch(() => setModelsReady(false));
+  }, [isOn]);
+
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() =>
+            setAdjustments((prev: Adjustments) => ({
+              ...prev,
+              oldPhotoFaces: (prev.oldPhotoFaces ?? 0) > 0 ? 0 : FACES_STRENGTH,
+            }))
+          }
+          data-tooltip={t('adjustments.oldPhotos.facesTooltip')}
+          className={clsx(BUTTON, isOn && 'bg-card-active')}
+        >
+          <ScanFace size={14} className="shrink-0" />
+          {t('adjustments.oldPhotos.facesButton')}
+        </button>
+      </div>
+      {isOn && slider('oldPhotoFaces', 0, 'facesStrength')}
+      <p className="text-xs text-text-secondary">
+        {t(modelsReady ? 'adjustments.oldPhotos.facesHint' : 'adjustments.oldPhotos.facesModelsMissing')}
+      </p>
     </div>
   );
 }
