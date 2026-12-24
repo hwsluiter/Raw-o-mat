@@ -34,7 +34,7 @@ const REPAIR_ALL: Partial<Adjustments> = {
 };
 
 const BUTTON =
-  'flex flex-1 items-center justify-center gap-2 rounded-md bg-surface px-3 py-2 text-sm text-text-primary hover:bg-card-active transition-colors';
+  'flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-surface px-3 py-2 text-sm text-text-primary hover:bg-card-active transition-colors';
 
 function useOldPhotoSlider({ adjustments, setAdjustments, onDragStateChange }: OldPhotoControlProps) {
   const { t } = useTranslation();
@@ -67,7 +67,7 @@ export function OldPhotoLookControl(props: OldPhotoControlProps) {
 
   return (
     <div className="space-y-2">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => toggle('oldPhotoTone')}
@@ -89,7 +89,7 @@ export function OldPhotoLookControl(props: OldPhotoControlProps) {
       </div>
       {(adjustments.oldPhotoTone ?? 0) > 0 && slider('oldPhotoTone')}
       {(adjustments.oldPhotoSharpen ?? 0) > 0 && slider('oldPhotoSharpen')}
-      <div className="flex gap-2 pt-1">
+      <div className="flex flex-wrap gap-2 pt-1">
         {(['toningKeep', 'toningNeutral', 'toningSepia'] as const).map((label, kind) => (
           <button
             key={label}
@@ -137,7 +137,7 @@ export function OldPhotoRepairControl(props: OldPhotoControlProps) {
 
   return (
     <div className="space-y-2">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={findFrame}
