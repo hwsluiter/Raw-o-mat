@@ -187,6 +187,13 @@ export const useAppInitialization = ({
           );
         }
 
+        // Raw-o-mat starts in German. Done once, so a language chosen later stays.
+        if (!settings.rawOMatLanguageSet) {
+          settings.language = 'de';
+          settings.rawOMatLanguageSet = true;
+          handleSettingsChange(settings);
+        }
+
         if (!settings.language) {
           settings.language = getDefaultLanguage(i18n);
           handleSettingsChange(settings);

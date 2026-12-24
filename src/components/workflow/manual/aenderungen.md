@@ -8,6 +8,7 @@ Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, 
 - Die kleinen Vorschaubilder blieben manchmal als Ladekreis stehen, wenn das Bild noch lud. Raw-o-mat versucht es jetzt von selbst weiter.
 - Neues Bild-Symbol oben im Vorgaben-Panel: Vorschaubilder aus- und einschalten.
 - Kapitel [Bildstile](#bildstile) ergänzt.
+- **Sprache**: Raw-o-mat startet jetzt auf Deutsch. Beim ersten Start des neuen Baus wird die Oberfläche einmalig auf Deutsch umgestellt. Stellst du danach unter **Einstellungen** eine andere Sprache ein, bleibt sie erhalten.
 
 ## 15.12.2026, Abgleich mit RapidRAW
 

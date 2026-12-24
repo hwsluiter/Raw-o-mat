@@ -55,7 +55,7 @@ i18n.use(initReactI18next).init({
     vi: { translation: vi },
     tr: { translation: tr },
   },
-  lng: 'en',
+  lng: 'de',
   fallbackLng: 'en',
   returnEmptyString: false,
   interpolation: {
