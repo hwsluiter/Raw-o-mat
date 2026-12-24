@@ -115,6 +115,7 @@ interface EditorState {
   aiUpscaleProgress: Record<string, number>;
   aiShakeReductionProgress: Record<string, number>;
   paintStyleProgress: Record<string, number>;
+  faceRestoreProgress: Record<string, number>; // Raw-o-mat
   isAIConnectorConnected: boolean;
   wgpuPhase: WgpuPhase;
   patchesSentToBackend: Set<string>;
@@ -458,6 +459,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   aiUpscaleProgress: {},
   aiShakeReductionProgress: {},
   paintStyleProgress: {},
+  faceRestoreProgress: {},
   isMaskControlHovered: false,
   wgpuPhase: 'hidden',
   patchesSentToBackend: new Set<string>(),

@@ -120,10 +120,13 @@ pub fn prepare_base_image<'a>(
         is_raw_file(path),
         adjustments,
     );
-    // Raw-o-mat: paint style runs last on the prepared base image
+    // Raw-o-mat: faces, old photo tools, then paint style, run last on the prepared base image
     if is_video_file(path) {
         prepared
     } else {
+        let prepared = crate::ai::face_restore::apply(prepared, path, adjustments);
+        let prepared =
+            crate::adjustments::old_photo::apply(prepared, path, is_raw_file(path), adjustments);
         crate::ai::paint_style::apply(prepared, path, adjustments)
     }
 }

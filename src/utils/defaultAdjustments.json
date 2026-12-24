@@ -381,5 +381,14 @@
   "vignetteMidpoint": 50,
   "vignetteRoundness": 0,
   "whiteBalance": null,
-  "whites": 0
+  "whites": 0,
+  "oldPhotoTone": 0,
+  "oldPhotoSharpen": 0,
+  "oldPhotoToning": 0,
+  "oldPhotoToningAmount": 100,
+  "oldPhotoDust": 0,
+  "oldPhotoCracks": 0,
+  "oldPhotoSmooth": 0,
+  "oldPhotoEven": 0,
+  "oldPhotoFaces": 0
 }

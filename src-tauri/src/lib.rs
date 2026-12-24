@@ -284,6 +284,7 @@ pub fn run() {
                 crate::ai::upscale::initialize_cache_dir(&cache_dir);
                 crate::ai::shake_reduction::initialize_cache_dir(&cache_dir);
                 crate::ai::paint_style::initialize_cache_dir(&cache_dir);
+                crate::ai::face_restore::initialize_cache_dir(&cache_dir);
                 crate::effects::maps::initialize_cache_dir(cache_dir.clone());
                 crate::metadata::exif_cache::initialize_cache_dir(cache_dir.clone());
                 crate::app::storage::initialize_caches(cache_dir);
@@ -750,6 +751,8 @@ pub fn run() {
             integrations::edit_in::cancel_edit_in_app,
             adjustments::auto_adjust::calculate_auto_adjustments,
             adjustments::fade_correction::calculate_fade_correction, // Raw-o-mat
+            adjustments::old_photo::calculate_old_photo_frame, // Raw-o-mat
+            ai::face_restore::face_restore_models_ready,       // Raw-o-mat
             adjustments::white_balance_picker::sample_white_balance,
             adjustments::auto_straighten::calculate_auto_straighten,
             library::sidecars::apply_auto_straighten_to_paths,

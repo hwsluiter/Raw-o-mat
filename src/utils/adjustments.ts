@@ -488,6 +488,15 @@ export interface Adjustments {
   fadeGammaR: number;
   fadeGammaG: number;
   fadeGammaB: number;
+  oldPhotoTone: number;
+  oldPhotoSharpen: number;
+  oldPhotoToning: number;
+  oldPhotoToningAmount: number;
+  oldPhotoDust: number;
+  oldPhotoCracks: number;
+  oldPhotoSmooth: number;
+  oldPhotoEven: number;
+  oldPhotoFaces: number;
   velviaBias: number;
   velviaStrength: number;
   vibrance: number;
@@ -1028,6 +1037,20 @@ export const ADJUSTMENT_GROUPS: Record<string, AdjustmentGroup[]> = {
       ],
     },
     {
+      label: 'modals.copyPaste.groups.oldPhoto',
+      keys: [
+        'oldPhotoTone',
+        'oldPhotoSharpen',
+        'oldPhotoToning',
+        'oldPhotoToningAmount',
+        'oldPhotoDust',
+        'oldPhotoCracks',
+        'oldPhotoSmooth',
+        'oldPhotoEven',
+        'oldPhotoFaces',
+      ],
+    },
+    {
       label: 'modals.copyPaste.groups.fadeCorrection',
       keys: [
         ColorAdjustment.FadeAmount,
@@ -1462,6 +1485,15 @@ export const ADJUSTMENT_SECTIONS: Sections = {
     ColorAdjustment.FadeGammaR,
     ColorAdjustment.FadeGammaG,
     ColorAdjustment.FadeGammaB,
+    'oldPhotoTone',
+    'oldPhotoSharpen',
+    'oldPhotoToning',
+    'oldPhotoToningAmount',
+    'oldPhotoDust',
+    'oldPhotoCracks',
+    'oldPhotoSmooth',
+    'oldPhotoEven',
+    'oldPhotoFaces',
   ],
 };
 
@@ -1579,7 +1611,12 @@ export const ADJUSTMENT_SECTION_TOOLS: Record<string, Array<AdjustmentSectionToo
     { id: 'paintStyle', label: 'adjustments.effects.paintStyle' },
     { id: 'grain', label: 'adjustments.effects.grain' },
   ],
-  oldPhotos: [{ id: 'fadeCorrection', label: 'adjustments.oldPhotos.fadeCorrection' }],
+  oldPhotos: [
+    { id: 'oldPhotoLook', label: 'adjustments.oldPhotos.oldPhotoLook' },
+    { id: 'oldPhotoRepair', label: 'adjustments.oldPhotos.oldPhotoRepair' },
+    { id: 'oldPhotoFaces', label: 'adjustments.oldPhotos.oldPhotoFaces' },
+    { id: 'fadeCorrection', label: 'adjustments.oldPhotos.fadeCorrection' },
+  ],
 };
 
 const ALL_ADJUSTMENT_TOOLS = Object.values(ADJUSTMENT_SECTION_TOOLS).flat();
