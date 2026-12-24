@@ -2,6 +2,16 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 24.12.2026, Export: 300 dpi als Standard
+
+- Im Export ist jetzt 300 dpi voreingestellt statt 96. Die Zahl ist nur ein Vermerk in der Datei für Druck- und Layoutprogramme, Pixelzahl und Qualität ändern sich dadurch nicht.
+- Hat sich Raw-o-mat deine letzte Export-Einstellung mit 96 gemerkt, steht dort weiter 96. Trage einmal 300 ein, danach bleibt es dabei.
+
+## 24.12.2026, Grafikkarte fällt aus: von selbst zurück
+
+- Steigt die Grafikkarte im Betrieb aus, rechnete Raw-o-mat bisher bis zum Neustart auf einem langsamen Software-Ersatz von Windows weiter. Export und Vorschau dauerten dann ein Vielfaches. Raw-o-mat sucht die Grafikkarte jetzt von selbst wieder, sechsmal mit wachsenden Pausen ab fünf Sekunden.
+- Kapitel [Fragen und Fehler](#fehler) um den Abschnitt „Export und Vorschau sind plötzlich sehr langsam“ ergänzt.
+
 ## 24.12.2026, Bildstile: Rahmen und Vorschaubilder
 
 - Der angewendete Bildstil ist im Vorgaben-Panel jetzt umrahmt, auch nach dem erneuten Öffnen des Bildes. Ein Klick auf den umrahmten Bildstil nimmt ihn wieder weg.

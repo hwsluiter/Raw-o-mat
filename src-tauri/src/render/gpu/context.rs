@@ -173,6 +173,9 @@ pub fn get_or_init_gpu_context(
     };
     #[cfg(target_os = "linux")]
     let mut reused_wayland = None;
+    if context_lock.is_some() && crate::render::gpu::raw_o_mat_recovery::real_gpu_is_back() {
+        GPU_DEVICE_LOST.store(true, Ordering::Release);
+    }
     if GPU_DEVICE_LOST.load(Ordering::Acquire) {
         log::warn!("Recreating GPU context after the device was lost.");
         if let Some(context) = context_lock.take() {
@@ -272,6 +275,7 @@ pub fn get_or_init_gpu_context(
         adapter_info.driver_info
     );
     crate::render::gpu::fallback::adapter_chosen(&adapter_info);
+    crate::render::gpu::raw_o_mat_recovery::adapter_chosen(&adapter_info);
 
     let mut required_features = wgpu::Features::empty();
     if adapter

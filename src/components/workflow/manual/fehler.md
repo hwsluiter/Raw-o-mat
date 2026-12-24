@@ -40,6 +40,12 @@
 - **„Keine Duplikate gefunden“ direkt nach der Installation**: Lass zuerst die Bestände initialisieren.
 - **„Nicht mehr identisch, behalten“**: Zwischen Suche und Anwenden hat sich eine der Dateien geändert. Raw-o-mat lässt sie liegen. Suche die Duplikate neu.
 
+## Export und Vorschau sind plötzlich sehr langsam
+
+- **Ein Bild braucht beim Export eine halbe Minute oder länger, Abbrechen reagiert erst nach Minuten**: Die Grafikkarte ist im Betrieb ausgestiegen, und Raw-o-mat rechnet auf einem Software-Ersatz von Windows. Raw-o-mat sucht die Grafikkarte von selbst wieder, das erste Mal nach fünf Sekunden. Bleibt es langsam, beende das Programm und starte es neu. Deine Bearbeitungen stehen in den Begleitdateien neben den Bildern.
+- **Woran ich es sicher erkenne**: Im Protokoll `app.log` steht dann `Device is lost` und danach `Using GPU adapter: Microsoft Basic Render Driver`.
+- **Es passiert immer wieder**: Stelle unter **Einstellungen** das **Verarbeitungs-Backend** um, zum Beispiel auf DirectX 12, und starte neu.
+
 ## Einstellungen
 
 - **Alle Einstellungen sind auf dem Anfangsstand**: Die Datei `workflow.json` war unlesbar. Raw-o-mat hat sie als `workflow.json.defekt` aufbewahrt (siehe [Dateien von Raw-o-mat](#dateien)).
