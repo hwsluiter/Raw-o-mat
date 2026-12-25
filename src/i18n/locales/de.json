@@ -1601,6 +1601,11 @@
     "splash": {
       "addFolder": "Ordner hinzufügen",
       "brand": "Raw-o-mat",
+      "buildCommit": "Stand {{commit}}",
+      "buildFrom": "Bau vom {{time}}",
+      "buildModified": "(mit ungesicherten Änderungen)",
+      "buildNoPullRequests": "Enthaltene PRs nicht ermittelt",
+      "buildPullRequests": "Enthält PR {{list}}",
       "continueSession": "Sitzung fortsetzen",
       "contribute": "Auf GitHub beitragen",
       "descriptionAndroid": "Ein blitzschneller, GPU-beschleunigter RAW-Bildeditor. Öffne die Bibliothek, um zu beginnen.",
