@@ -887,9 +887,9 @@ fn get_global_adjustments_from_json(
             if is_monochrome {
                 0.0
             } else {
-                get_val("colorPresence", "velviaStrength", 100.0, None)
+                get_val("velvia", "velviaStrength", 100.0, None)
             },
-            get_val("colorPresence", "velviaBias", 100.0, Some(100.0)),
+            get_val("velvia", "velviaBias", 100.0, Some(100.0)),
             0.0,
             0.0,
         ],

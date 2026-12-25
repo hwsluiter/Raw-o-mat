@@ -2,6 +2,14 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 25.12.2026, Velvia als eigener Abschnitt
+
+- **Velvia** ist unter **Farbe** jetzt ein eigener Abschnitt mit den Reglern **Stärke** und **Mittenbetonung** und eigenem Auge zum Aus- und Einschalten. Vorher standen die Regler im Abschnitt „Präsenz“ neben dem Knopf **S/W**, was nach Schwarzweiß aussah.
+- Der Abschnitt mit Dynamik und Sättigung heißt jetzt **Dynamik und Sättigung** statt „Präsenz“. So gibt es „Präsenz“ nur noch einmal, unter Details.
+- Der Knopf **S/W** erklärt sich beim Überfahren mit der Maus: Schwarzweiß ein/aus.
+- Am X-Touch Mini schaltet die Taste Velvia jetzt nur noch Velvia aus und ein, nicht mehr Dynamik und Sättigung mit.
+- Kapitel [Velvia-Regler](#velvia) angepasst.
+
 ## 24.12.2026, Bildstile: Rahmen und Vorschaubilder
 
 - Der angewendete Bildstil ist im Vorgaben-Panel jetzt umrahmt, auch nach dem erneuten Öffnen des Bildes. Ein Klick auf den umrahmten Bildstil nimmt ihn wieder weg.

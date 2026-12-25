@@ -137,7 +137,7 @@ export const MODULE_TOOLS: Record<string, { tool: string | null; section: string
   // clarity, structure and dehaze share RapidRAW's "Presence" tool
   localContrast: { tool: 'presence', section: 'details' },
   toneMapping: { tool: 'basicContrast', section: 'basic' },
-  velvia: { tool: 'colorPresence', section: 'color' },
+  velvia: { tool: 'velvia', section: 'color' },
   dehaze: { tool: 'presence', section: 'details' },
   sharpen: { tool: 'sharpening', section: 'details' },
   vignette: { tool: 'vignette', section: 'effects' },
