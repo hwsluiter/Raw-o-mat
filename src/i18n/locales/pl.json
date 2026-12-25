@@ -766,6 +766,7 @@
         "flipHoriz": "Przerzuć w poziomie",
         "flipVert": "Przerzuć w pionie",
         "lens": "Obiektyw",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Obróć w lewo",
         "rotateRight": "Obróć w prawo",
         "transform": "Przekształć"
@@ -857,6 +858,7 @@
         "flipVert": "Przerzuć obraz w pionie",
         "lens": "Korekcja zniekształceń obiektywu",
         "resetFineRotation": "Resetuj precyzyjny obrót",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Obróć o 90° w lewo",
         "rotateRight": "Obróć o 90° w prawo",
         "straighten": "Narzędzie Prostowanie",

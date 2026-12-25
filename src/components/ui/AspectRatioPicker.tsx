@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { RectangleHorizontal, RectangleVertical, Save, X } from 'lucide-react';
+import { RectangleHorizontal, RectangleVertical, RotateCw, Save, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
 import { motion } from 'framer-motion';
@@ -67,6 +67,10 @@ interface AspectRatioPickerProps {
   resetKey?: string;
   onCard?: boolean;
   actions?: ReactNode;
+  // Raw-o-mat: labelled button that turns the chosen ratio by 90 degrees.
+  showRotateButton?: boolean;
+  // Raw-o-mat: turns a free crop (no fixed ratio) by 90 degrees; without it the button is disabled in free mode.
+  onRotateFree?: (() => void) | null;
   onChange(value: number | null): void;
 }
 
@@ -80,6 +84,8 @@ export default function AspectRatioPicker({
   resetKey,
   onCard = false,
   actions,
+  showRotateButton = false,
+  onRotateFree = null,
   onChange,
 }: AspectRatioPickerProps) {
   const tones = onCard ? CARD_TONES : PANEL_TONES;
@@ -318,6 +324,16 @@ export default function AspectRatioPicker({
       ? t('editor.crop.tooltips.switchToLandscape')
       : t('editor.crop.tooltips.switchToPortrait');
 
+  const isFree = aspectRatio === null;
+  const isRotateButtonDisabled = isFree ? !onRotateFree : isOrientationToggleDisabled;
+  const handleRotateButtonClick = () => {
+    if (isFree) {
+      onRotateFree?.();
+    } else {
+      handleOrientationToggle();
+    }
+  };
+
   return (
     <div className="space-y-4">
       <Text variant={titleVariant} className="mb-2 flex items-center justify-between">
@@ -444,6 +460,22 @@ export default function AspectRatioPicker({
           </div>
         </div>
       </div>
+      {showRotateButton && (
+        <button
+          className={clsx(
+            'w-full flex items-center justify-center gap-2 px-2 py-1.5 rounded-md transition-colors',
+            'disabled:opacity-50 disabled:cursor-not-allowed',
+            tones.pill,
+          )}
+          disabled={isRotateButtonDisabled}
+          onClick={handleRotateButtonClick}
+          data-tooltip={t('editor.crop.tooltips.rotateAspect')}
+          data-testid="rotate-aspect-ratio"
+        >
+          <RotateCw size={16} className={TEXT_COLOR_KEYS[TextColors.secondary]} />
+          <Text color={TextColors.secondary}>{t('editor.crop.labels.rotateAspect')}</Text>
+        </button>
+      )}
     </div>
   );
 }

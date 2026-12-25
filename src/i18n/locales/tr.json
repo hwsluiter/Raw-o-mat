@@ -670,6 +670,7 @@
         "flipHoriz": "Yatay Çevir",
         "flipVert": "Dikey Çevir",
         "lens": "Lens",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Sola Döndür",
         "rotateRight": "Sağa Döndür",
         "transform": "Dönüştür"
@@ -761,6 +762,7 @@
         "flipVert": "Görüntüyü dikey çevir",
         "lens": "Lens distorsiyonu düzeltme",
         "resetFineRotation": "İnce Döndürmeyi Sıfırla",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Saat yönünün tersine 90° döndür",
         "rotateRight": "Saat yönünde 90° döndür",
         "straighten": "Düzeltme Aracı",

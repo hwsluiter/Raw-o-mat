@@ -670,6 +670,7 @@
         "flipHoriz": "Horizontaal spiegelen",
         "flipVert": "Verticaal spiegelen",
         "lens": "Lens",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Roteer links",
         "rotateRight": "Roteer rechts",
         "transform": "Transformeren"
@@ -761,6 +762,7 @@
         "flipVert": "Afbeelding verticaal spiegelen",
         "lens": "Lensvervormingscorrectie",
         "resetFineRotation": "Fijne rotatie herstellen",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "90° tegen de klok in roteren",
         "rotateRight": "90° met de klok mee roteren",
         "straighten": "Rechtzettool",

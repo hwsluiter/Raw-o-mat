@@ -766,6 +766,7 @@
         "flipHoriz": "Отразить по гориз.",
         "flipVert": "Отразить по верт.",
         "lens": "Объектив",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Повернуть влево",
         "rotateRight": "Повернуть вправо",
         "transform": "Трансформировать"
@@ -857,6 +858,7 @@
         "flipVert": "Отразить вертикально",
         "lens": "Коррекция искажений объектива",
         "resetFineRotation": "Сбросить точный поворот",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Повернуть на 90° против часовой стрелки",
         "rotateRight": "Повернуть на 90° по часовой стрелке",
         "straighten": "Выравнивание горизонта",

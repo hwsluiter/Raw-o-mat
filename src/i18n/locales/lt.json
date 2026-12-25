@@ -766,6 +766,7 @@
         "flipHoriz": "Apversti horiz.",
         "flipVert": "Apversti vert.",
         "lens": "Objektyvas",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Pasukti kairėn",
         "rotateRight": "Pasukti dešinėn",
         "transform": "Transformacija"
@@ -857,6 +858,7 @@
         "flipVert": "Apversti nuotrauką vertikaliai",
         "lens": "Objektyvo iškraipymo korekcija",
         "resetFineRotation": "Atstatyti tikslų pasukimą",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Pasukti 90° prieš laikrodžio rodyklę",
         "rotateRight": "Pasukti 90° pagal laikrodžio rodyklę",
         "straighten": "Tiesinimo įrankis",

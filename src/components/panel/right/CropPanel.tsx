@@ -41,6 +41,8 @@ import { useShortcuts } from '../../../hooks/useShortcuts';
 import {
   calculateAreaPreservingCrop,
   calculateCenteredCrop,
+  calculateQuarterTurnedCrop,
+  getCroppedDimensions,
   getOrientedDimensions,
   MAX_FINE_ROTATION,
   resolveAspectRatio,
@@ -256,6 +258,32 @@ export default function CropPanel() {
     },
     [selectedImage, orientationSteps, rotation, adjustments.crop, setAdjustments],
   );
+
+  // Raw-o-mat: turn a free crop frame by 90 degrees (width and height trade places, same centre).
+  const freeCropRatio = useMemo(() => {
+    if (!selectedImage?.width || !selectedImage?.height) return null;
+    const { width, height } = getCroppedDimensions(
+      selectedImage.width,
+      selectedImage.height,
+      orientationSteps,
+      adjustments.crop,
+    );
+    if (!(width > 0) || !(height > 0) || Math.abs(width - height) < 1) return null;
+    return width / height;
+  }, [selectedImage, orientationSteps, adjustments.crop]);
+
+  const rotateFreeCrop = useCallback(() => {
+    if (!freeCropRatio || !selectedImage?.width || !selectedImage?.height) return;
+    const newCrop = calculateQuarterTurnedCrop(
+      selectedImage.width,
+      selectedImage.height,
+      orientationSteps,
+      rotation,
+      adjustments.crop,
+    );
+    if (!newCrop) return;
+    setAdjustments((prev: Adjustments) => ({ ...prev, aspectRatio: null, crop: newCrop }));
+  }, [freeCropRatio, selectedImage, orientationSteps, rotation, adjustments.crop, setAdjustments]);
 
   const handleReset = async () => {
     updateLocalRotation(null);
@@ -498,6 +526,8 @@ export default function CropPanel() {
               allowOriginalOrientationSwitch
               resetKey={selectedImage.path}
               onChange={applyAspectRatio}
+              showRotateButton
+              onRotateFree={freeCropRatio ? rotateFreeCrop : null}
               actions={
                 <button
                   className="p-1.5 rounded-md hover:bg-surface transition-colors"

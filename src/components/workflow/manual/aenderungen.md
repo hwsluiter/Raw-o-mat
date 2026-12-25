@@ -2,6 +2,13 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 25.12.2026, Seitenverhältnis per Knopf drehen
+
+- Im Bereich **Zuschnitt und Form** gibt es unter den Seitenverhältnissen den neuen Knopf **Um 90° drehen (Hoch/Quer)**. Ein Klick dreht den Zuschnittrahmen um 90 Grad: aus 3:2 quer wird 2:3 hoch und umgekehrt. Das Bild selbst dreht sich dabei nicht.
+- Der Knopf arbeitet auch bei **Frei**: Breite und Höhe des Rahmens tauschen, die Mitte bleibt. Passt der gedrehte Rahmen nicht ins Bild, wird er nur so weit verkleinert und verschoben wie nötig.
+- Bei 1:1 und bei einem quadratischen freien Rahmen ist der Knopf ausgegraut, weil sich dort nichts ändern würde.
+- Wie bisher dreht auch das kleine Rechteck-Symbol rechts neben der Überschrift oder ein zweiter Klick auf das gewählte Seitenverhältnis.
+
 ## 15.12.2026, Abgleich mit RapidRAW
 
 - Raw-o-mat beruht jetzt auf dem RapidRAW-Stand vom 15.12.2026 (vorher 30.11.2026). Neu vom Original sind unter anderem ein Verlauf-Menü und die Fotobibliothek mit Alben und Schlagworten.

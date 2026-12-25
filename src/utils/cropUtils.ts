@@ -191,6 +191,41 @@ export function calculateAreaPreservingCrop(
   return isCropWithinBounds(candidate, W, H, rotation) ? candidate : null;
 }
 
+// Raw-o-mat: turns a crop frame by 90 degrees. Width and height trade places around the same centre;
+// the frame shrinks and shifts only as far as needed to stay inside the image.
+export function calculateQuarterTurnedCrop(
+  imageWidth: number,
+  imageHeight: number,
+  orientationSteps: number,
+  rotation: number,
+  currentCrop: Crop | null | undefined,
+): Crop | null {
+  const { width: W, height: H } = getOrientedDimensions(imageWidth, imageHeight, orientationSteps);
+  if (!(W > 0) || !(H > 0)) return null;
+  const current: Crop =
+    currentCrop?.width && currentCrop?.height ? currentCrop : { unit: 'px', x: 0, y: 0, width: W, height: H };
+
+  const scale = Math.min(1, W / current.height, H / current.width);
+  const width = Math.round(current.height * scale);
+  const height = Math.round(current.width * scale);
+  const centerX = current.x + current.width / 2;
+  const centerY = current.y + current.height / 2;
+  const turned: Crop = {
+    unit: 'px',
+    x: Math.round(Math.min(Math.max(centerX - width / 2, 0), W - width)),
+    y: Math.round(Math.min(Math.max(centerY - height / 2, 0), H - height)),
+    width,
+    height,
+  };
+  if (isCropWithinBounds(turned, W, H, rotation)) return turned;
+
+  const ratio = current.height / current.width;
+  return (
+    calculateAreaPreservingCrop(imageWidth, imageHeight, orientationSteps, ratio, rotation, current) ??
+    calculateCenteredCrop(imageWidth, imageHeight, orientationSteps, ratio, rotation)
+  );
+}
+
 function rotateCropCenter(crop: Crop, orientedWidth: number, orientedHeight: number, deltaDegrees: number): Crop {
   const rad = (deltaDegrees * Math.PI) / 180;
   const cos = Math.cos(rad);

@@ -670,6 +670,7 @@
         "flipHoriz": "Spegla vågrätt",
         "flipVert": "Spegla lodrätt",
         "lens": "Objektiv",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Rotera åt vänster",
         "rotateRight": "Rotera åt höger",
         "transform": "Transformera"
@@ -761,6 +762,7 @@
         "flipVert": "Spegla bilden lodrätt",
         "lens": "Korrigering av objektivdistorsion",
         "resetFineRotation": "Återställ finrotation",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Rotera 90° moturs",
         "rotateRight": "Rotera 90° medurs",
         "straighten": "Upprätningsverktyg",

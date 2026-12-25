@@ -718,6 +718,7 @@
         "flipHoriz": "Capgirar horitz.",
         "flipVert": "Capgirar vert.",
         "lens": "Objectiu",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Girar a l'esquerra",
         "rotateRight": "Girar a la dreta",
         "transform": "Transformar"
@@ -809,6 +810,7 @@
         "flipVert": "Capgirar la imatge verticalment",
         "lens": "Correcció de la distorsió de l'objectiu",
         "resetFineRotation": "Restablir rotació fina",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Girar 90° en sentit antihorari",
         "rotateRight": "Girar 90° en sentit horari",
         "straighten": "Eina de redreçar",

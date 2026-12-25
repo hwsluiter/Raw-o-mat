@@ -718,6 +718,7 @@
         "flipHoriz": "Rifletti Orizz.",
         "flipVert": "Rifletti Vert.",
         "lens": "Obiettivo",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Ruota a Sinistra",
         "rotateRight": "Ruota a Destra",
         "transform": "Trasforma"
@@ -809,6 +810,7 @@
         "flipVert": "Rifletti immagine verticalmente",
         "lens": "Correzione distorsione obiettivo",
         "resetFineRotation": "Ripristina Rotazione Fine",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Ruota 90° in senso antiorario",
         "rotateRight": "Ruota 90° in senso orario",
         "straighten": "Strumento Raddrizza",
