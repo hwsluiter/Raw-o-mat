@@ -4,14 +4,14 @@ Raw-o-mat zählt mit, welche Funktionen du wie oft benutzt. Nach ein paar Wochen
 
 ## Was gezählt wird
 
-| Art | Gezählt wird |
-|---|---|
-| Regler | jedes Anfassen eines Reglers mit der Maus, auch Mausrad und Klick auf den Namen. Einmal ziehen zählt einmal. |
-| Knopf | jeder Klick auf einen Knopf, Schalter, Menüeintrag oder ein Auswahlfeld |
-| Abschnitt | Auf- und Zuklappen eines Abschnitts über seine Kopfzeile |
-| Bildstil | jeder Klick auf einen Bildstil im Vorgaben-Panel |
-| Taste | jede Taste und Tastenkombination außerhalb von Textfeldern |
-| X-Touch | Drehen, Drücken und Tasten am X-Touch Mini, siehe [X-Touch Mini](#xtouch) |
+| Art       | Gezählt wird                                                                                                 |
+| --------- | ------------------------------------------------------------------------------------------------------------ |
+| Regler    | jedes Anfassen eines Reglers mit der Maus, auch Mausrad und Klick auf den Namen. Einmal ziehen zählt einmal. |
+| Knopf     | jeder Klick auf einen Knopf, Schalter, Menüeintrag oder ein Auswahlfeld                                      |
+| Abschnitt | Auf- und Zuklappen eines Abschnitts über seine Kopfzeile                                                     |
+| Bildstil  | jeder Klick auf einen Bildstil im Vorgaben-Panel                                                             |
+| Taste     | jede Taste und Tastenkombination außerhalb von Textfeldern                                                   |
+| X-Touch   | Drehen, Drücken und Tasten am X-Touch Mini, siehe [X-Touch Mini](#xtouch)                                    |
 
 Zu jedem Eintrag merkt sich Raw-o-mat den Bereich, in dem er liegt, zum Beispiel den Abschnitt oder das Fenster. Außerdem zählt es, welche zwei Funktionen du direkt nacheinander benutzt (innerhalb von zwei Minuten). Genau das zeigt, was nebeneinander liegen sollte.
 
