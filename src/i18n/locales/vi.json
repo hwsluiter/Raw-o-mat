@@ -670,6 +670,7 @@
         "flipHoriz": "Lật ngang",
         "flipVert": "Lật dọc",
         "lens": "Ống kính",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Xoay trái",
         "rotateRight": "Xoay phải",
         "transform": "Biến đổi"
@@ -761,6 +762,7 @@
         "flipVert": "Lật ảnh theo chiều dọc",
         "lens": "Sửa méo ống kính",
         "resetFineRotation": "Đặt lại góc xoay tinh",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Xoay 90° ngược chiều kim đồng hồ",
         "rotateRight": "Xoay 90° theo chiều kim đồng hồ",
         "straighten": "Công cụ cân thẳng",

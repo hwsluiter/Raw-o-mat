@@ -718,6 +718,7 @@
         "flipHoriz": "Voltear Horiz",
         "flipVert": "Voltear Vert",
         "lens": "Lente",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Rotar a la izquierda",
         "rotateRight": "Rotar a la derecha",
         "transform": "Transformar"
@@ -809,6 +810,7 @@
         "flipVert": "Voltear imagen verticalmente",
         "lens": "Corrección de distorsión de lente",
         "resetFineRotation": "Restablecer rotación fina",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Rotar 90° en sentido antihorario",
         "rotateRight": "Rotar 90° en sentido horario",
         "straighten": "Herramienta Enderezar",

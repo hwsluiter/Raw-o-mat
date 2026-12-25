@@ -711,6 +711,7 @@
         "flipHoriz": "Flip Horiz",
         "flipVert": "Flip Vert",
         "lens": "Lens",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Rotate Left",
         "rotateRight": "Rotate Right",
         "transform": "Transform"
@@ -802,6 +803,7 @@
         "flipVert": "Flip image vertically",
         "lens": "Lens distortion correction",
         "resetFineRotation": "Reset Fine Rotation",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Rotate 90° counter-clockwise",
         "rotateRight": "Rotate 90° clockwise",
         "straighten": "Straighten Tool",

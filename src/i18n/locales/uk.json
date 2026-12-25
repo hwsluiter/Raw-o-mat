@@ -766,6 +766,7 @@
         "flipHoriz": "Відобр. гориз.",
         "flipVert": "Відобр. верт.",
         "lens": "Об'єктив",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Повернути ліворуч",
         "rotateRight": "Повернути праворуч",
         "transform": "Трансформація"
@@ -857,6 +858,7 @@
         "flipVert": "Віддзеркалити зображення по вертикалі",
         "lens": "Корекція дисторсії об'єктива",
         "resetFineRotation": "Скинути точний поворот",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Повернути на 90° проти годинникової стрілки",
         "rotateRight": "Повернути на 90° за годинниковою стрілкою",
         "straighten": "Інструмент вирівнювання",

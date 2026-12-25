@@ -718,6 +718,7 @@
         "flipHoriz": "Miroir Horiz",
         "flipVert": "Miroir Vert",
         "lens": "Objectif",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Pivoter à gauche",
         "rotateRight": "Pivoter à droite",
         "transform": "Transformer"
@@ -809,6 +810,7 @@
         "flipVert": "Retourner l'image verticalement",
         "lens": "Correction de distorsion de l'objectif",
         "resetFineRotation": "Réinitialiser la rotation fine",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Pivoter de 90° à gauche",
         "rotateRight": "Pivoter de 90° à droite",
         "straighten": "Outil de redressement",

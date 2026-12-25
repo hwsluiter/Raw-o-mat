@@ -670,6 +670,7 @@
         "flipHoriz": "水平反転",
         "flipVert": "垂直反転",
         "lens": "レンズ",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "左回転",
         "rotateRight": "右回転",
         "transform": "変形"
@@ -761,6 +762,7 @@
         "flipVert": "画像を垂直方向に反転",
         "lens": "レンズ歪み補正",
         "resetFineRotation": "微調整回転をリセット",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "反時計回りに90°回転",
         "rotateRight": "時計回りに90°回転",
         "straighten": "角度補正ツール",

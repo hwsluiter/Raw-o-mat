@@ -711,6 +711,7 @@
         "flipHoriz": "Horiz. spiegeln",
         "flipVert": "Vert. spiegeln",
         "lens": "Objektiv",
+        "rotateAspect": "Um 90° drehen (Hoch/Quer)",
         "rotateLeft": "Links drehen",
         "rotateRight": "Rechts drehen",
         "transform": "Transformieren"
@@ -802,6 +803,7 @@
         "flipVert": "Bild vertikal spiegeln",
         "lens": "Objektivverzerrung korrigieren",
         "resetFineRotation": "Feinrotation zurücksetzen",
+        "rotateAspect": "Seitenverhältnis um 90° drehen: Hoch- und Querformat tauschen",
         "rotateLeft": "90° gegen den Uhrzeigersinn drehen",
         "rotateRight": "90° im Uhrzeigersinn drehen",
         "straighten": "Gerade ausrichten",

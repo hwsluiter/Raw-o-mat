@@ -670,6 +670,7 @@
         "flipHoriz": "水平翻轉",
         "flipVert": "垂直翻轉",
         "lens": "鏡頭",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "向左旋轉",
         "rotateRight": "向右旋轉",
         "transform": "變換"
@@ -761,6 +762,7 @@
         "flipVert": "垂直翻轉影像",
         "lens": "鏡頭畸變校正",
         "resetFineRotation": "重置精細旋轉",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "逆時針旋轉 90°",
         "rotateRight": "順時針旋轉 90°",
         "straighten": "拉直工具",

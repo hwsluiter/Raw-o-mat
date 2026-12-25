@@ -766,6 +766,7 @@
         "flipHoriz": "Překlopit vodorovně",
         "flipVert": "Překlopit svisle",
         "lens": "Objektiv",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "Otočit doleva",
         "rotateRight": "Otočit doprava",
         "transform": "Transformace"
@@ -857,6 +858,7 @@
         "flipVert": "Překlopit snímek svisle",
         "lens": "Korekce zkreslení objektivu",
         "resetFineRotation": "Resetujte jemné otáčení",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "Otočte o 90° proti směru hodinových ručiček",
         "rotateRight": "Otočte o 90° ve směru hodinových ručiček",
         "straighten": "Nástroj na vyrovnání",

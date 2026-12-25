@@ -670,6 +670,7 @@
         "flipHoriz": "좌우 반전",
         "flipVert": "상하 반전",
         "lens": "렌즈",
+        "rotateAspect": "Rotate 90° (portrait/landscape)",
         "rotateLeft": "왼쪽으로 회전",
         "rotateRight": "오른쪽으로 회전",
         "transform": "변형"
@@ -761,6 +762,7 @@
         "flipVert": "이미지를 상하로 반전",
         "lens": "렌즈 왜곡 보정",
         "resetFineRotation": "미세 회전 초기화",
+        "rotateAspect": "Rotate the aspect ratio by 90°: swap portrait and landscape",
         "rotateLeft": "90° 반시계 방향 회전",
         "rotateRight": "90° 시계 방향 회전",
         "straighten": "수평 맞추기 도구",
