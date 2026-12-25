@@ -1511,6 +1511,8 @@ export const ADJUSTMENT_SECTION_TOOLS: Record<string, Array<AdjustmentSectionToo
   details: [
     { id: 'sharpening', label: 'adjustments.details.sharpening' },
     { id: 'presence', label: 'adjustments.details.presence' },
+    // Raw-o-mat: dehaze is a tool of its own (used to be a slider of "Presence")
+    { id: 'dehaze', label: 'adjustments.details.dehaze' },
     { id: 'noiseReduction', label: 'adjustments.details.noiseReduction' },
     { id: 'enhance', label: 'adjustments.details.enhance', subTools: ['shakeReduction', 'superResolution'] },
     { id: 'chromaticAberration', label: 'adjustments.details.chromaticAberration' },
@@ -1562,13 +1564,30 @@ const getToolIds = (id: string): Array<string> => {
   return tool ? expand(tool) : [id];
 };
 
-export const isToolActive = (activeTools: ActiveTools, id: string): boolean =>
-  getToolIds(id).some((tool) => activeTools[tool] !== false);
+// Raw-o-mat: a tool split off from another one follows its old parent until it gets a state of its own,
+// so edits saved before the split keep their look.
+const SPLIT_OFF_TOOLS: Record<string, string> = { dehaze: 'presence' };
 
-export const setToolActive = (activeTools: ActiveTools, id: string, active: boolean): ActiveTools => ({
-  ...activeTools,
-  ...Object.fromEntries(getToolIds(id).map((tool) => [tool, active])),
-});
+const isSingleToolActive = (activeTools: ActiveTools, tool: string): boolean => {
+  const parent = SPLIT_OFF_TOOLS[tool];
+  return (activeTools[tool] ?? (parent ? activeTools[parent] : undefined)) !== false;
+};
+
+export const isToolActive = (activeTools: ActiveTools, id: string): boolean =>
+  getToolIds(id).some((tool) => isSingleToolActive(activeTools, tool));
+
+export const setToolActive = (activeTools: ActiveTools, id: string, active: boolean): ActiveTools => {
+  const tools = getToolIds(id);
+  // switching the old parent must not drag the split-off tool along
+  const pinned = Object.entries(SPLIT_OFF_TOOLS)
+    .filter(([tool, parent]) => tools.includes(parent) && activeTools[tool] === undefined)
+    .map(([tool]) => [tool, isSingleToolActive(activeTools, tool)]);
+  return {
+    ...activeTools,
+    ...Object.fromEntries(pinned),
+    ...Object.fromEntries(tools.map((tool) => [tool, active])),
+  };
+};
 
 export const toggleToolActive = (activeTools: ActiveTools, id: string): ActiveTools =>
   setToolActive(activeTools, id, !isToolActive(activeTools, id));

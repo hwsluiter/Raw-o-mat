@@ -317,6 +317,7 @@ const LEGACY_SECTION_TOOLS: &[(&str, &[&str])] = &[
         &[
             "sharpening",
             "presence",
+            "dehaze",
             "noiseReduction",
             "superResolution",
             "shakeReduction",
@@ -341,12 +342,23 @@ const LEGACY_SECTION_TOOLS: &[(&str, &[&str])] = &[
     ),
 ];
 
+// Raw-o-mat: a tool split off from another one follows its old parent until it gets a state of
+// its own, so edits saved before the split keep their look.
+const SPLIT_OFF_TOOLS: &[(&str, &str)] = &[("dehaze", "presence")];
+
 pub fn is_tool_active(adjustments: &serde_json::Value, tool: &str) -> bool {
     match adjustments.get("activeTools") {
-        Some(active_tools) => active_tools
-            .get(tool)
-            .and_then(|active| active.as_bool())
-            .unwrap_or(true),
+        Some(active_tools) => {
+            let state = |id: &str| active_tools.get(id).and_then(|active| active.as_bool());
+            state(tool)
+                .or_else(|| {
+                    SPLIT_OFF_TOOLS
+                        .iter()
+                        .find(|(child, _)| *child == tool)
+                        .and_then(|(_, parent)| state(parent))
+                })
+                .unwrap_or(true)
+        }
         None => LEGACY_SECTION_TOOLS
             .iter()
             .find(|(_, tools)| tools.contains(&tool))
@@ -370,4 +382,31 @@ pub fn active_tools(adjustments: &serde_json::Value) -> serde_json::Map<String, 
 
 pub fn is_effect_enabled(adjustments: &serde_json::Value, tool: &str, enabled_key: &str) -> bool {
     adjustments[enabled_key].as_bool().unwrap_or(false) && is_tool_active(adjustments, tool)
+}
+
+#[cfg(test)]
+mod split_off_tool_tests {
+    use super::is_tool_active;
+    use serde_json::json;
+
+    #[test]
+    fn dehaze_follows_presence_until_it_has_its_own_state() {
+        assert!(is_tool_active(&json!({ "activeTools": {} }), "dehaze"));
+        assert!(!is_tool_active(
+            &json!({ "activeTools": { "presence": false } }),
+            "dehaze"
+        ));
+        assert!(is_tool_active(
+            &json!({ "activeTools": { "presence": false, "dehaze": true } }),
+            "dehaze"
+        ));
+        assert!(!is_tool_active(
+            &json!({ "activeTools": { "presence": true, "dehaze": false } }),
+            "dehaze"
+        ));
+        assert!(!is_tool_active(
+            &json!({ "sectionVisibility": { "details": false } }),
+            "dehaze"
+        ));
+    }
 }

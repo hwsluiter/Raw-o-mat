@@ -16,7 +16,7 @@ Wie in darktable lässt sich jedes Modul einzeln ausschalten. Ein ausgeschaltete
 
 Ob ein Modul an oder aus ist, siehst du im Bearbeiten-Panel am Auge neben dem Namen. Ist das Auge durchgestrichen, ist das Modul aus: Der Name ist dann blass und kursiv, die Regler sind ebenfalls blass. Ein Klick auf das Auge schaltet ebenfalls um.
 
-Der frühere Block „Basic“ ist dafür in drei Gruppen geteilt, die sich einzeln ausschalten lassen: **Belichtung** (Belichtung, Helligkeit), **Kontrast** und **Schatten und Lichter** (Lichter, Schatten, Weiß, Schwarz). Lokaler Kontrast (Taste 6) und Dunstentfernung teilen sich in RapidRAW das Werkzeug „Präsenz“ und schalten deshalb nur gemeinsam. Drehen und Zuschneiden haben keinen Ausschalter.
+Der frühere Block „Basic“ ist dafür in drei Gruppen geteilt, die sich einzeln ausschalten lassen: **Belichtung** (Belichtung, Helligkeit), **Kontrast** und **Schatten und Lichter** (Lichter, Schatten, Weiß, Schwarz). Lokaler Kontrast (Taste 6) schaltet den Abschnitt **Präsenz** (Klarheit, Struktur, Zentriert), die Taste für die Dunstentfernung den eigenen Abschnitt **Dunst entfernen**. Beide schalten unabhängig voneinander. Drehen und Zuschneiden haben keinen Ausschalter.
 
 Schalten Windows und das X-Touch nichts durch, sieh unter „Fragen und Fehler“ nach.
 
