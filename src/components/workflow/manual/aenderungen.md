@@ -2,6 +2,14 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 25.12.2026, Dunst entfernen als eigener Abschnitt
+
+- Im Bereich **Details** steht **Dunst entfernen** jetzt als eigener Abschnitt unter **Präsenz**, mit eigenem Ausschalter (Auge) und eigenem Auf- und Zuklappen. Vorher war es ein Regler im Abschnitt Präsenz.
+- Präsenz (Klarheit, Struktur, Zentriert) und Dunst entfernen lassen sich damit einzeln aus- und einschalten. Auch am X-Touch Mini schaltet die Dunst-Taste nur noch den Dunst.
+- Bilder, bei denen du Präsenz früher ausgeschaltet hattest, sehen unverändert aus: Dort ist auch Dunst entfernen ausgeschaltet, bis du es selbst einschaltest.
+- Der neue Abschnitt lässt sich wie die anderen unter **Einstellungen** ausblenden und umsortieren.
+- Kapitel [X-Touch Mini](#xtouch) angepasst.
+
 ## 24.12.2026, Bildstile: Rahmen und Vorschaubilder
 
 - Der angewendete Bildstil ist im Vorgaben-Panel jetzt umrahmt, auch nach dem erneuten Öffnen des Bildes. Ein Klick auf den umrahmten Bildstil nimmt ihn wieder weg.

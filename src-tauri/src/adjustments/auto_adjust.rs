@@ -281,6 +281,7 @@ pub fn auto_results_to_json(
             "basic": true,
             "colorPresence": true,
             "presence": true,
+            "dehaze": true,
             "vignette": true
         }
     })

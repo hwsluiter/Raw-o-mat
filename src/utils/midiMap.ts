@@ -134,11 +134,11 @@ export const MODULE_TOOLS: Record<string, { tool: string | null; section: string
   whiteBalance: { tool: 'whiteBalance', section: 'color' },
   rotate: { tool: null, section: null },
   crop: { tool: null, section: null },
-  // clarity, structure and dehaze share RapidRAW's "Presence" tool
+  // clarity and structure share RapidRAW's "Presence" tool; dehaze has its own in Raw-o-mat
   localContrast: { tool: 'presence', section: 'details' },
   toneMapping: { tool: 'basicContrast', section: 'basic' },
   velvia: { tool: 'colorPresence', section: 'color' },
-  dehaze: { tool: 'presence', section: 'details' },
+  dehaze: { tool: 'dehaze', section: 'details' },
   sharpen: { tool: 'sharpening', section: 'details' },
   vignette: { tool: 'vignette', section: 'effects' },
 };

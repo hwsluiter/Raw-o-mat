@@ -728,7 +728,7 @@ fn get_global_adjustments_from_json(
         ),
 
         clarity: get_val("presence", "clarity", SCALES.clarity, None),
-        dehaze: get_val("presence", "dehaze", SCALES.dehaze, None),
+        dehaze: get_val("dehaze", "dehaze", SCALES.dehaze, None),
         structure: get_val("presence", "structure", SCALES.structure, None),
         centré: get_val("presence", "centré", SCALES.centré, None),
         vignette_amount: get_val("vignette", "vignetteAmount", SCALES.vignette_amount, None),
@@ -976,7 +976,7 @@ fn get_mask_adjustments_from_json(
         ),
 
         clarity: get_val("presence", "clarity", SCALES.clarity),
-        dehaze: get_val("presence", "dehaze", SCALES.dehaze),
+        dehaze: get_val("dehaze", "dehaze", SCALES.dehaze),
         structure: get_val("presence", "structure", SCALES.structure),
 
         glow_amount: get_val("creative", "glowAmount", SCALES.glow),

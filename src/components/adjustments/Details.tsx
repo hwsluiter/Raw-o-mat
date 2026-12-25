@@ -120,17 +120,6 @@ function DetailsPanel({
             onDragStateChange={onDragStateChange}
           />
           <Slider
-            resetKey="dehaze"
-            label={t('adjustments.details.dehaze')}
-            max={100}
-            min={-100}
-            onChange={(e: any) => handleAdjustmentChange(DetailsAdjustment.Dehaze, e.target.value)}
-            speedEditId={DetailsAdjustment.Dehaze}
-            step={1}
-            value={adjustments.dehaze}
-            onDragStateChange={onDragStateChange}
-          />
-          <Slider
             resetKey="structure"
             label={t('adjustments.details.structure')}
             max={100}
@@ -158,6 +147,22 @@ function DetailsPanel({
               />
             </div>
           )}
+        </AdjustmentSubSection>
+      )}
+
+      {!hiddenTools.includes('dehaze') && (
+        <AdjustmentSubSection id="dehaze" order={toolOrder.indexOf('dehaze')} title={t('adjustments.details.dehaze')}>
+          <Slider
+            resetKey="dehaze"
+            label={t('adjustments.effects.amount')}
+            max={100}
+            min={-100}
+            onChange={(e: any) => handleAdjustmentChange(DetailsAdjustment.Dehaze, e.target.value)}
+            speedEditId={DetailsAdjustment.Dehaze}
+            step={1}
+            value={adjustments.dehaze}
+            onDragStateChange={onDragStateChange}
+          />
         </AdjustmentSubSection>
       )}
 
