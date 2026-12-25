@@ -306,6 +306,7 @@ const LEGACY_SECTION_TOOLS: &[(&str, &[&str])] = &[
         &[
             "whiteBalance",
             "colorPresence",
+            "velvia",
             "hue",
             "colorGrading",
             "colorMixer",

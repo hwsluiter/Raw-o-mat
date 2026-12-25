@@ -969,7 +969,7 @@ function ColorPanel({
               <HeaderToggleButton
                 isActive={isMonochrome}
                 onClick={toggleMonochrome}
-                tooltip={t('adjustments.color.monochrome.blackWhite')}
+                tooltip={t('adjustments.color.monochrome.toggleTooltip')}
               >
                 {t('adjustments.color.monochrome.badge')}
               </HeaderToggleButton>
@@ -1010,30 +1010,36 @@ function ColorPanel({
                 value={adjustments.saturation || 0}
                 onDragStateChange={onDragStateChange}
               />
-              <Slider
-                resetKey="velviaStrength"
-                label={t('adjustments.color.velviaStrength')}
-                max={100}
-                min={0}
-                onChange={(e: any) => handleAdjustmentChange(ColorAdjustment.VelviaStrength, e.target.value)}
-                speedEditId={ColorAdjustment.VelviaStrength}
-                step={1}
-                value={adjustments.velviaStrength || 0}
-                onDragStateChange={onDragStateChange}
-              />
-              <Slider
-                resetKey="velviaBias"
-                defaultValue={100}
-                label={t('adjustments.color.velviaBias')}
-                max={100}
-                min={0}
-                onChange={(e: any) => handleAdjustmentChange(ColorAdjustment.VelviaBias, e.target.value)}
-                step={1}
-                value={adjustments.velviaBias ?? 100}
-                onDragStateChange={onDragStateChange}
-              />
             </>
           )}
+        </AdjustmentSubSection>
+      )}
+
+      {/* Raw-o-mat: Velvia is a tool of its own (own heading, own on/off), not part of saturation */}
+      {!isForMask && !showMonochromeMix && !hiddenTools.includes('velvia') && (
+        <AdjustmentSubSection id="velvia" order={toolOrder.indexOf('velvia')} title={t('adjustments.color.velvia')}>
+          <Slider
+            resetKey="velviaStrength"
+            label={t('adjustments.color.velviaSectionStrength')}
+            max={100}
+            min={0}
+            onChange={(e: any) => handleAdjustmentChange(ColorAdjustment.VelviaStrength, e.target.value)}
+            speedEditId={ColorAdjustment.VelviaStrength}
+            step={1}
+            value={adjustments.velviaStrength || 0}
+            onDragStateChange={onDragStateChange}
+          />
+          <Slider
+            resetKey="velviaBias"
+            defaultValue={100}
+            label={t('adjustments.color.velviaSectionBias')}
+            max={100}
+            min={0}
+            onChange={(e: any) => handleAdjustmentChange(ColorAdjustment.VelviaBias, e.target.value)}
+            step={1}
+            value={adjustments.velviaBias ?? 100}
+            onDragStateChange={onDragStateChange}
+          />
         </AdjustmentSubSection>
       )}
 

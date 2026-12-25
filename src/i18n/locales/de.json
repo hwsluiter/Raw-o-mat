@@ -59,6 +59,7 @@
       "mixerPickerTooltip": "Farbmischer-Pipette: Auf das Foto klicken und nach oben oder unten ziehen",
       "monochrome": {
         "badge": "S/W",
+        "toggleTooltip": "Schwarzweiß ein/aus: wandelt das Bild in Schwarzweiß um und zeigt hier die Schwarzweiß-Regler",
         "balance": "Abgleich",
         "blackWhite": "Schwarzweiß",
         "film": "Film",
@@ -107,13 +108,16 @@
           "split": "Teiltonung"
         }
       },
-      "presence": "Präsenz",
+      "presence": "Dynamik und Sättigung",
       "saturation": "Sättigung",
       "temperature": "Temperatur",
       "tint": "Tonung",
       "toggleSliders": "Regler umschalten",
       "velviaBias": "Velvia Mittenbetonung",
       "velviaStrength": "Velvia Stärke",
+      "velvia": "Velvia",
+      "velviaSectionStrength": "Stärke",
+      "velviaSectionBias": "Mittenbetonung",
       "vibrance": "Dynamik",
       "wbPickerTooltip": "Weißabgleich-Pipette",
       "wbPickerWgpuDisabled": "WA-Pipette: WGPU in den Einstellungen deaktivieren.",

@@ -59,6 +59,7 @@
       "mixerPickerTooltip": "Color Mixer Picker: click and drag up or down on the photo",
       "monochrome": {
         "badge": "B&W",
+        "toggleTooltip": "Black & white on/off: converts the picture and shows the black & white controls here",
         "balance": "Balance",
         "blackWhite": "Black & White",
         "film": "Film",
@@ -107,13 +108,16 @@
           "split": "Split Tone"
         }
       },
-      "presence": "Presence",
+      "presence": "Vibrance and saturation",
       "saturation": "Saturation",
       "temperature": "Temperature",
       "tint": "Tint",
       "toggleSliders": "Toggle Sliders",
       "velviaBias": "Velvia mid-tones bias",
       "velviaStrength": "Velvia strength",
+      "velvia": "Velvia",
+      "velviaSectionStrength": "Strength",
+      "velviaSectionBias": "Mid-tones bias",
       "vibrance": "Vibrance",
       "wbPickerTooltip": "White Balance Picker",
       "wbPickerWgpuDisabled": "WB Picker: Disable WGPU in Settings.",
