@@ -355,7 +355,7 @@ pub fn is_tool_active(adjustments: &serde_json::Value, tool: &str) -> bool {
                     SPLIT_OFF_TOOLS
                         .iter()
                         .find(|(child, _)| *child == tool)
-                        .and_then(|(_, parent)| state(*parent))
+                        .and_then(|(_, parent)| state(parent))
                 })
                 .unwrap_or(true)
         }
