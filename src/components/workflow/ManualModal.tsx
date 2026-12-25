@@ -27,6 +27,7 @@ const ORDER = [
   'rezeptbuch',
   'xtouch',
   'tasten',
+  'nutzung',
   'dateien',
   'fehler',
   'aenderungen',

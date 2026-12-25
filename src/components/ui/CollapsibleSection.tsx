@@ -51,7 +51,11 @@ export default function CollapsibleSection({
   };
 
   return (
-    <div className="bg-surface rounded-lg overflow-hidden shrink-0" onContextMenu={onContextMenu}>
+    <div
+      className="bg-surface rounded-lg overflow-hidden shrink-0"
+      onContextMenu={onContextMenu}
+      data-usage-section={title}
+    >
       <div
         className="w-full px-4 pt-3 pb-2.5 flex items-center justify-between text-left hover:bg-card-active transition-colors duration-200"
         onClick={onToggle}

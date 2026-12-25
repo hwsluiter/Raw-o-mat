@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import FilingMenuOverlay, { useWorkflowKeys } from './FilingMenu';
 import ManualModal from './ManualModal';
 import WorkflowToast from './WorkflowToast';
+import { useUsageTracking } from './usage';
 import { useWorkflowStore } from './workflowStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { useUIStore } from '../../store/useUIStore';
@@ -34,6 +35,7 @@ function useCullingSpace() {
 export default function WorkflowGlobals() {
   useWorkflowKeys();
   useCullingSpace();
+  useUsageTracking();
   useEffect(() => {
     useWorkflowStore
       .getState()

@@ -2,6 +2,11 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 25.12.2026, Nutzung zählen
+
+- Raw-o-mat zählt jetzt mit, welche Regler, Knöpfe, Abschnitte, Bildstile, Tasten und X-Touch-Bedienungen du wie oft benutzt. Die Zählung bleibt auf deinem Rechner. Ansehen, abschalten und löschen kannst du sie unter **Einstellungen**, Reiter **Arbeitsablauf**.
+- Neues Kapitel [Nutzung zählen](#nutzung).
+
 ## 24.12.2026, Bildstile: Rahmen und Vorschaubilder
 
 - Der angewendete Bildstil ist im Vorgaben-Panel jetzt umrahmt, auch nach dem erneuten Öffnen des Bildes. Ein Klick auf den umrahmten Bildstil nimmt ihn wieder weg.

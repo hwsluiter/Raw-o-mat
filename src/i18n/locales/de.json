@@ -4375,6 +4375,30 @@
       "safe": "Die Originale werden nur gelesen. Schon entwickelte Bilder werden übersprungen, nichts wird überschrieben.",
       "cancelled": "Abgebrochen. Schon fertige Bilder bleiben erhalten, ein neuer Lauf rechnet nur den Rest.",
       "targetJpeg": "Ziel für Kamera-JPEGs: {{path}}"
+    },
+    "usage": {
+      "title": "Nutzung zählen",
+      "enabled": "Zählen, welche Funktionen ich benutze",
+      "local": "Die Zählung bleibt auf diesem Rechner und wird nirgendwohin übertragen. Datei: {{path}}",
+      "summary": "{{total}} Bedienschritte an {{controls}} verschiedenen Funktionen seit {{since}}.",
+      "refresh": "Aktualisieren",
+      "showAll": "Alle {{count}} zeigen",
+      "showTop": "Nur die häufigsten zeigen",
+      "reset": "Zählung auf null setzen",
+      "resetConfirm": "Wirklich alles löschen?",
+      "columnKind": "Art",
+      "columnControl": "Funktion",
+      "columnCount": "Anzahl",
+      "pairs": "Am häufigsten direkt nacheinander benutzt",
+      "kind": {
+        "all": "Alle Arten",
+        "regler": "Regler",
+        "knopf": "Knopf",
+        "abschnitt": "Abschnitt",
+        "bildstil": "Bildstil",
+        "taste": "Taste",
+        "xtouch": "X-Touch"
+      }
     }
   },
   "metadata": {

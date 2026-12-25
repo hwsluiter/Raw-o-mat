@@ -4375,6 +4375,30 @@
       "safe": "The originals are only read. Images that are already developed are skipped, nothing is overwritten.",
       "cancelled": "Cancelled. Images that are already finished stay, a new run develops only the rest.",
       "targetJpeg": "Target for camera JPEGs: {{path}}"
+    },
+    "usage": {
+      "title": "Usage counter",
+      "enabled": "Count which functions I use",
+      "local": "The counts stay on this computer and are not sent anywhere. File: {{path}}",
+      "summary": "{{total}} actions on {{controls}} different functions since {{since}}.",
+      "refresh": "Refresh",
+      "showAll": "Show all {{count}}",
+      "showTop": "Show most used only",
+      "reset": "Reset the counts",
+      "resetConfirm": "Really delete everything?",
+      "columnKind": "Kind",
+      "columnControl": "Function",
+      "columnCount": "Count",
+      "pairs": "Most often used right after one another",
+      "kind": {
+        "all": "All kinds",
+        "regler": "Slider",
+        "knopf": "Button",
+        "abschnitt": "Section",
+        "bildstil": "Preset",
+        "taste": "Key",
+        "xtouch": "X-Touch"
+      }
     }
   },
   "metadata": {
