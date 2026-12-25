@@ -294,6 +294,7 @@ function PresetItemDisplay({
         isApplied ? 'outline-accent' : 'outline-transparent'
       }`}
       data-preset-applied={isApplied ? 'true' : undefined}
+      data-usage-preset={preset.name}
     >
       <div className="flex items-center gap-3">
         {showThumbnail && (

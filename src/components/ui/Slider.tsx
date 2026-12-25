@@ -698,6 +698,7 @@ const Slider = ({
       className={`mb-2 group${keyframe ? ' relative group/keyframe' : ''} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
       ref={containerRef}
       data-speed-edit-id={speedEditId}
+      data-usage-slider={typeof label === 'string' ? label : resetKey}
       onPointerDownCapture={disabled ? undefined : claimSpeedEdit}
     >
       <div className="flex justify-between items-center gap-2 mb-1">

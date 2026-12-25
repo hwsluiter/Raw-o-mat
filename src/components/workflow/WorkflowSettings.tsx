@@ -4,6 +4,7 @@ import { open } from '@tauri-apps/plugin-dialog';
 import { ArrowDown, ArrowUp, BookOpen, FolderOpen, Loader2, Plus, Trash2 } from 'lucide-react';
 import Button from '../ui/Button';
 import Switch from '../ui/Switch';
+import UsageSection from './UsageSection';
 import WfModal, { HelpButton, useWT } from './WfModal';
 import {
   activeProfile,
@@ -551,6 +552,8 @@ export default function WorkflowSettings() {
         )}
         {scan.error && <p className="text-sm text-red-400">{scan.error}</p>}
       </Section>
+
+      <UsageSection />
       <DuplicatesDialog isOpen={dupOpen} onClose={() => setDupOpen(false)} />
     </div>
   );

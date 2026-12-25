@@ -10,6 +10,7 @@ pub mod inventory;
 pub mod relocate;
 pub mod rezeptbuch;
 pub mod trash;
+pub mod usage;
 
 use std::fs;
 use std::io::Read;
