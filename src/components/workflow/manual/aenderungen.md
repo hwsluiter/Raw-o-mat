@@ -2,6 +2,12 @@
 
 Dieses Handbuch wird mit jeder Änderung an Raw-o-mat nachgeführt. Hier steht, was sich wann geändert hat.
 
+## 25.12.2026, Startseite: eigenes Bild und Bau-Angabe
+
+- Die Startseite zeigt jetzt ein eigenes Foto (die weiße Büste vor blauem Himmel) statt der Landschaft, in allen drei Farbthemen.
+- Unten auf der Startseite steht, welcher Bau läuft: Zeitpunkt des Baus, Stand (Kurzname des Commits) und die Nummern der enthaltenen PRs, zum Beispiel „Enthält PR 1–6, 9, 13“. Die Angabe entsteht beim Bauen von selbst. Ein PR zählt als enthalten, wenn sein Stand zum Zeitpunkt des Baus vollständig im Bau steckt.
+- Steht dort „mit ungesicherten Änderungen“, wurde aus einem Ordner gebaut, in dem Dateien geändert, aber nicht gesichert waren.
+
 ## 24.12.2026, Bildstile: Rahmen und Vorschaubilder
 
 - Der angewendete Bildstil ist im Vorgaben-Panel jetzt umrahmt, auch nach dem erneuten Öffnen des Bildes. Ein Klick auf den umrahmten Bildstil nimmt ihn wieder weg.
